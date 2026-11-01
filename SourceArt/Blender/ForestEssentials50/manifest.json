@@ -1,0 +1,1152 @@
+{
+  "pack": "Forest Essentials 50",
+  "version": 1,
+  "units": "metres",
+  "models": [
+    {
+      "id": 1,
+      "name": "FEP_01_ClosedCrate",
+      "label": "닫힌 나무 상자",
+      "category": "Storage",
+      "collision": "box",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        0.865,
+        0.7025,
+        0.73
+      ],
+      "triangles": 3828,
+      "materialSlots": 4
+    },
+    {
+      "id": 2,
+      "name": "FEP_02_OpenCrate",
+      "label": "열린 나무 상자",
+      "category": "Storage",
+      "collision": "mesh",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        0.885,
+        0.59,
+        0.6935
+      ],
+      "triangles": 3180,
+      "materialSlots": 4
+    },
+    {
+      "id": 3,
+      "name": "FEP_03_Barrel",
+      "label": "목제 저장통",
+      "category": "Storage",
+      "collision": "box",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        0.6908,
+        0.925,
+        0.6908
+      ],
+      "triangles": 1768,
+      "materialSlots": 4
+    },
+    {
+      "id": 4,
+      "name": "FEP_04_Bucket",
+      "label": "물동이",
+      "category": "Storage",
+      "collision": "mesh",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        0.5079,
+        0.796,
+        0.5017
+      ],
+      "triangles": 1260,
+      "materialSlots": 4
+    },
+    {
+      "id": 5,
+      "name": "FEP_05_WickerBasket",
+      "label": "수확 바구니",
+      "category": "Storage",
+      "collision": "mesh",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        0.6496,
+        0.7383,
+        0.6239
+      ],
+      "triangles": 4964,
+      "materialSlots": 2
+    },
+    {
+      "id": 6,
+      "name": "FEP_06_SupplySack",
+      "label": "묶은 자루",
+      "category": "Storage",
+      "collision": "box",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        0.5188,
+        0.68,
+        0.4439
+      ],
+      "triangles": 1140,
+      "materialSlots": 3
+    },
+    {
+      "id": 7,
+      "name": "FEP_07_WoodenChest",
+      "label": "뚜껑 분리형 보관함",
+      "category": "Storage",
+      "collision": "mesh",
+      "parts": [
+        "Body",
+        "Lid"
+      ],
+      "hingePart": "Lid",
+      "hingeAxis": "X",
+      "size": [
+        0.985,
+        0.7398,
+        0.685
+      ],
+      "triangles": 4090,
+      "materialSlots": 7,
+      "hinge": [
+        0,
+        0.46,
+        0.3
+      ]
+    },
+    {
+      "id": 8,
+      "name": "FEP_08_SupplyBackpack",
+      "label": "탐험 배낭",
+      "category": "Storage",
+      "collision": "box",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        0.6,
+        0.8279,
+        0.5499
+      ],
+      "triangles": 1868,
+      "materialSlots": 5
+    },
+    {
+      "id": 9,
+      "name": "FEP_09_Workbench",
+      "label": "목공 작업대",
+      "category": "Workshop",
+      "collision": "mesh",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        1.7,
+        1.04,
+        0.884
+      ],
+      "triangles": 1752,
+      "materialSlots": 5
+    },
+    {
+      "id": 10,
+      "name": "FEP_10_Sawhorse",
+      "label": "톱질 받침대",
+      "category": "Workshop",
+      "collision": "mesh",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        1.25,
+        0.8687,
+        0.771
+      ],
+      "triangles": 1092,
+      "materialSlots": 4
+    },
+    {
+      "id": 11,
+      "name": "FEP_11_ToolRack",
+      "label": "벽면 도구 거치대",
+      "category": "Workshop",
+      "collision": "mesh",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        1.56,
+        1.9,
+        0.6
+      ],
+      "triangles": 1239,
+      "materialSlots": 5
+    },
+    {
+      "id": 12,
+      "name": "FEP_12_StorageShelf",
+      "label": "작업장 선반",
+      "category": "Workshop",
+      "collision": "mesh",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        1.4,
+        1.58,
+        0.71
+      ],
+      "triangles": 4520,
+      "materialSlots": 6
+    },
+    {
+      "id": 13,
+      "name": "FEP_13_HandCart",
+      "label": "목제 손수레",
+      "category": "Workshop",
+      "collision": "mesh",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        1.58,
+        0.9646,
+        2.5859
+      ],
+      "triangles": 4844,
+      "materialSlots": 4
+    },
+    {
+      "id": 14,
+      "name": "FEP_14_Wheelbarrow",
+      "label": "외바퀴 수레",
+      "category": "Workshop",
+      "collision": "mesh",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        0.9448,
+        0.9526,
+        2.4282
+      ],
+      "triangles": 1560,
+      "materialSlots": 4
+    },
+    {
+      "id": 15,
+      "name": "FEP_15_OreCart",
+      "label": "광산 운반 수레",
+      "category": "Workshop",
+      "collision": "mesh",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        1.3,
+        1.1767,
+        1.6401
+      ],
+      "triangles": 5268,
+      "materialSlots": 4
+    },
+    {
+      "id": 16,
+      "name": "FEP_16_LumberPallet",
+      "label": "목재 팔레트",
+      "category": "Workshop",
+      "collision": "box",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        1.45,
+        0.7025,
+        1.65
+      ],
+      "triangles": 2484,
+      "materialSlots": 4
+    },
+    {
+      "id": 17,
+      "name": "FEP_17_WateringCan",
+      "label": "물뿌리개",
+      "category": "Farm",
+      "collision": "box",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        1.0583,
+        0.617,
+        0.464
+      ],
+      "triangles": 2384,
+      "materialSlots": 3
+    },
+    {
+      "id": 18,
+      "name": "FEP_18_Scarecrow",
+      "label": "허수아비",
+      "category": "Farm",
+      "collision": "box",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        1.3766,
+        1.96,
+        0.5
+      ],
+      "triangles": 1614,
+      "materialSlots": 8
+    },
+    {
+      "id": 19,
+      "name": "FEP_19_CompostBin",
+      "label": "퇴비 상자",
+      "category": "Farm",
+      "collision": "mesh",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        1.2198,
+        1.2533,
+        1.0735
+      ],
+      "triangles": 3532,
+      "materialSlots": 6
+    },
+    {
+      "id": 20,
+      "name": "FEP_20_RaisedBed",
+      "label": "모종 텃밭",
+      "category": "Farm",
+      "collision": "mesh",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        1.37,
+        0.46,
+        1.93
+      ],
+      "triangles": 1140,
+      "materialSlots": 5
+    },
+    {
+      "id": 21,
+      "name": "FEP_21_PlanterPots",
+      "label": "정원 화분 세트",
+      "category": "Farm",
+      "collision": "mesh",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        0.8234,
+        0.462,
+        0.6608
+      ],
+      "triangles": 1596,
+      "materialSlots": 4
+    },
+    {
+      "id": 22,
+      "name": "FEP_22_ProduceStall",
+      "label": "농산물 판매대",
+      "category": "Farm",
+      "collision": "mesh",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        1.735,
+        1.175,
+        0.78
+      ],
+      "triangles": 14172,
+      "materialSlots": 11
+    },
+    {
+      "id": 23,
+      "name": "FEP_23_SeedlingTray",
+      "label": "육묘 트레이",
+      "category": "Farm",
+      "collision": "mesh",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        0.725,
+        0.3,
+        0.505
+      ],
+      "triangles": 1140,
+      "materialSlots": 6
+    },
+    {
+      "id": 24,
+      "name": "FEP_24_HayBale",
+      "label": "건초 더미",
+      "category": "Farm",
+      "collision": "box",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        1.12,
+        0.644,
+        0.748
+      ],
+      "triangles": 532,
+      "materialSlots": 3
+    },
+    {
+      "id": 25,
+      "name": "FEP_25_Well",
+      "label": "지붕 달린 우물",
+      "category": "Settlement",
+      "collision": "mesh",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        2.11,
+        2.34,
+        1.4486
+      ],
+      "triangles": 8252,
+      "materialSlots": 8
+    },
+    {
+      "id": 26,
+      "name": "FEP_26_Lantern",
+      "label": "작업용 랜턴",
+      "category": "Settlement",
+      "collision": "box",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        0.38,
+        0.6034,
+        0.38
+      ],
+      "triangles": 700,
+      "materialSlots": 2
+    },
+    {
+      "id": 27,
+      "name": "FEP_27_Campfire",
+      "label": "돌 화덕과 장작불",
+      "category": "Settlement",
+      "collision": "mesh",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        1.1543,
+        0.4438,
+        1.1376
+      ],
+      "triangles": 1280,
+      "materialSlots": 6
+    },
+    {
+      "id": 28,
+      "name": "FEP_28_Bench",
+      "label": "나무 벤치",
+      "category": "Settlement",
+      "collision": "mesh",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        1.56,
+        1.035,
+        0.5194
+      ],
+      "triangles": 1296,
+      "materialSlots": 3
+    },
+    {
+      "id": 29,
+      "name": "FEP_29_Stool",
+      "label": "작업용 의자",
+      "category": "Settlement",
+      "collision": "mesh",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        0.5,
+        0.4751,
+        0.5
+      ],
+      "triangles": 552,
+      "materialSlots": 3
+    },
+    {
+      "id": 30,
+      "name": "FEP_30_PicnicTable",
+      "label": "야외 식탁",
+      "category": "Settlement",
+      "collision": "mesh",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        1.99,
+        0.8024,
+        1.65
+      ],
+      "triangles": 1516,
+      "materialSlots": 3
+    },
+    {
+      "id": 31,
+      "name": "FEP_31_NoticeBoard",
+      "label": "마을 게시판",
+      "category": "Settlement",
+      "collision": "mesh",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        1.76,
+        1.86,
+        0.23
+      ],
+      "triangles": 1476,
+      "materialSlots": 5
+    },
+    {
+      "id": 32,
+      "name": "FEP_32_MarketCanopy",
+      "label": "천막 가판 지붕",
+      "category": "Settlement",
+      "collision": "mesh",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        3.1,
+        2.72,
+        2.4916
+      ],
+      "triangles": 824,
+      "materialSlots": 6
+    },
+    {
+      "id": 33,
+      "name": "FEP_33_FirewoodStack",
+      "label": "쪼갠 장작 더미",
+      "category": "Nature",
+      "collision": "box",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        0.79,
+        0.37,
+        0.55
+      ],
+      "triangles": 300,
+      "materialSlots": 3
+    },
+    {
+      "id": 34,
+      "name": "FEP_34_LogPile",
+      "label": "통나무 더미",
+      "category": "Nature",
+      "collision": "box",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        0.8232,
+        0.74,
+        1.612
+      ],
+      "triangles": 1464,
+      "materialSlots": 3
+    },
+    {
+      "id": 35,
+      "name": "FEP_35_TreeStump",
+      "label": "잘린 나무 그루터기",
+      "category": "Nature",
+      "collision": "box",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        1.062,
+        0.5024,
+        0.9555
+      ],
+      "triangles": 1448,
+      "materialSlots": 3
+    },
+    {
+      "id": 36,
+      "name": "FEP_36_FallenLog",
+      "label": "이끼 낀 쓰러진 나무",
+      "category": "Nature",
+      "collision": "box",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        0.6713,
+        0.5008,
+        2.0609
+      ],
+      "triangles": 548,
+      "materialSlots": 4
+    },
+    {
+      "id": 37,
+      "name": "FEP_37_RockCluster",
+      "label": "숲 바위 무리",
+      "category": "Nature",
+      "collision": "box",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        1.4917,
+        0.9478,
+        1.2127
+      ],
+      "triangles": 240,
+      "materialSlots": 2
+    },
+    {
+      "id": 38,
+      "name": "FEP_38_CopperOre",
+      "label": "구리 광맥 바위",
+      "category": "Nature",
+      "collision": "box",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        1.112,
+        0.8494,
+        1.0123
+      ],
+      "triangles": 320,
+      "materialSlots": 2
+    },
+    {
+      "id": 39,
+      "name": "FEP_39_IronOre",
+      "label": "철 광맥 바위",
+      "category": "Nature",
+      "collision": "box",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        1.1523,
+        0.8536,
+        1.0121
+      ],
+      "triangles": 320,
+      "materialSlots": 2
+    },
+    {
+      "id": 40,
+      "name": "FEP_40_CrystalCluster",
+      "label": "청록 수정 군집",
+      "category": "Nature",
+      "collision": "box",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        0.7252,
+        0.8211,
+        0.623
+      ],
+      "triangles": 230,
+      "materialSlots": 3
+    },
+    {
+      "id": 41,
+      "name": "FEP_41_FenceStraight",
+      "label": "직선 목책",
+      "category": "Routes",
+      "collision": "mesh",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        2.2,
+        1.15,
+        0.2
+      ],
+      "triangles": 456,
+      "materialSlots": 2
+    },
+    {
+      "id": 42,
+      "name": "FEP_42_FenceCorner",
+      "label": "모서리 목책",
+      "category": "Routes",
+      "collision": "mesh",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        1.2,
+        1.15,
+        1.2
+      ],
+      "triangles": 792,
+      "materialSlots": 2
+    },
+    {
+      "id": 43,
+      "name": "FEP_43_FenceGate",
+      "label": "힌지 분리형 목책 문",
+      "category": "Routes",
+      "collision": "mesh",
+      "parts": [
+        "Body",
+        "GateLeaf"
+      ],
+      "hingePart": "GateLeaf",
+      "hingeAxis": "Y",
+      "size": [
+        1.9,
+        1.15,
+        0.2069
+      ],
+      "triangles": 1836,
+      "materialSlots": 6,
+      "hinge": [
+        -0.77,
+        0.0,
+        0
+      ]
+    },
+    {
+      "id": 44,
+      "name": "FEP_44_DirectionSign",
+      "label": "두 방향 나무 표지판",
+      "category": "Routes",
+      "collision": "mesh",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        1.04,
+        1.72,
+        0.1104
+      ],
+      "triangles": 230,
+      "materialSlots": 4
+    },
+    {
+      "id": 45,
+      "name": "FEP_45_FernPatch",
+      "label": "고사리 군락",
+      "category": "Nature",
+      "collision": "none",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        0.8167,
+        0.3069,
+        0.8665
+      ],
+      "triangles": 1440,
+      "materialSlots": 3
+    },
+    {
+      "id": 46,
+      "name": "FEP_46_Bush",
+      "label": "둥근 숲 관목",
+      "category": "Nature",
+      "collision": "box",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        0.923,
+        0.7985,
+        0.8234
+      ],
+      "triangles": 340,
+      "materialSlots": 5
+    },
+    {
+      "id": 47,
+      "name": "FEP_47_MushroomPatch",
+      "label": "버섯 군락",
+      "category": "Nature",
+      "collision": "none",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        0.845,
+        0.4035,
+        0.56
+      ],
+      "triangles": 1050,
+      "materialSlots": 3
+    },
+    {
+      "id": 48,
+      "name": "FEP_48_Sapling",
+      "label": "어린 활엽수",
+      "category": "Nature",
+      "collision": "box",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        0.8135,
+        1.5312,
+        0.6403
+      ],
+      "triangles": 232,
+      "materialSlots": 3
+    },
+    {
+      "id": 49,
+      "name": "FEP_49_StonePathModule",
+      "label": "징검돌 길 모듈",
+      "category": "Routes",
+      "collision": "mesh",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        1.1913,
+        0.1456,
+        1.8324
+      ],
+      "triangles": 400,
+      "materialSlots": 2
+    },
+    {
+      "id": 50,
+      "name": "FEP_50_Footbridge",
+      "label": "목제 보행 다리",
+      "category": "Routes",
+      "collision": "mesh",
+      "parts": [
+        "Body"
+      ],
+      "size": [
+        1.825,
+        1.1025,
+        3.2176
+      ],
+      "triangles": 3684,
+      "materialSlots": 4
+    }
+  ],
+  "materials": [
+    {
+      "name": "FEP_HoneyOak",
+      "baseColor": [
+        0.3799999952316284,
+        0.20999999344348907,
+        0.08500000089406967,
+        1.0
+      ],
+      "metal": 0.0,
+      "rough": 0.8,
+      "emission": 0.0
+    },
+    {
+      "name": "FEP_CutWood",
+      "baseColor": [
+        0.6399999856948853,
+        0.4000000059604645,
+        0.18000000715255737,
+        1.0
+      ],
+      "metal": 0.0,
+      "rough": 0.8,
+      "emission": 0.0
+    },
+    {
+      "name": "FEP_OldTimber",
+      "baseColor": [
+        0.1899999976158142,
+        0.10499999672174454,
+        0.05000000074505806,
+        1.0
+      ],
+      "metal": 0.0,
+      "rough": 0.8,
+      "emission": 0.0
+    },
+    {
+      "name": "FEP_Bark",
+      "baseColor": [
+        0.23000000417232513,
+        0.14000000059604645,
+        0.07500000298023224,
+        1.0
+      ],
+      "metal": 0.0,
+      "rough": 0.8,
+      "emission": 0.0
+    },
+    {
+      "name": "FEP_Iron",
+      "baseColor": [
+        0.10499999672174454,
+        0.15000000596046448,
+        0.1599999964237213,
+        1.0
+      ],
+      "metal": 0.65,
+      "rough": 0.46,
+      "emission": 0.0
+    },
+    {
+      "name": "FEP_Steel",
+      "baseColor": [
+        0.3499999940395355,
+        0.4300000071525574,
+        0.4300000071525574,
+        1.0
+      ],
+      "metal": 0.65,
+      "rough": 0.4,
+      "emission": 0.0
+    },
+    {
+      "name": "FEP_Copper",
+      "baseColor": [
+        0.6399999856948853,
+        0.28999999165534973,
+        0.10999999940395355,
+        1.0
+      ],
+      "metal": 0.55,
+      "rough": 0.45,
+      "emission": 0.0
+    },
+    {
+      "name": "FEP_Rope",
+      "baseColor": [
+        0.5699999928474426,
+        0.4300000071525574,
+        0.23999999463558197,
+        1.0
+      ],
+      "metal": 0.0,
+      "rough": 0.8,
+      "emission": 0.0
+    },
+    {
+      "name": "FEP_Canvas",
+      "baseColor": [
+        0.6600000262260437,
+        0.5799999833106995,
+        0.4099999964237213,
+        1.0
+      ],
+      "metal": 0.0,
+      "rough": 0.8,
+      "emission": 0.0
+    },
+    {
+      "name": "FEP_Linen",
+      "baseColor": [
+        0.8399999737739563,
+        0.7900000214576721,
+        0.6399999856948853,
+        1.0
+      ],
+      "metal": 0.0,
+      "rough": 0.8,
+      "emission": 0.0
+    },
+    {
+      "name": "FEP_BlueCanvas",
+      "baseColor": [
+        0.11999999731779099,
+        0.3400000035762787,
+        0.36000001430511475,
+        1.0
+      ],
+      "metal": 0.0,
+      "rough": 0.8,
+      "emission": 0.0
+    },
+    {
+      "name": "FEP_Leaf",
+      "baseColor": [
+        0.17000000178813934,
+        0.3400000035762787,
+        0.11999999731779099,
+        1.0
+      ],
+      "metal": 0.0,
+      "rough": 0.8,
+      "emission": 0.0
+    },
+    {
+      "name": "FEP_YoungLeaf",
+      "baseColor": [
+        0.3499999940395355,
+        0.49000000953674316,
+        0.17000000178813934,
+        1.0
+      ],
+      "metal": 0.0,
+      "rough": 0.8,
+      "emission": 0.0
+    },
+    {
+      "name": "FEP_Pine",
+      "baseColor": [
+        0.10000000149011612,
+        0.23999999463558197,
+        0.12999999523162842,
+        1.0
+      ],
+      "metal": 0.0,
+      "rough": 0.8,
+      "emission": 0.0
+    },
+    {
+      "name": "FEP_Stone",
+      "baseColor": [
+        0.3199999928474426,
+        0.36000001430511475,
+        0.3499999940395355,
+        1.0
+      ],
+      "metal": 0.0,
+      "rough": 0.8,
+      "emission": 0.0
+    },
+    {
+      "name": "FEP_PaleStone",
+      "baseColor": [
+        0.49000000953674316,
+        0.5099999904632568,
+        0.44999998807907104,
+        1.0
+      ],
+      "metal": 0.0,
+      "rough": 0.8,
+      "emission": 0.0
+    },
+    {
+      "name": "FEP_BerryRed",
+      "baseColor": [
+        0.6100000143051147,
+        0.1599999964237213,
+        0.10000000149011612,
+        1.0
+      ],
+      "metal": 0.0,
+      "rough": 0.8,
+      "emission": 0.0
+    },
+    {
+      "name": "FEP_HarvestOrange",
+      "baseColor": [
+        0.7799999713897705,
+        0.3499999940395355,
+        0.07500000298023224,
+        1.0
+      ],
+      "metal": 0.0,
+      "rough": 0.8,
+      "emission": 0.0
+    },
+    {
+      "name": "FEP_HarvestGold",
+      "baseColor": [
+        0.8199999928474426,
+        0.6100000143051147,
+        0.1599999964237213,
+        1.0
+      ],
+      "metal": 0.0,
+      "rough": 0.8,
+      "emission": 0.0
+    },
+    {
+      "name": "FEP_Soil",
+      "baseColor": [
+        0.1599999964237213,
+        0.10499999672174454,
+        0.054999999701976776,
+        1.0
+      ],
+      "metal": 0.0,
+      "rough": 0.8,
+      "emission": 0.0
+    },
+    {
+      "name": "FEP_LanternGlow",
+      "baseColor": [
+        1.0,
+        0.5299999713897705,
+        0.14000000059604645,
+        1.0
+      ],
+      "metal": 0.0,
+      "rough": 0.5,
+      "emission": 2.0
+    },
+    {
+      "name": "FEP_JadeCrystal",
+      "baseColor": [
+        0.11999999731779099,
+        0.47999998927116394,
+        0.47999998927116394,
+        1.0
+      ],
+      "metal": 0.25,
+      "rough": 0.24,
+      "emission": 0.0
+    },
+    {
+      "name": "FEP_CrystalLight",
+      "baseColor": [
+        0.33000001311302185,
+        0.6700000166893005,
+        0.6100000143051147,
+        1.0
+      ],
+      "metal": 0.2,
+      "rough": 0.25,
+      "emission": 0.0
+    }
+  ],
+  "triangles": 102193
+}

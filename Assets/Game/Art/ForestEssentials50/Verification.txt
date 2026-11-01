@@ -1,0 +1,1 @@
+50 prefabs; 23 model materials; 102193 triangles; UV, units, pivots, materials and grounding PASS. Crate opening, bridge walk surface and gate hinge collision PASS.

@@ -1,0 +1,170 @@
+﻿using UnityEngine;
+using UnityEngine.Serialization;
+
+/// <summary>화면 전환과 한 판의 시작/초기화를 조정합니다. 세부 작업은 연결한 컴포넌트에 위임합니다.</summary>
+[DefaultExecutionOrder(200)]
+[DisallowMultipleComponent]
+public sealed class ForestGameSession : MonoBehaviour
+{
+    public enum ScreenState { Title, Help, Playing, Pause, Shop, Success, Inventory }
+    public ScreenState State { get; private set; } = ScreenState.Title;
+
+    [Header("드래그 연결 — Hierarchy의 ForestPlayer")]
+    [Tooltip("ForestPlayer의 ForestPlayerController")]
+    public ForestPlayerController player;
+    [Tooltip("같은 플레이어의 ForestFirstPersonView")]
+    public ForestFirstPersonView view;
+    [Tooltip("같은 플레이어의 ForestFirstPersonTool")]
+    public ForestFirstPersonTool tool;
+    [Tooltip("같은 플레이어의 ForestPlayerInventory")]
+    public ForestPlayerInventory inventory;
+    [Header("드래그 연결 — Game Systems의 지갑과 Tool Shop")]
+    public ForestWallet wallet;
+    public ForestShop shop;
+    public ForestResourceInventory resources;
+    public ForestMerchant ActiveMerchant { get; private set; }
+    [Header("드래그 연결 — 월드의 도끼와 작업 대상")]
+    [Tooltip("바닥 도끼의 ForestToolPickup. 손에 든 도끼 모델과 다릅니다.")]
+    public ForestToolPickup pickup;
+    [Tooltip("월드의 모든 ForestWorkTree. 연결 메뉴로 현재 씬을 수집할 수 있습니다.")]
+    public ForestWorkTree[] trees = new ForestWorkTree[0];
+    [Tooltip("다섯 작업 구역의 ForestWorkZone")]
+    public ForestWorkZone[] zones = new ForestWorkZone[0];
+
+    public int Money => wallet != null ? wallet.Money : 0;
+    public int Debt => wallet != null ? wallet.Debt : 0;
+    public int CompletedJobs => wallet != null ? wallet.CompletedJobs : 0;
+    public int SelectedSlot => inventory != null ? inventory.SelectedSlot : 0;
+    public bool CanChop => inventory != null && inventory.CanChop;
+    public int Efficiency => inventory != null ? inventory.Efficiency : 1;
+    public string Notice { get; private set; }
+    public bool IsPlaying => State == ScreenState.Playing;
+    public bool CanControl => IsPlaying && view != null && view.CursorCaptured;
+
+    private Vector3 spawn;
+    private Quaternion spawnRotation;
+    private float noticeUntil;
+
+    // 기존 씬의 설정을 한 번 이전하기 위한 데이터. 실제 편집 위치는 Inventory/Wallet입니다.
+    [SerializeField, HideInInspector, FormerlySerializedAs("toolModels")] private GameObject[] savedModels = new GameObject[8];
+    [SerializeField, HideInInspector, FormerlySerializedAs("toolNames")] private string[] savedNames = { "도끼", "곡괭이", "괭이", "망치", "삽", "개량 도끼", "빈 칸", "빈 칸" };
+    [SerializeField, HideInInspector, FormerlySerializedAs("prices")] private int[] savedPrices = { 0, 300, 300, 250, 250, 500, 0, 0 };
+    [SerializeField, HideInInspector, FormerlySerializedAs("efficiencies")] private int[] savedEfficiencies = { 1, 1, 1, 1, 1, 2, 0, 0 };
+    [SerializeField, HideInInspector, FormerlySerializedAs("initialMoney")] private int savedMoney;
+    [SerializeField, HideInInspector, FormerlySerializedAs("initialDebt")] private int savedDebt = 10000;
+    [SerializeField, HideInInspector] private bool settingsTransferred;
+
+    // 기존 생성 도구의 접근 경로를 유지합니다. 실제 데이터와 상태는 담당 컴포넌트가 소유합니다.
+    public GameObject[] toolModels { get => inventory != null ? inventory.toolModels : savedModels; set { savedModels = value; if (inventory != null) inventory.toolModels = value; } }
+    public string[] toolNames { get => inventory != null ? inventory.toolNames : savedNames; set { savedNames = value; if (inventory != null) inventory.toolNames = value; } }
+    public int[] prices { get => inventory != null ? inventory.prices : savedPrices; set { savedPrices = value; if (inventory != null) inventory.prices = value; } }
+    public int[] efficiencies { get => inventory != null ? inventory.efficiencies : savedEfficiencies; set { savedEfficiencies = value; if (inventory != null) inventory.efficiencies = value; } }
+    public int initialMoney { get => wallet != null ? wallet.initialMoney : savedMoney; set { savedMoney = value; if (wallet != null) wallet.initialMoney = value; } }
+    public int initialDebt { get => wallet != null ? wallet.initialDebt : savedDebt; set { savedDebt = value; if (wallet != null) wallet.initialDebt = value; } }
+
+    /// <summary>기존 설정을 한 번만 이전합니다. 다시 실행해도 Inspector에서 바꾼 값을 유지합니다.</summary>
+    public void TransferExistingSettings()
+    {
+        if (settingsTransferred || inventory == null || wallet == null) return;
+        // 예전 씬의 손 도구가 있을 때만 이전합니다. 새 씬에서 수동 연결한 설정은 그대로 사용합니다.
+        if (savedModels != null && System.Array.Exists(savedModels, model => model != null))
+        {
+            inventory.toolModels = savedModels;
+            inventory.toolNames = savedNames;
+            inventory.prices = savedPrices;
+            inventory.efficiencies = savedEfficiencies;
+            wallet.initialMoney = savedMoney;
+            wallet.initialDebt = savedDebt;
+        }
+        settingsTransferred = true;
+    }
+
+    private void Start()
+    {
+        if (player == null || view == null || tool == null || inventory == null || wallet == null || shop == null)
+        {
+            Debug.LogError("Forest 연결 누락: Forest/Refactor/Connect Scene Components 메뉴 또는 연결 안내 문서를 확인하세요.", this);
+            enabled = false;
+            return;
+        }
+        spawn = player.transform.position;
+        spawnRotation = player.transform.rotation;
+        ResetRun();
+        SetScreen(ScreenState.Title);
+    }
+
+    private void Update()
+    {
+        if (Time.unscaledTime > noticeUntil) Notice = null;
+    }
+
+    public void StartGame() { ResetRun(); SetScreen(Debt == 0 ? ScreenState.Success : ScreenState.Playing); }
+    public void Resume() { SetScreen(ScreenState.Playing); }
+    public void Pause() { SetScreen(ScreenState.Pause); }
+    public void ShowHelp() { SetScreen(ScreenState.Help); }
+    public void OpenShop()
+    {
+        var merchant=ForestMerchant.Focused(this);
+        if(IsPlaying&&merchant!=null){ActiveMerchant=merchant;SetScreen(ScreenState.Shop);}
+        else Notify("상인을 가까이서 바라보고 E를 누르세요");
+    }
+    public void ToggleInventory()
+    {
+        if(State==ScreenState.Inventory)Resume();
+        else if(IsPlaying&&resources!=null)SetScreen(ScreenState.Inventory);
+    }
+    public void ReturnToTitle() { SetScreen(ScreenState.Title); }
+    public void ShowSuccess() { SetScreen(ScreenState.Success); }
+
+    private void SetScreen(ScreenState state)
+    {
+        State = state;
+        if(state!=ScreenState.Shop)ActiveMerchant=null;
+        if (view == null) return;
+        if (IsPlaying) view.CaptureCursor();
+        else view.ReleaseCursor();
+    }
+
+    private void ResetRun()
+    {
+        ForestResourcePickup.ClearFor(this);
+        if(resources!=null)resources.Clear();
+        wallet.ResetBalance();
+        inventory.ResetInventory();
+        Notice = null;
+        if (pickup != null) pickup.ResetPickup();
+        if (trees != null)
+            foreach (var target in trees) if (target != null) target.ResetWork();
+        player.ResetPosition(spawn, spawnRotation);
+        view.pitch = 6f;
+        view.ApplyLookDelta(Vector2.zero);
+    }
+
+    public bool HasTool(int slot) => inventory != null && inventory.HasTool(slot);
+    public void GrantTool(int slot) { if (inventory != null) inventory.GrantTool(slot); }
+    public bool CanWork(ForestWorkTree.WorkKind kind) => inventory != null && inventory.CanWork(kind);
+    public bool BuyTool(int slot) => shop != null && shop.BuyTool(slot);
+    public int Repay(int requested) => shop != null ? shop.Repay(requested) : 0;
+
+    public bool SelectSlot(int slot)
+    {
+        if (inventory == null || slot < 0 || slot >= ForestPlayerInventory.SlotCount) return false;
+        if (inventory.SelectSlot(slot)) return true;
+        Notify(inventory.HasModel(slot) ? "상인에게서 도구를 구입하세요" : "비어 있는 칸입니다");
+        return false;
+    }
+
+    public void CompleteJob(int reward, string jobName = "작업")
+    {
+        if (!IsPlaying || wallet == null) return;
+        wallet.RecordCompletedJob();
+        Notify(jobName + " 완료 · 아이템을 주워 상인에게 판매하세요");
+    }
+
+    public void Notify(string message)
+    {
+        Notice = message;
+        noticeUntil = Time.unscaledTime + 3f;
+    }
+}
+
