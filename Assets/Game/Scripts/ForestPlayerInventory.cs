@@ -82,4 +82,15 @@ public sealed class ForestPlayerInventory : MonoBehaviour
         foreach (var model in toolModels)
             if (model != null) model.SetActive(false);
     }
+
+    public bool[] CaptureOwned() => (bool[])owned.Clone();
+    public void Restore(bool[] saved, int selected, bool equipped)
+    {
+        ResetInventory();
+        if (saved == null || saved.Length != SlotCount) return;
+        System.Array.Copy(saved, owned, SlotCount);
+        if (tool != null && owned[0]) tool.interaction?.RestoreAxeOwnership(true);
+        SelectSlot(Mathf.Clamp(selected, 0, SlotCount - 1));
+        if (tool != null) tool.SetEquipped(equipped);
+    }
 }

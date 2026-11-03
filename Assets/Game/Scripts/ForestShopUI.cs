@@ -18,9 +18,10 @@ public sealed class ForestShopUI : MonoBehaviour
         ui.Text(80, 98, 700, 25, "보유 $" + game.Money.ToString("N0") + "     /     남은 빚 $" + game.Debt.ToString("N0"), ui.Body);
         if (ui.Button(80, 132, 140, 31, selling ? "도구 구매" : "도구 구매 · 선택")) selling = false;
         if (ui.Button(229, 132, 140, 31, selling ? "자원 판매 · 선택" : "자원 판매")) selling = true;
+        ui.Text(386, 132, 470, 31, "매일 자정 시세 갱신 · 거래 중 시간 정지", ui.Label(12, ui.Gold));
         if (selling)
         {
-            ui.Text(80, 172, 510, 22, "자원                   개당 판매가        보유", ui.Small);
+            ui.Text(80, 172, 550, 22, "자원           개당 판매가 / 시세      변동        보유", ui.Small);
             for (int i = 0; i <= (int)ForestResource.Soil; i++)
             {
                 var resource = (ForestResource)i;
@@ -29,11 +30,12 @@ public sealed class ForestShopUI : MonoBehaviour
                 float y = 200 + i * 25;
                 ui.ResourceIcon(new Rect(82, y + 3, 20, 20), resource);
                 ui.Text(110, y, 92, 24, ForestResourceInventory.Name(resource), ui.Label(14, ui.White));
-                ui.Text(210, y, 95, 24, "$" + price, ui.Label(14, ui.Gold));
-                ui.Text(309, y, 62, 24, count + "개", ui.Label(13, ui.White));
+                ui.Text(202, y, 100, 24, "$" + price + (game.market != null ? " (" + game.market.Percentage(resource) + "%)" : ""), ui.Label(12, ui.Gold));
+                ui.Text(303, y, 76, 24, game.market != null ? game.market.Trend(resource) : "─", ui.Label(12, ui.Muted));
+                ui.Text(381, y, 53, 24, count + "개", ui.Label(12, ui.White));
                 bool canSell = count > 0 && price > 0;
-                if (ui.Button(384, y, 92, 23, "1개 판매", canSell)) game.shop.Sell(resource, 1);
-                if (ui.Button(486, y, 135, 23, "전부 판매", canSell)) game.shop.Sell(resource, int.MaxValue);
+                if (ui.Button(438, y, 85, 23, "1개 판매", canSell)) game.shop.Sell(resource, 1);
+                if (ui.Button(532, y, 89, 23, "전부 판매", canSell)) game.shop.Sell(resource, int.MaxValue);
             }
         }
         else

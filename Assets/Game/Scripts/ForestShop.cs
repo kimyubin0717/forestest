@@ -18,8 +18,9 @@ public sealed class ForestShop : MonoBehaviour
     public int SalePrice(ForestResource item)
     {
         int index = (int)item;
-        return sellPrices != null && index >= 0 && index < sellPrices.Length && index <= (int)ForestResource.Soil
-            ? Mathf.Max(0, sellPrices[index]) : 0;
+        if (sellPrices == null || index < 0 || index >= sellPrices.Length || index > (int)ForestResource.Soil) return 0;
+        int basePrice = Mathf.Max(0, sellPrices[index]);
+        return game != null && game.market != null ? game.market.Price(item, basePrice) : basePrice;
     }
 
     public int Sell(ForestResource item, int requested)

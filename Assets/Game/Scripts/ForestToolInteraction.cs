@@ -20,6 +20,11 @@ public sealed class ForestToolInteraction : MonoBehaviour
     // ForestFirstPersonTool의 Update에서 호출해 기존 입력 실행 순서를 유지합니다.
     public void Tick()
     {
+        if (tool != null && tool.game != null && tool.game.State == ForestGameSession.ScreenState.Dialogue)
+        {
+            if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame) tool.game.NextDialogue();
+            return;
+        }
         if (tool == null || (tool.game != null && !tool.game.CanControl)) return;
 
         FocusedPickup = null;
@@ -34,6 +39,8 @@ public sealed class ForestToolInteraction : MonoBehaviour
         if (tool.view == null || !tool.view.CursorCaptured) return;
         if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
         {
+            var npc = ForestNpc.Focused(tool.game);
+            if (npc != null) { tool.game.OpenDialogue(npc); return; }
             if(tool.game!=null&&ForestMerchant.Focused(tool.game)!=null){tool.game.OpenShop();return;}
             if (FocusedPickup != null)
             {
@@ -62,4 +69,5 @@ public sealed class ForestToolInteraction : MonoBehaviour
         OwnsAxe = false;
         FocusedPickup = null;
     }
+    public void RestoreAxeOwnership(bool value) { OwnsAxe = value; }
 }

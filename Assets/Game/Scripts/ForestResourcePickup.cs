@@ -8,6 +8,7 @@ public sealed class ForestResourcePickup : MonoBehaviour
     public GameObject itemModel;
     private float born;
     private Vector3 floor;
+    public Vector3 FloorPosition => floor;
     private float nextNotice;
     private Material ownedMaterial;
     private void OnEnable(){born=Time.unscaledTime;floor=transform.position;}

@@ -26,14 +26,19 @@ public sealed class ForestHUD : MonoBehaviour
         ui.Panel(new Rect(34, 115, 202 * Mathf.Clamp01(1f - (float)game.Debt / Mathf.Max(1, game.initialDebt)), 4), ui.Gold);
         GUI.matrix = hudMatrix;
         ui.ScaleAt(960, 0);
-        ui.Card(new Rect(696, 16, 246, 35)); ui.Text(708, 16, 222, 35, "I  가방     E  상인     Esc  휴식", ui.Small);
+        ui.Card(new Rect(690, 16, 252, 87));
+        ui.Text(706, 25, 220, 30, game.clock != null ? game.clock.DisplayTime : "숲의 하루", ui.Label(17, ui.Gold));
+        ui.Text(706, 60, 220, 25, "I 가방 · E 상호작용 · Esc 휴식", ui.Label(12, ui.Muted));
         GUI.matrix = hudMatrix;
         ui.Panel(new Rect(475, 270, 3, 1), ui.White);
         ui.Panel(new Rect(482, 270, 3, 1), ui.White);
         ui.Panel(new Rect(480, 266, 1, 3), ui.White);
         ui.Panel(new Rect(480, 273, 1, 3), ui.White);
         DrawToolPrompt();
-        var merchant=ForestMerchant.Focused(game); if(merchant!=null)ui.Text(280,410,400,30,"E · "+merchant.merchantName+"와 거래",ui.Label(17,ui.Gold,TextAnchor.MiddleCenter));
+        var npc = ForestNpc.Focused(game);
+        var merchant=ForestMerchant.Focused(game);
+        if (npc != null) ui.Text(230, 410, 500, 30, "E · " + npc.displayName + "와 대화" + (npc.checkpoint ? " / 진행 저장" : ""), ui.Label(17, ui.Gold, TextAnchor.MiddleCenter));
+        else if(merchant!=null)ui.Text(280,410,400,30,"E · "+merchant.merchantName+"와 거래",ui.Label(17,ui.Gold,TextAnchor.MiddleCenter));
         DrawFocusedWork();
         if (game.view != null && !game.view.CursorCaptured)
             ui.Text(260, 210, 440, 30, "화면을 클릭하면 조작을 다시 시작합니다", ui.Body);
@@ -93,7 +98,7 @@ public sealed class ForestHUD : MonoBehaviour
     {
         if (ui == null || ui.game == null || string.IsNullOrEmpty(ui.game.Notice)) return;
         var noticeMatrix = GUI.matrix;
-        float y = ui.game.State == ForestGameSession.ScreenState.Shop ? 500 : 378;
+        float y = ui.game.State == ForestGameSession.ScreenState.Shop || ui.game.State == ForestGameSession.ScreenState.Dialogue ? 505 : 378;
         ui.ScaleAt(480, y + 17);
         ui.Card(new Rect(245, y, 470, 34));
         ui.Text(257, y, 446, 34, ui.game.Notice, ui.Label(14, ui.Gold, TextAnchor.MiddleCenter));

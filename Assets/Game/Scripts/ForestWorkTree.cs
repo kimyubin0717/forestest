@@ -195,6 +195,23 @@ public sealed class ForestWorkTree : MonoBehaviour
         foreach (var item in unlockObjects) SetActive(item, active);
     }
 
+    public ForestCheckpoint.WorkState CaptureState(string id) => new ForestCheckpoint.WorkState {
+        id = id, progress = Progress, prepared = Prepared, completed = Completed, renewRemaining = renewTimer
+    };
+    public void RestoreState(ForestCheckpoint.WorkState state)
+    {
+        ResetWork();
+        if (state.prepared && needsShovelPreparation) CompletePreparation();
+        Prepared = state.prepared; Completed = state.completed;
+        Progress = Mathf.Clamp(state.progress, 0, Mathf.Max(1, requiredHits));
+        renewTimer = Mathf.Max(0f, state.renewRemaining); lastStroke = -1; flash = 0f;
+        SetActive(visual, !Completed && !(needsShovelPreparation && Prepared));
+        SetActive(preparedVisual, Prepared && !Completed);
+        SetActive(finishedVisual, Completed && !preparationOnly);
+        SetUnlockObjects(Prepared);
+        if (workCollider != null) workCollider.enabled = !Completed;
+    }
+
     private static void SetActive(GameObject item, bool active)
     {
         if (item != null) item.SetActive(active);

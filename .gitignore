@@ -1,3 +1,4 @@
+# Unity가 다시 생성하는 캐시, 임시 파일, 빌드 결과
 /[Ll]ibrary/
 /[Tt]emp/
 /[Oo]bj/
@@ -7,12 +8,29 @@
 /[Uu]ser[Ss]ettings/
 /[Mm]emoryCaptures/
 /[Rr]ecordings/
+/[Cc]rash[Rr]eports/
+/sysinfo.txt
+/*.apk
+/*.aab
+/*.app/
+/*.exe
+/*.unitypackage
+
+# 이 컴퓨터의 IDE 설정과 Unity가 생성하는 솔루션/프로젝트 파일
 /.vs/
 /.idea/
+/.vscode/
+/.vsconfig
 *.csproj
+*.unityproj
+*.booproj
+*.njsproj
 *.sln
 *.slnx
+*.sln.docstates
 *.user
+*.userprefs
+*.DotSettings.user
 *.suo
 *.log
 *.pidb
@@ -20,13 +38,30 @@
 *.mdb
 *.opendb
 *.VC.db
+*.VC.VC.opendb
+*.stackdump
+
+# Blender 원본 .blend는 공유하고 자동 백업만 제외
 *.blend1
 *.blend1.meta
 *.blend2
+*.blend2.meta
+*.blend[0-9]
+*.blend[0-9].meta
+
+# 플레이 기록은 소스 변경과 별도로 이동
+forest-checkpoint-v1.json
+forest-checkpoint-v1.json.bak
+forest-checkpoint-v1.json.tmp
+
+# 로컬 도구 캐시와 OS 파일
 __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+Desktop.ini
+
+# 개인 환경 변수와 인증/서명 파일
 .env
 .env.*
 *.pem

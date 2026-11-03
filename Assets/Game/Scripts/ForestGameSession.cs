@@ -6,7 +6,7 @@ using UnityEngine.Serialization;
 [DisallowMultipleComponent]
 public sealed class ForestGameSession : MonoBehaviour
 {
-    public enum ScreenState { Title, Help, Playing, Pause, Shop, Success, Inventory }
+    public enum ScreenState { Title, Help, Playing, Pause, Shop, Success, Inventory, Dialogue }
     public ScreenState State { get; private set; } = ScreenState.Title;
 
     [Header("드래그 연결 — Hierarchy의 ForestPlayer")]
@@ -22,6 +22,12 @@ public sealed class ForestGameSession : MonoBehaviour
     public ForestWallet wallet;
     public ForestShop shop;
     public ForestResourceInventory resources;
+    [Header("숲 생활 시스템")]
+    public ForestWorldClock clock;
+    public ForestMarket market;
+    public ForestCheckpoint checkpoint;
+    public ForestNpc ActiveNpc { get; private set; }
+    public int DialogueLine { get; private set; }
     public ForestMerchant ActiveMerchant { get; private set; }
     [Header("드래그 연결 — 월드의 도끼와 작업 대상")]
     [Tooltip("바닥 도끼의 ForestToolPickup. 손에 든 도끼 모델과 다릅니다.")]
@@ -89,6 +95,7 @@ public sealed class ForestGameSession : MonoBehaviour
         }
         spawn = player.transform.position;
         spawnRotation = player.transform.rotation;
+        if (checkpoint != null) checkpoint.Refresh();
         ResetRun();
         SetScreen(ScreenState.Title);
     }
@@ -96,6 +103,7 @@ public sealed class ForestGameSession : MonoBehaviour
     private void Update()
     {
         if (Time.unscaledTime > noticeUntil) Notice = null;
+        if (State == ScreenState.Dialogue && (ActiveNpc == null || !ActiveNpc.CanInteract(this))) Resume();
     }
 
     public void StartGame() { ResetRun(); SetScreen(Debt == 0 ? ScreenState.Success : ScreenState.Playing); }
@@ -115,11 +123,23 @@ public sealed class ForestGameSession : MonoBehaviour
     }
     public void ReturnToTitle() { SetScreen(ScreenState.Title); }
     public void ShowSuccess() { SetScreen(ScreenState.Success); }
+    public void OpenDialogue(ForestNpc npc)
+    {
+        if (!CanControl || npc == null || !npc.CanInteract(this)) return;
+        ActiveNpc = npc; DialogueLine = 0; SetScreen(ScreenState.Dialogue);
+    }
+    public void NextDialogue()
+    {
+        if (State != ScreenState.Dialogue || ActiveNpc == null) return;
+        if (ActiveNpc.lines != null && DialogueLine + 1 < ActiveNpc.lines.Length) DialogueLine++;
+        else Resume();
+    }
 
     private void SetScreen(ScreenState state)
     {
         State = state;
         if(state!=ScreenState.Shop)ActiveMerchant=null;
+        if(state!=ScreenState.Dialogue)ActiveNpc=null;
         if (view == null) return;
         if (IsPlaying) view.CaptureCursor();
         else view.ReleaseCursor();
@@ -131,6 +151,8 @@ public sealed class ForestGameSession : MonoBehaviour
         if(resources!=null)resources.Clear();
         wallet.ResetBalance();
         inventory.ResetInventory();
+        if (market != null) market.ResetMarket(unchecked(System.Environment.TickCount ^ System.Guid.NewGuid().GetHashCode()));
+        if (clock != null) clock.ResetClock();
         Notice = null;
         if (pickup != null) pickup.ResetPickup();
         if (trees != null)

@@ -13,4 +13,5 @@ public sealed class ForestToolPickup : MonoBehaviour
         return true;
     }
     public void ResetPickup() { Collected = false; gameObject.SetActive(true); }
+    public void RestoreCollected(bool collected) { Collected = collected; gameObject.SetActive(!collected); }
 }

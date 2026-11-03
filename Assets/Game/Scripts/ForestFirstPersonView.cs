@@ -56,9 +56,24 @@ public sealed class ForestFirstPersonView : MonoBehaviour
     public void ApplyLookDelta(Vector2 degrees)
     {
         if (player == null || cameraPivot == null) return;
+        Quaternion before = player.rotation;
+        float beforePitch = pitch;
         player.Rotate(Vector3.up, degrees.x, Space.World);
         pitch = Mathf.Clamp(pitch - degrees.y, -pitchLimit, pitchLimit);
         cameraPivot.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+        if (degrees.sqrMagnitude > 0f && tool != null && tool.Equipped && tool.contactLimiter != null)
+        {
+            // Predict the tool's swept collision using this frame's intended view.
+            // Consume only the accepted fraction; blocked mouse input is discarded.
+            tool.UpdatePresentation();
+            float fraction = tool.contactLimiter.AcceptedFraction;
+            if (fraction < 1f)
+            {
+                player.rotation = Quaternion.Slerp(before, player.rotation, fraction);
+                pitch = Mathf.Lerp(beforePitch, pitch, fraction);
+                cameraPivot.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+            }
+        }
     }
 
     public void CaptureCursor() { Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false; }

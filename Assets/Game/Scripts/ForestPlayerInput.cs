@@ -18,7 +18,7 @@ public sealed class ForestPlayerInput : MonoBehaviour
         if (keyboard.escapeKey.wasPressedThisFrame)
         {
             if (game.IsPlaying) game.Pause();
-            else if (game.State == ForestGameSession.ScreenState.Pause || game.State == ForestGameSession.ScreenState.Shop || game.State == ForestGameSession.ScreenState.Inventory)
+            else if (game.State == ForestGameSession.ScreenState.Pause || game.State == ForestGameSession.ScreenState.Shop || game.State == ForestGameSession.ScreenState.Inventory || game.State == ForestGameSession.ScreenState.Dialogue)
                 game.Resume();
             else if (game.State == ForestGameSession.ScreenState.Help) game.ReturnToTitle();
         }

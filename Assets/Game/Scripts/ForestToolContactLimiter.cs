@@ -13,6 +13,8 @@ public sealed class ForestToolContactLimiter : MonoBehaviour
     public Vector3 ContactPoint { get; private set; }
     public Vector3 ContactNormal { get; private set; }
     public bool Blocked { get; private set; }
+    public float AcceptedFraction { get; private set; } = 1f;
+    private int contactFrame = -1;
     private readonly Collider[] nearby = new Collider[96];
     private MeshCollider[] shapes;
     private GameObject model;
@@ -20,7 +22,7 @@ public sealed class ForestToolContactLimiter : MonoBehaviour
     private Quaternion acceptedRotation;
     private bool ready;
 
-    public void ResetContact() { ready=false;Blocked=false;ContactCollider=null;model=null; }
+    public void ResetContact() { ready=false;Blocked=false;ContactCollider=null;model=null;AcceptedFraction=1f;contactFrame=-1; }
     private void Bind()
     {
         model=tool.heldTool;
@@ -59,7 +61,10 @@ public sealed class ForestToolContactLimiter : MonoBehaviour
     {
         if(tool.heldTool==null)return;
         if(model!=tool.heldTool){Bind();ready=false;}
-        Blocked=false;ContactCollider=null;
+        AcceptedFraction=1f;
+        // View prediction, gesture handling and LateUpdate all resolve in one frame.
+        // Keep the first contact available to the stroke even after the camera is clamped.
+        if (contactFrame != Time.frameCount) { Blocked=false;ContactCollider=null;contactFrame=Time.frameCount; }
         if(!ready||Vector3.Distance(acceptedPosition,desiredPosition)>3f)
         {
             acceptedPosition=desiredPosition;acceptedRotation=desiredRotation;ready=true;
@@ -73,6 +78,7 @@ public sealed class ForestToolContactLimiter : MonoBehaviour
             return;
         }
         Vector3 start=acceptedPosition;Quaternion rotation=acceptedRotation;
+        bool motionBlocked=false;
         int steps=Mathf.Clamp(Mathf.CeilToInt(Mathf.Max(Vector3.Distance(start,desiredPosition)/movementStep,
             Quaternion.Angle(rotation,desiredRotation)/angleStep)),1,96);
         float safeFraction=0;
@@ -83,6 +89,7 @@ public sealed class ForestToolContactLimiter : MonoBehaviour
             Vector3 push;float depth;Collider obstacle;
             if(Penetration(out push,out depth,out obstacle))
             {
+                motionBlocked=true;
                 Record(obstacle,push);
                 // Refine the first blocked pose, then retain the last non-penetrating pose.
                 float low=safeFraction,high=fraction;
@@ -96,9 +103,10 @@ public sealed class ForestToolContactLimiter : MonoBehaviour
             }
             safeFraction=fraction;
         }
+        AcceptedFraction=safeFraction;
         acceptedPosition=Vector3.Lerp(start,desiredPosition,safeFraction);
         acceptedRotation=Quaternion.Slerp(rotation,desiredRotation,safeFraction);
-        if(Blocked) acceptedPosition += ContactNormal * separation;
+        if(motionBlocked) acceptedPosition += ContactNormal * separation;
         Pose(acceptedPosition,acceptedRotation);
         // Mesh bark can have several contact faces. Resolve every face after the
         // swept rotation, rather than separating only along the first normal.

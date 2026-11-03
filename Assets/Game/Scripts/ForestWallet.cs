@@ -27,6 +27,10 @@ public sealed class ForestWallet : MonoBehaviour
     }
 
     public void RecordCompletedJob() { CompletedJobs++; }
+    public void Restore(int money, int debt, int jobs)
+    {
+        Money = Mathf.Max(0, money); Debt = Mathf.Max(0, debt); CompletedJobs = Mathf.Max(0, jobs);
+    }
 
     public bool CreditSale(int amount)
     {

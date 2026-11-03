@@ -103,7 +103,7 @@ public sealed class ForestGameUI : MonoBehaviour
             GUI.matrix = menuMatrix;
         }
         if (game.IsPlaying && hotbar != null && hotbar.isActiveAndEnabled) hotbar.Render();
-        if (hud != null && hud.isActiveAndEnabled && (game.IsPlaying || game.State == ForestGameSession.ScreenState.Shop)) hud.RenderNotice();
+        if (hud != null && hud.isActiveAndEnabled) hud.RenderNotice();
         GUI.matrix = oldMatrix;
         GUI.color = oldColor;
     }
