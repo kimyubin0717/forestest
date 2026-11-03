@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-/// <summary>양팔과 장갑을 카메라 기준 좌표에 고정합니다.</summary>
+/// <summary>장갑은 도구의 공통 손잡이에 고정하고 팔은 실제 손목까지 연결합니다.</summary>
 [DisallowMultipleComponent]
 public sealed class ForestTwoHandGrip : MonoBehaviour
 {
@@ -14,8 +14,8 @@ public sealed class ForestTwoHandGrip : MonoBehaviour
 
     public void UpdateGrip()
     {
-        if (tool == null || tool.heldTool == null || tool.viewCamera == null) return;
-        // Hands stay in camera space even when world collision stops the tool.
+        if (tool == null || tool.heldTool == null || tool.viewCamera == null || tool.rightHand == null) return;
+        // The collision limiter moves this anchor together with the held model.
         PlaceHand(leftHand, upperGrip, -1f);
         PlaceHand(rightHand, lowerGrip, 1f);
         ConnectArm(leftForearm, leftHand, leftArmOrigin, -1f);
@@ -25,9 +25,9 @@ public sealed class ForestTwoHandGrip : MonoBehaviour
     private void PlaceHand(Transform hand, float depthOffset, float side)
     {
         if (hand == null) return;
-        var camera = tool.viewCamera.transform;
-        hand.SetPositionAndRotation(camera.TransformPoint(tool.holdPosition + new Vector3(side * .024f, 0f, depthOffset)),
-            camera.rotation * Quaternion.Euler(90f, 0f, 0f));
+        var anchor = tool.rightHand;
+        hand.SetPositionAndRotation(anchor.TransformPoint(new Vector3(side * .024f, 0f, depthOffset)),
+            anchor.rotation * Quaternion.Euler(90f, 0f, 0f));
         hand.localScale = new Vector3(side * .85f, .85f, .85f);
     }
 
@@ -35,11 +35,10 @@ public sealed class ForestTwoHandGrip : MonoBehaviour
     {
         if (arm == null || hand == null) return;
         var camera = tool.viewCamera.transform;
-        float depthOffset = hand == leftHand ? upperGrip : lowerGrip;
-        Vector3 wrist = tool.holdPosition + new Vector3(side * .024f, 0f, depthOffset)
-            + Quaternion.Euler(90f, 0f, 0f) * new Vector3(side * .065f, -.012f, -.015f);
-        Vector3 delta = wrist - origin;
-        arm.position = camera.TransformPoint((origin + wrist) * .5f);
+        Vector3 shoulder = camera.TransformPoint(origin);
+        Vector3 wrist = hand.position + hand.rotation * new Vector3(side * .065f, -.012f, -.015f);
+        Vector3 delta = camera.InverseTransformDirection(wrist - shoulder);
+        arm.position = (shoulder + wrist) * .5f;
         arm.rotation = camera.rotation * Quaternion.FromToRotation(Vector3.up, delta);
         // Capsule primitive is two metres tall at unit scale.
         arm.localScale = new Vector3(.085f, Mathf.Max(.05f, delta.magnitude * .5f + .015f), .085f);

@@ -149,7 +149,16 @@ public static class ForestLifeSystemsVerification
         UnityEngine.Object.DestroyImmediate(mesh.GetComponent<BoxCollider>());
         mesh.transform.SetParent(tool.heldTool.transform, false); mesh.transform.localScale = new Vector3(.15f, .15f, .6f);
         tool.contactLimiter = tool.gameObject.AddComponent<ForestToolContactLimiter>(); tool.contactLimiter.tool = tool;
+        var grip = tool.gameObject.AddComponent<ForestTwoHandGrip>(); grip.tool = tool;
+        tool.presentation.twoHandGrip = grip;
+        grip.leftHand = new GameObject("Test left glove").transform; grip.leftHand.SetParent(tool.toolPivot, false);
+        grip.rightHand = new GameObject("Test right glove").transform; grip.rightHand.SetParent(tool.toolPivot, false);
+        grip.leftForearm = new GameObject("Test left sleeve").transform; grip.leftForearm.SetParent(tool.toolPivot, false);
+        grip.rightForearm = new GameObject("Test right sleeve").transform; grip.rightForearm.SetParent(tool.toolPivot, false);
         tool.UpdatePresentation();
+        Vector3 leftGrip = tool.heldTool.transform.InverseTransformPoint(grip.leftHand.position);
+        Vector3 rightGrip = tool.heldTool.transform.InverseTransformPoint(grip.rightHand.position);
+        Quaternion gripRotation = Quaternion.Inverse(tool.heldTool.transform.rotation) * grip.rightHand.rotation;
         var wall = GameObject.CreatePrimitive(PrimitiveType.Cube); wall.name = "Contact Test Wall";
         Vector3 head = tool.heldTool.transform.position;
         wall.transform.position = head + new Vector3(.6f, 0, 0); wall.transform.localScale = new Vector3(.15f, 4, 4);
@@ -158,14 +167,34 @@ public static class ForestLifeSystemsVerification
         game.view.ApplyLookDelta(new Vector2(70, 0));
         float yaw = game.player.transform.eulerAngles.y;
         check(tool.contactLimiter.Blocked && yaw < 65f, "Physical tool contact clamps camera rotation in the same mouse gesture (yaw " + yaw + ")");
-        for (int i = 0; i < 10; i++) { game.view.ApplyLookDelta(new Vector2(30, 0)); tool.UpdatePresentation(); }
+        bool attached = GripMatches(tool, grip, leftGrip, rightGrip, gripRotation);
+        for (int i = 0; i < 10; i++)
+        {
+            game.view.ApplyLookDelta(new Vector2(30, 0)); tool.UpdatePresentation();
+            attached &= GripMatches(tool, grip, leftGrip, rightGrip, gripRotation);
+        }
+        check(attached, "Both gloves keep their original grip position and rotation throughout repeated collisions");
         yaw = game.player.transform.eulerAngles.y;
         check(yaw < 30f, "Continuing to push into contact does not accumulate camera rotation");
         game.view.ApplyLookDelta(new Vector2(-10, 0));
         check(Mathf.DeltaAngle(yaw, game.player.transform.eulerAngles.y) < -1f, "Reversing the mouse releases the camera from contact");
+        // Equipping inside a wall resolves penetration without leaving the gloves behind.
+        wall.transform.position = tool.heldTool.transform.position; Physics.SyncTransforms();
+        tool.contactLimiter.ResetContact(); tool.UpdatePresentation();
+        check(tool.contactLimiter.Blocked && GripMatches(tool, grip, leftGrip, rightGrip, gripRotation),
+            "Equipping in an obstacle moves both gloves with the depenetrated tool");
+        check(Vector3.Distance(grip.rightForearm.position, (tool.viewCamera.transform.TransformPoint(grip.rightArmOrigin) +
+            grip.rightHand.position + grip.rightHand.rotation * new Vector3(.065f, -.012f, -.015f)) * .5f) < .002f,
+            "Sleeve connects the camera shoulder to the actual collision-resolved wrist");
         tool.SetEquipped(false); float before = game.player.transform.eulerAngles.y;
         game.view.ApplyLookDelta(new Vector2(30, 0));
         check(Mathf.Abs(Mathf.DeltaAngle(before, game.player.transform.eulerAngles.y) - 30f) < .1f, "Unequipped tool does not restrict the camera");
         UnityEngine.Object.DestroyImmediate(wall);
+    }
+    private static bool GripMatches(ForestFirstPersonTool tool, ForestTwoHandGrip grip, Vector3 left, Vector3 right, Quaternion rotation)
+    {
+        return Vector3.Distance(tool.heldTool.transform.InverseTransformPoint(grip.leftHand.position), left) < .002f &&
+            Vector3.Distance(tool.heldTool.transform.InverseTransformPoint(grip.rightHand.position), right) < .002f &&
+            Quaternion.Angle(Quaternion.Inverse(tool.heldTool.transform.rotation) * grip.rightHand.rotation, rotation) < .1f;
     }
 }

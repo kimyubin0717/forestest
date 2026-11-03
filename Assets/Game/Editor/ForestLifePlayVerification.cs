@@ -79,6 +79,7 @@ public static class ForestLifePlayVerification
                 }
                 game.OpenDialogue(npcs[0]);
                 // The player is currently near the other NPC; range checks reject this request.
+                VerifyHeldTools();
                 game.clock.Restore(4, 12); sunIntensity = game.clock.sun.intensity;
                 game.clock.Restore(4, 0);
                 Check(game.clock.IsNight && game.clock.sun.intensity < sunIntensity && game.clock.moon.intensity > .1f, "Night lowers sunlight and enables moonlight");
@@ -124,5 +125,40 @@ public static class ForestLifePlayVerification
             File.WriteAllText(Output, JsonUtility.ToJson(new Report { success = false, error = e.ToString(), checks = checks.ToArray() }, true));
             SessionState.SetBool(Armed, false); EditorApplication.isPlaying = false;
         }
+    }
+
+    private static void VerifyHeldTools()
+    {
+        var tool = game.tool;
+        var grip = tool.GetComponent<ForestTwoHandGrip>();
+        Check(grip != null && grip.leftHand != null && grip.rightHand != null, "Actual player has both glove transforms");
+        var wall = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        wall.name = "Temporary grip verification obstacle"; wall.transform.localScale = Vector3.one * 1.4f;
+        try
+        {
+            for (int slot = 0; slot <= 5; slot++)
+            {
+                wall.SetActive(false); Physics.SyncTransforms();
+                game.player.ResetPosition(new Vector3(6000, 1000, 6000), Quaternion.identity);
+                game.view.pitch = 0; game.view.ApplyLookDelta(Vector2.zero);
+                game.GrantTool(slot); tool.UpdatePresentation();
+                Vector3 left = tool.heldTool.transform.InverseTransformPoint(grip.leftHand.position);
+                Vector3 right = tool.heldTool.transform.InverseTransformPoint(grip.rightHand.position);
+                Quaternion rotation = Quaternion.Inverse(tool.heldTool.transform.rotation) * grip.rightHand.rotation;
+                wall.transform.position = tool.heldTool.transform.position; wall.SetActive(true); Physics.SyncTransforms();
+                tool.contactLimiter.ResetContact(); tool.UpdatePresentation();
+                bool touched = tool.contactLimiter.Blocked;
+                bool attached = true;
+                for (int i = 0; i < 8; i++)
+                {
+                    attached &= Vector3.Distance(tool.heldTool.transform.InverseTransformPoint(grip.leftHand.position), left) < .002f &&
+                        Vector3.Distance(tool.heldTool.transform.InverseTransformPoint(grip.rightHand.position), right) < .002f &&
+                        Quaternion.Angle(Quaternion.Inverse(tool.heldTool.transform.rotation) * grip.rightHand.rotation, rotation) < .1f;
+                    game.view.ApplyLookDelta(new Vector2(4, -2)); tool.UpdatePresentation();
+                }
+                Check(touched && attached, "Actual held tool slot " + slot + " keeps both gloves attached through repeated obstacle contacts");
+            }
+        }
+        finally { UnityEngine.Object.DestroyImmediate(wall); tool.contactLimiter.ResetContact(); }
     }
 }
