@@ -1,0 +1,37 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public static class ForestVoxelMining
+{
+    public static bool WorkBucket(ForestGameSession game,Collider[] contacts,Vector3 point)
+    {
+        bool worked=false;var targets=new HashSet<ForestVoxelOre>();var worlds=new HashSet<ForestVoxelWorld>();
+        foreach(var contact in contacts)
+        {
+            var ore=contact.GetComponentInParent<ForestVoxelOre>();if(ore!=null&&ore.world.game==game)targets.Add(ore);
+            var chunk=contact.GetComponentInParent<ForestVoxelChunk>();if(chunk!=null&&chunk.world.game==game)worlds.Add(chunk.world);
+        }
+        // A bucket contacting ore works that ore; it must not delete its surrounding terrain.
+        if(targets.Count>0){foreach(var ore in targets)for(int i=0;i<3;i++)worked|=ore.world.HitOre(ore.id,5);}
+        else foreach(var world in worlds)worked|=world.Dig(point,1.1f,5);
+        return worked;
+    }
+    private static readonly Dictionary<int,float> NextHit=new Dictionary<int,float>();
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]private static void Reset(){NextHit.Clear();}
+    public static bool TryHit(ForestGameSession game,Collider collider,Vector3 point)
+    {
+        var ore=collider.GetComponentInParent<ForestVoxelOre>();var chunk=collider.GetComponentInParent<ForestVoxelChunk>();
+        if(ore==null&&chunk==null)return false;
+        var world=ore!=null?ore.world:chunk.world;
+        if(game==null||world==null||world.game!=game||!game.CanControl||game.tool==null||game.tool.viewCamera==null)return true;
+        int tier=ForestDigCell.HeldTier(game);if(tier==0)return true;
+        var camera=game.tool.viewCamera.transform;var delta=point-camera.position;
+        // Both gesture and powered tools must hit the first solid obstacle within reach.
+        if(delta.magnitude>2.7f||!Physics.Raycast(camera.position,delta.normalized,out var first,delta.magnitude+.03f,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore)||first.collider!=collider)return true;
+        int key=game.GetInstanceID();if(NextHit.TryGetValue(key,out float next)&&Time.time<next)return true;
+        NextHit[key]=Time.time+(tier>=3?(tier==4?.45f:.18f):.3f);
+        if(ore!=null){if(!world.HitOre(ore.id,tier))game.Notify("노출된 광석과 도구 등급을 확인하세요");}
+        else world.Dig(first.point,Mathf.Max(world.spacing,tier==1?.65f:tier==2?.85f:tier==3?.95f:1.1f),tier);
+        game.tool.contactLimiter?.ResetContact();return true;
+    }
+}

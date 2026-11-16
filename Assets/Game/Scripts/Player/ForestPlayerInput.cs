@@ -1,0 +1,39 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+/// <summary>메뉴와 슬롯 단축키. 이동 입력은 ForestPlayerController가 담당합니다.</summary>
+[DefaultExecutionOrder(200)]
+[DisallowMultipleComponent]
+public sealed class ForestPlayerInput : MonoBehaviour
+{
+    [Header("드래그 연결 — Game Systems")]
+    [Tooltip("Game Systems의 ForestGameSession을 넣으세요.")]
+    public ForestGameSession game;
+
+    private void Update()
+    {
+        if (game == null) return;
+        var keyboard = Keyboard.current;
+        if (keyboard == null) return;
+        if (keyboard.escapeKey.wasPressedThisFrame)
+        {
+            if (game.narrative!=null&&game.narrative.Active)game.narrative.Finish();
+            else if (game.IsPlaying) game.Pause();
+            else if (game.State == ForestGameSession.ScreenState.Pause || game.State == ForestGameSession.ScreenState.Shop || game.State == ForestGameSession.ScreenState.Inventory || game.State == ForestGameSession.ScreenState.Dialogue || game.State == ForestGameSession.ScreenState.Record || game.State == ForestGameSession.ScreenState.Journal || game.State == ForestGameSession.ScreenState.Settlement)
+                game.Resume();
+            else if (game.State == ForestGameSession.ScreenState.Help) game.ReturnToTitle();
+        }
+        if (keyboard.jKey.wasPressedThisFrame) game.ToggleJournal();
+        if (keyboard.homeKey.wasPressedThisFrame && game.IsPlaying && game.player != null)
+        {
+            if (System.Array.Exists(ForestVoxelWorld.For(game), w => w.Contains(game.player.transform.position))) ForestVoxelWorld.TryReturn(game);
+            else if (game.expedition != null) game.expedition.mine.ReturnToEntrance();
+        }
+        if (keyboard.iKey.wasPressedThisFrame) game.ToggleInventory();
+        if (!game.IsPlaying) return;
+        if (game.inventory == null || ForestVehicle.Mounted(game) != null) return;
+        if (keyboard.digit1Key.wasPressedThisFrame) game.SelectSlot(game.inventory.EquipmentTool(0));
+        if (keyboard.digit2Key.wasPressedThisFrame) game.SelectSlot(game.inventory.EquipmentTool(1));
+        if (keyboard.digit3Key.wasPressedThisFrame) game.SelectSlot(game.inventory.EquipmentTool(2));
+    }
+}

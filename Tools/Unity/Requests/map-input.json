@@ -1,0 +1,11 @@
+{
+  "tool": "run_tests",
+  "arguments": {
+    "mode": "PlayMode",
+    "test_names": [
+      "ForestMapInputTests"
+    ],
+    "include_details": true,
+    "init_timeout": 120000
+  }
+}

@@ -67,3 +67,18 @@ Desktop.ini
 *.pem
 *.pfx
 *.keystore
+
+# Upload only the editable Unity project, without local outputs or source-art duplicates.
+/SourceArt/
+/Backup/
+/Captures/
+/Handoff/
+/UI-HTML/
+/UI-Starlight/
+/Assets/_Recovery/
+/Assets/_Recovery.meta
+/Assets/Screenshots/
+/Assets/Screenshots.meta
+/Assets/20261115.unity
+/Assets/20261115.unity.meta
+/UpgradeLog.htm

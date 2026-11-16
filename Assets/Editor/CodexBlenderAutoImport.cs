@@ -8,7 +8,6 @@ using UnityEngine;
 internal static class CodexBlenderAutoImport
 {
     private const string Folder = "Assets/Generated/Blender";
-    private static readonly Dictionary<string, string> Imported = new Dictionary<string, string>();
     private static readonly Dictionary<string, string> Pending = new Dictionary<string, string>();
     private static double nextScan;
 
@@ -31,7 +30,8 @@ internal static class CodexBlenderAutoImport
                 var info = new FileInfo(file);
                 string stamp = info.LastWriteTimeUtc.Ticks + ":" + info.Length;
                 string previous;
-                if (Imported.TryGetValue(file, out previous) && previous == stamp) continue;
+                string key = "CodexBlenderAutoImport:" + Application.dataPath + ":" + info.Name;
+                if (EditorPrefs.GetString(key) == stamp) continue;
                 // Wait for a stable file on two scans before importing.
                 if (!Pending.TryGetValue(file, out previous) || previous != stamp)
                 {
@@ -39,8 +39,8 @@ internal static class CodexBlenderAutoImport
                     continue;
                 }
                 string assetPath = Folder + "/" + Path.GetFileName(file);
-                AssetDatabase.ImportAsset(assetPath, ImportAssetOptions.ForceUpdate);
-                Imported[file] = stamp;
+                AssetDatabase.ImportAsset(assetPath, ImportAssetOptions.Default);
+                EditorPrefs.SetString(key, stamp);
                 Pending.Remove(file);
                 Debug.Log("[Codex Blender] Imported " + assetPath);
             }

@@ -1,0 +1,228 @@
+using UnityEngine;
+using System.Linq;
+
+[DisallowMultipleComponent]
+public sealed class ForestMenuUI : MonoBehaviour
+{
+    public ForestGameUI ui;
+    private bool confirmRestart, confirmLoad, questTab,lifeTab;
+    private Vector2 taskScroll;
+    private string[] worldLabels;private bool[] worldOccupied;
+    private ForestGameSession.ScreenState previousState;
+    private ForestNpc previousNpc;
+    private void Reset() { ui = GetComponentInParent<ForestGameUI>(); }
+    private void Update()
+    {
+        if (ui == null || ui.game == null) return;
+        if (previousState != ui.game.State || previousNpc != ui.game.ActiveNpc)
+        { confirmRestart = false; confirmLoad = false; questTab = false;lifeTab=false; }
+        previousState = ui.game.State; previousNpc = ui.game.ActiveNpc;
+    }
+    public void Render()
+    {
+        if (ui == null || ui.game == null) return;
+        if (confirmRestart) { RestartScreen(); return; }
+        if (confirmLoad) { LoadScreen(); return; }
+        switch (ui.game.State)
+        {
+            case ForestGameSession.ScreenState.Narrative: ui.game.narrative.Render(ui); break;
+            case ForestGameSession.ScreenState.Title: TitleScreen(); break;
+            case ForestGameSession.ScreenState.Worlds: WorldScreen(); break;
+            case ForestGameSession.ScreenState.Help: HelpScreen(); break;
+            case ForestGameSession.ScreenState.Pause: PauseScreen(); break;
+            case ForestGameSession.ScreenState.Success: SuccessScreen(); break;
+            case ForestGameSession.ScreenState.Dialogue: DialogueScreen(); break;
+            case ForestGameSession.ScreenState.Sleeping: SleepScreen(); break;
+            case ForestGameSession.ScreenState.Record:
+            case ForestGameSession.ScreenState.Journal:
+            case ForestGameSession.ScreenState.Settlement: if (ui.expeditionPanel != null) ui.expeditionPanel.Render(); break;
+        }
+    }
+    private void TitleScreen()
+    {
+        ui.Round(new Rect(65, 53, 284, 32), Color.Lerp(Color.white, ui.Wash, .2f));
+        ui.Text(77, 53, 260, 32, "✦   SPRING CHAPTER   /   봄 축제 이야기", ui.Label(11, ui.Gold));
+        var heading = ui.Label(54, new Color(.224f, .282f, .518f)); heading.fontStyle = FontStyle.Bold;
+        ui.Text(65, 112, 465, 71, "숲에서 모으고,", heading);
+        heading = ui.Label(54, ui.Gold); heading.fontStyle = FontStyle.Bold;
+        ui.Text(65, 182, 470, 71, "마을에서 나누다.", heading);
+        ui.Text(67, 269, 436, 31, "도구를 챙기고, 이웃을 만나보세요.", ui.Label(15, ui.Muted));
+        bool hasSave = ui.game.checkpoint != null && ui.game.checkpoint.HasSave;
+        ui.Text(67, 315, 445, 24, hasSave ? ui.game.checkpoint.Summary : "새로운 숲 생활을 시작하세요", ui.Label(11, ui.Muted));
+        if (ui.Button(67, 356, 137, 48, "이야기 시작  ↗", true, true)){if(hasSave)confirmRestart=true;else ui.game.BeginNewStory();}
+        if (ui.Button(213, 356, 137, 48, "이어하기", hasSave)) ui.game.checkpoint.Load();
+        if (ui.Button(359, 356, 137, 48, "조작 안내")) ui.game.ShowHelp();
+        var matrix = GUI.matrix;
+        if (!ui.reduceMotion) GUI.matrix = matrix * Matrix4x4.TRS(new Vector3(734, 264, 0), Quaternion.Euler(0, 0, Time.unscaledTime * 9 % 360), Vector3.one) * Matrix4x4.Translate(new Vector3(-734, -264, 0));
+        ui.Icon(new Rect(534, 64, 400, 400), "planet-" + ui.ThemeIndex, Color.white);
+        ui.Icon(new Rect(534, 64, 400, 400), "planet-" + (ui.ThemeIndex + 1) % 4, new Color(1, 1, 1, ui.ThemeProgress));
+        GUI.matrix = matrix;
+        FloatingLabel(new Rect(770, 88, 150, 67), 6, "EXPLORE", "숲 · 광산 · 농장");
+        FloatingLabel(new Rect(549, 329, 142, 67), -7, "OUR VILLAGE", "이웃과 함께");
+        ui.Icon(new Rect(565, 95, 34, 34), "sparkle", ui.Gold);
+        ui.Icon(new Rect(912, 334, 21, 21), "sparkle", ui.Secondary);
+        ui.Text(668, 417, 260, 20, "WOOD · STONE · HARVEST", ui.Label(9, ui.Muted, TextAnchor.MiddleCenter));
+        if(ui.game.checkpoint!=null&&ui.Button(67,410,137,32,"월드 선택")){worldLabels=null;ui.game.ShowWorlds();}
+        ui.Panel(new Rect(65, 461, 45, 1), ui.Edge);
+        ui.Text(120, 452, 620, 20, "CHOP THE WOOD. MINE THE STONE. GROW TOGETHER.", ui.Label(9, ui.Muted));
+    }
+    private void WorldScreen()
+    {
+        var checkpoint=ui.game.checkpoint;if(checkpoint==null){ui.game.ReturnToTitle();return;}
+        if(worldLabels==null){worldLabels=new string[3];worldOccupied=new bool[3];for(int i=0;i<3;i++)worldLabels[i]=checkpoint.SlotSummary(i,out worldOccupied[i]);}
+        ui.Card(new Rect(125,55,710,430));ui.Text(160,80,620,50,"나의 월드",ui.Title);
+        for(int i=0;i<3;i++)
+        {
+            float y=155+i*80;ui.Text(160,y,470,60,worldLabels[i],ui.Small);
+            if(ui.Button(650,y+8,145,40,checkpoint.WorldSlot==i?"선택됨":"선택",true,checkpoint.WorldSlot==i))checkpoint.SelectWorld(i);
+        }
+        if(ui.Button(160,420,635,40,"시작 화면으로"))ui.game.ReturnToTitle();
+    }
+    private void FloatingLabel(Rect rect, float angle, string caption, string title)
+    {
+        var matrix = GUI.matrix;
+        GUI.matrix = matrix * Matrix4x4.TRS(rect.center, Quaternion.Euler(0, 0, angle), Vector3.one) * Matrix4x4.Translate(-rect.center);
+        ui.Card(rect, new Color(1, 1, 1, .76f), false);
+        ui.Text(rect.x + 18, rect.y + 9, rect.width - 36, 18, caption, ui.Label(9, ui.Gold));
+        ui.Text(rect.x + 18, rect.y + 30, rect.width - 36, 24, title, ui.Label(16, ui.Gold));
+        GUI.matrix = matrix;
+    }
+    private void HelpScreen()
+    {
+        ui.Card(new Rect(100, 48, 760, 444));
+        ui.Text(132, 70, 650, 24, "FIELD GUIDE  /  숲 생활 안내서", ui.Label(11, ui.Muted));
+        ui.Text(132, 106, 650, 50, "숲 생활 안내", ui.Label(32, ui.White));
+        ui.Text(132, 181, 330, 215, "WASD 이동 · Shift 달리기 · Space 점프\n마우스 시점 · 도구 조작\n좌클릭 · 우클릭 펀치\nE 상호작용 · 승하차\n1~3 장비 선택 · I 가방 · J 기록\nM 지도 열기·닫기\n! 부탁 있음 · ? 완료 보고\nEsc 휴식", ui.Label(14, ui.White));
+        ui.Panel(new Rect(479, 184, 1, 200), ui.Edge);
+        ui.Text(507, 181, 310, 30, "다음 할 일", ui.Label(21, ui.Gold));
+        ui.Text(507, 226, 310, 100, "마을 주민에게 말을 걸어보세요.", ui.Label(14, ui.White));
+        if (ui.Button(132, 420, 696, 43, "시작 화면으로")) ui.game.ReturnToTitle();
+    }
+    private void PauseScreen()
+    {
+        ui.Card(new Rect(251, 51, 458, 433));
+        ui.Text(285, 77, 390, 23, "TAKE A BREATH  /  잠깐의 휴식", ui.Label(11, ui.Muted));
+        ui.Text(285, 115, 390, 49, "숲은 기다려 줍니다", ui.Label(31, ui.White));
+        ui.Text(285, 179, 390, 28, "완료한 작업 " + ui.game.CompletedJobs + "회", ui.Small);
+        if (ui.Button(285, 222, 390, 42, "계속하기 · Esc", true, true)) ui.game.Resume();
+        if (ui.Button(285, 276, 390, 42, "저장 시점으로 돌아가기", ui.game.checkpoint != null && ui.game.checkpoint.HasSave)) confirmLoad = true;
+        if (ui.Button(285, 330, 390, 42, "새로 시작하기")) confirmRestart = true;
+        if (ui.Button(285, 384, 390, 42, "시작 화면으로")) ui.game.ReturnToTitle();
+        ui.Text(285, 438, 390, 28, ui.game.checkpoint != null ? ui.game.checkpoint.Summary : "새로운 숲 생활을 시작하세요", ui.Label(11, ui.Muted));
+    }
+    private void RestartScreen()
+    {
+        ui.Card(new Rect(236, 99, 488, 340));
+        ui.Text(270, 124, 420, 24, "A FRESH START  /  다시 시작", ui.Label(14, ui.Gold));
+        ui.Text(270, 166, 420, 48, "새 하루를 시작할까요?", ui.Label(29, ui.White));
+        ui.Text(270, 229, 420, 81, "도구·자원·작업 진행을 초기화합니다.", ui.Body);
+        if (ui.Button(270, 347, 195, 48, "취소 · 돌아가기")) confirmRestart = false;
+        if (ui.Button(480, 347, 210, 48, "초기화하고 시작", true, true)) { confirmRestart = false; ui.game.BeginNewStory(); }
+    }
+    private void LoadScreen()
+    {
+        ui.Card(new Rect(236, 115, 488, 310));
+        ui.Text(270, 147, 420, 45, "저장 시점으로 돌아갈까요?", ui.Label(27, ui.White));
+        ui.Text(270, 213, 420, 86, "저장 이후의 진행은 사라집니다.\n저장한 진행을 불러옵니다.\n" + ui.game.checkpoint.Summary, ui.Body);
+        if (ui.Button(270, 337, 195, 48, "취소")) confirmLoad = false;
+        if (ui.Button(480, 337, 210, 48, "불러오기", true, true)) { confirmLoad = false; ui.game.checkpoint.Load(); }
+    }
+    private void SuccessScreen()
+    {
+        if(ui.game.narrative!=null&&ui.game.narrative.Active){ui.game.narrative.Render(ui);return;}
+        ui.Card(new Rect(180, 80, 600, 380), Color.Lerp(Color.white, ui.Wash, .2f), false);
+        ui.Icon(new Rect(461, 116, 38, 50), "sparkle", ui.Gold);
+        ui.Text(220, 178, 520, 24, ui.game.expedition != null && ui.game.expedition.ActiveEnding == "B" ? "ENDING B · BEYOND THE GIVEN PURPOSE" : "ENDING A · A NEW NEIGHBOR", ui.Label(11, ui.Gold, TextAnchor.MiddleCenter));
+        var title = ui.Label(32, new Color(.212f, .267f, .412f), TextAnchor.MiddleCenter);
+        title.font = ui.Serif; title.fontStyle = FontStyle.Bold;
+        ui.Text(220, 220, 520, 54, (ui.game.expedition != null && ui.game.expedition.ActiveEnding == "B" ? "주어진 목적 너머로" : "이 마을의 이웃이 되었습니다."), title);
+        ui.Text(220, 292, 520, 56, "FOREST  ·  이야기와 탐험\n플레이해 주셔서 감사합니다.", ui.Label(17, ui.Muted, TextAnchor.MiddleCenter));
+        if (ui.Button(220, 383, 253, 45, "계속 살아가기", true, true)) ui.game.Resume();
+        if (ui.Button(487, 383, 253, 45, "시작 화면으로")) ui.game.ReturnToTitle();
+    }
+    private void SleepScreen()
+    {
+        ui.Icon(new Rect(0, 0, 960, 540), "sleep-background", Color.white);
+        float offset = ui.reduceMotion ? 0 : Mathf.Sin(ui.ScreenAge * Mathf.PI * 2 / 3) * 7;
+        ui.Text(461, 183 + offset, 38, 50, "☾", ui.Label(38, new Color(.73f, .72f, 1), TextAnchor.MiddleCenter));
+        ui.Text(340, 258, 280, 40, "잠자는 중" + new string('.', Mathf.FloorToInt(ui.ScreenAge) % 6), ui.Label(24, new Color(.894f, .914f, 1), TextAnchor.MiddleCenter));
+        ui.Text(280, 308, 400, 38, "다음 날 아침을 준비합니다", ui.Label(24, new Color(.894f, .914f, 1), TextAnchor.MiddleCenter));
+    }
+    private void ConversationHeading(ForestNpc npc, float y)
+    {
+        ui.Text(48, y, 620, 30, npc.displayName, ui.Label(22, ui.Gold));
+        ui.Round(new Rect(734, y, 178, 30), new Color(.941f, .945f, .988f));
+        if(ui.game.quests!=null&&ui.Button(636,y,96,30,"생활 과제",true,lifeTab)){lifeTab=true;questTab=false;}
+        if (ui.Button(738, y, 80, 30, "대화", true, !questTab&&!lifeTab)){questTab = false;lifeTab=false;}
+        if (ui.Button(824, y, 84, 30, "축제", true, questTab)){questTab = true;lifeTab=false;}
+    }
+    private void DialogueScreen()
+    {
+        var game = ui.game; var npc = game.ActiveNpc;
+        if (npc == null) return;
+        if(lifeTab){LifeTasks(npc);return;}
+        if (questTab) { QuestScreen(npc); return; }
+        ui.Card(new Rect(24, 330, 912, 190)); ConversationHeading(npc, 344);
+        string[] lines = game.DialogueLines;
+        int count = lines != null ? lines.Length : 0;
+        int line = Mathf.Clamp(game.DialogueLine, 0, Mathf.Max(0, count - 1));
+        ui.Text(48, 384, 864, 64, count > 0 ? lines[line] : "숲에서 잠시 쉬어 가세요.", ui.Body);
+        if (ui.Button(48, 472, 44, 36, "→", line + 1 < count)) game.NextDialogue();
+        ui.Text(106, 472, 100, 36, (line + 1) + " / " + Mathf.Max(1, count), ui.Label(12, ui.Muted));
+        var merchant = npc.GetComponent<ForestMerchant>();
+        if (ui.Button(570, 472, 172, 36, merchant != null ? "판매·상환" : "과제 보기", true, true))
+        {
+            if (merchant != null) { game.Resume(); game.OpenShop(); }
+            else {lifeTab=true;questTab=false;}
+        }
+        if(game.expedition!=null&&game.expedition.EndingBSeen&&!game.DiscussingRecord&&ForestVillageStory.RecordDiscussion(npc,game).Length>0&&ui.Button(340,472,216,36,"마지막 기록 이야기"))game.DiscussRecord();
+        if (ui.Button(754, 472, 158, 36, "대화 종료 · Esc")) game.Resume();
+    }
+    private void LifeTasks(ForestNpc npc)
+    {
+        var progress=ui.game.quests;ui.Card(new Rect(24,284,912,236));ConversationHeading(npc,296);
+        var ids=ForestQuestProgress.Ids.Where(id=>!progress.Hidden(id)&&ForestVillageStory.AssignedTo(id,npc)).ToArray();
+        taskScroll=GUI.BeginScrollView(new Rect(48,334,864,168),taskScroll,new Rect(0,0,840,ids.Length*68));
+        for(int i=0;i<ids.Length;i++)
+        {
+            string id=ids[i];var task=progress.Get(id);float y=i*68;
+            ui.Text(0,y,550,27,ForestQuestProgress.Titles[System.Array.IndexOf(ForestQuestProgress.Ids,id)]+(task.completed?" · 완료":task.accepted?" · 진행 중":""),ui.Body);
+            ui.Text(0,y+28,560,28,progress.Hint(id),ui.Label(11,ui.Muted));
+            if(ui.Button(580,y+8,150,34,task.completed?"완료":!task.accepted?"수락":"완료 확인",!task.completed&&(!task.accepted||progress.CanComplete(id)),true))progress.Act(id);
+            if(task.accepted&&!task.completed&&ui.Button(740,y+8,70,34,"거절"))progress.Cancel(id);
+        }
+        GUI.EndScrollView();
+    }
+    private void QuestScreen(ForestNpc npc)
+    {
+        var story = ui.game.story;
+        var chapter = story != null ? story.Current : null;
+        ui.Card(new Rect(24, 284, 912, 236)); ConversationHeading(npc, 296);
+        bool current = chapter != null && chapter.resident == npc;
+        ui.Text(48, 334, 864, 30, current ? chapter.title : story != null && story.Complete ? "봄 축제 준비 완료" : "주민의 부탁", ui.Label(23, ui.White));
+        ui.Text(48, 366, 864, 48, story != null ? story.Dialogue(npc) : "오늘은 새로운 부탁이 없어요.", ui.Label(16, ui.Muted));
+        if (current)
+        {
+            ui.Round(new Rect(48, 420, 864, 34), Color.Lerp(Color.white, ui.Wash, .45f));
+            ui.ResourceIcon(new Rect(60, 425, 24, 24), chapter.item);
+            ui.Text(96, 420, 270, 34, ForestResourceInventory.Name(chapter.item), ui.Label(14, ui.White));
+            ui.Text(430, 420, 160, 34, ui.game.resources.Count(chapter.item) + " / " + chapter.amount, ui.Label(14, ui.Gold));
+            ui.Text(792, 420, 106, 34, story.Accepted ? "진행 중" : "수락 전", ui.Label(12, ui.Muted, TextAnchor.MiddleRight));
+            if (!story.Accepted)
+            {
+                if (ui.Button(48, 472, 426, 36, "수락", story.CanAct(npc), true)) story.Act(npc);
+                if (ui.Button(486, 472, 426, 36, "거절")) questTab = false;
+            }
+            else
+            {
+                if (ui.Button(48, 472, 426, 36, "아이템 전달", story.CanAct(npc) && story.Ready, true))
+                {
+                    int step = story.Step;
+                    if (story.Act(npc) && story.Step > step) { if (ui.hud != null) ui.hud.ShowQuestComplete(); if(ui.game.State==ForestGameSession.ScreenState.Dialogue)ui.game.Resume(); }
+                }
+                if (ui.Button(486, 472, 426, 36, "대화로 돌아가기")) questTab = false;
+            }
+        }
+        else if (ui.Button(48, 472, 864, 36, "대화로 돌아가기")) questTab = false;
+    }
+}

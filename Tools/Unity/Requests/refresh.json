@@ -1,0 +1,7 @@
+{
+  "tool": "execute_code",
+  "arguments": {
+    "action": "execute",
+    "code": "UnityEditor.AssetDatabase.Refresh();return \"Refreshed\";"
+  }
+}

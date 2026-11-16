@@ -1,0 +1,54 @@
+using System;
+using System.Linq;
+using UnityEngine;
+
+public static class ForestVillageStory
+{
+    public static string Owner(string id)=>ForestScenario.QuestText(id)?.owner??"";
+    public static bool AssignedTo(string id,ForestNpc npc)=>npc!=null&&Owner(id)!=""&&npc.displayName.Contains(Owner(id));
+    public static string Prerequisite(string id)
+    {
+        switch(id){case "Q002":return "Q001";case "Q003":return "Q002";case "Q004":return "Q003";case "A101":return "Q002";case "A102":return "A101";case "A103":return "A102";case "A104":return "A103";case "A105":return "A104";case "B201":return "Q004";case "B202":return "B201";case "B203":return "B202";case "B204":return "B203";case "B205":return "B204";case "B206":return "B205";case "S301":case "S302":case "S303":return "Q002";default:return "";}
+    }
+    public static string[] RecordDiscussion(ForestNpc npc,ForestGameSession game)
+    {
+        if(npc==null)return new string[0];
+        var name=ForestScenario.Text.residents.FirstOrDefault(r=>npc.displayName.Contains(r.name))?.name;
+        if(name=="도리"&&game!=null&&(game.story==null||game.story.Step==0)&&!(game.quests!=null&&game.quests.Get("S301").completed))return new string[0];
+        if(name=="루비")return ForestScenario.Text.afterB.Take(4).ToArray();
+        return name==null?new string[0]:ForestScenario.Speaker(ForestScenario.Text.afterB,name);
+    }
+    public static string[] Dialogue(ForestQuestProgress progress,ForestNpc npc)
+    {
+        if(progress==null||npc==null)return npc!=null?npc.lines:new string[0];
+        var game=progress.game;
+        if(npc.displayName.Contains("로빈")&&progress.Has("woodsale")&&!progress.Get("Q002").completed)
+            return ForestScenario.QuestText("Q002").groups.First(g=>g.label.Contains("첫 판매")).lines;
+        var candidates=ForestScenario.Text.quests.Where(b=>AssignedTo(b.id,npc)&&!progress.Hidden(b.id)&&!progress.Get(b.id).completed).ToArray();
+        var beat=candidates.FirstOrDefault(b=>progress.Get(b.id).accepted&&progress.CanComplete(b.id))??candidates.FirstOrDefault(b=>progress.Get(b.id).accepted)??candidates.FirstOrDefault();
+        if(beat!=null)
+        {
+            if(beat.id=="Q003"&&progress.Has("plant")&&progress.Has("water")&&!progress.CanComplete("Q003"))
+                return beat.groups.Where(g=>g.label.Contains("파종·첫")||g.label.Contains("성장 중")).SelectMany(g=>g.lines).ToArray();
+            if(beat.id=="Q002"&&progress.CanComplete("Q002")&&!progress.Get("Q002").accepted)
+                return beat.groups.First(g=>g.label.Contains("이미 판매")).lines;
+            if(progress.Get(beat.id).accepted)return (beat.Waiting.Length>0?beat.Waiting:new[]{progress.Hint(beat.id)}).Concat(new[]{"생활 과제에서 진행과 완료를 확인할 수 있어요."}).ToArray();
+            return beat.Offer;
+        }
+        var resident=ForestScenario.Text.residents.FirstOrDefault(r=>npc.displayName.Contains(r.name));
+        if(resident==null)return npc.lines;
+        var greeting=game!=null&&game.expedition!=null&&game.expedition.EndingASeen?ForestScenario.Speaker(ForestScenario.Text.afterA,resident.name):new string[0];
+        return greeting.Concat(resident.lines).ToArray();
+    }
+    public static string Marker(ForestGameSession game,ForestNpc npc)
+    {
+        if(game==null||npc==null)return "";bool available=false;
+        if(game.story!=null&&game.story.Current!=null&&game.story.Current.resident==npc){if(game.story.Ready)return "?";available=!game.story.Accepted;}
+        if(game.quests!=null)foreach(var id in ForestQuestProgress.Ids)
+        {
+            if(!AssignedTo(id,npc)||game.quests.Hidden(id))continue;var q=game.quests.Get(id);if(q.completed)continue;
+            if(q.accepted&&game.quests.CanComplete(id))return "?";if(!q.accepted)available=true;
+        }
+        return available?"!":"";
+    }
+}

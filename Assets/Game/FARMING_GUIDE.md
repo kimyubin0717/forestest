@@ -1,4 +1,6 @@
-﻿현재 삽 선행 조건은 제거되었습니다. 최신 거래 규칙: [TRADING_GUIDE.md](TRADING_GUIDE.md).
+현재 파트별 수정 위치와 작업 범위는 [PARTS.md](../../PARTS.md)를 기준으로 합니다. 이 문서의 이전 전체 연결·설치 메뉴를 부분 수정 때 다시 실행하지 않습니다.
+
+현재 삽 선행 조건은 제거되었습니다. 최신 거래 규칙: [TRADING_GUIDE.md](TRADING_GUIDE.md).
 
 # 농사 구역과 임포트 작물 안내
 
@@ -41,7 +43,7 @@ Expanded Work Zones
 
 ## 배치 도구
 
-편집 모드에서 게임 씬을 연 뒤 `Forest > Farming > Apply Imported Crop Assets`를 실행하면 기존 전시 작물을 농사 구역 아래 정리하고 품종별 재배밭을 구성합니다. 도구 소스는 `Assets/Game/Editor/ForestFarmAssetSetup.cs`입니다. 완료 후 씬을 확인하고 Ctrl+S로 저장하세요. 이미 구성된 씬에서 다시 실행하면 배치를 중복 생성하지 않습니다.
+편집 모드에서 게임 씬을 연 뒤 `Forest > Farming > Apply Imported Crop Assets`를 실행하면 기존 전시 작물을 농사 구역 아래 정리하고 품종별 재배밭을 구성합니다. 도구 소스는 `Assets/Game/Editor/Archive/Installers/Farming/ForestFarmAssetSetup.cs`입니다. 완료 후 씬을 확인하고 Ctrl+S로 저장하세요. 이미 구성된 씬에서 다시 실행하면 배치를 중복 생성하지 않습니다.
 
 이번 구성은 작물 모델 배치와 기존 경작 완료 시각 표현입니다. 현재는 괭이 수확과 수확물 드롭·I키 자원 가방이 연결되어 있습니다. 씨앗 심기와 시간에 따른 성장은 아직 없습니다. 수확한 작물은 재시작 전까지 다시 자라지 않습니다.
 

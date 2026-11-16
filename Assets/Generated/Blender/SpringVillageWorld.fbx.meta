@@ -1,0 +1,265 @@
+fileFormatVersion: 2
+guid: 409b1a0529ea07f488816da889ac48e5
+ModelImporter:
+  serializedVersion: 24200
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SV_Bark
+    second: {fileID: 2100000, guid: c9afecb560609084d8f3046467193241, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SV_Blue
+    second: {fileID: 2100000, guid: 04e7415574a4b6c48b3f9e1d3d0d19ba, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SV_Butter
+    second: {fileID: 2100000, guid: 0baa21ee091a5a24cb0295061462ab29, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SV_Cream
+    second: {fileID: 2100000, guid: 29b68ea6f54f2a248af87aafdb3820d5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SV_FlowerPink
+    second: {fileID: 2100000, guid: 5f42ac02fd37d7844a84cafe58a29783, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SV_FlowerWhite
+    second: {fileID: 2100000, guid: f8280faa0ed87224fb2a1fa4c03fa9c2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SV_FlowerYellow
+    second: {fileID: 2100000, guid: 7284c71f79e15cf41b9d33c2b13050dd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SV_Grass
+    second: {fileID: 2100000, guid: aea1e4aa8540a30409f3008a7935c7e0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SV_GrassLight
+    second: {fileID: 2100000, guid: c162b337e5d4993468781ef31b9064a1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SV_Honey
+    second: {fileID: 2100000, guid: 8e2c896c45d1f8849b73acf82011c98d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SV_Leaf
+    second: {fileID: 2100000, guid: 5cc0b8ec7d7a757448f6118207d755fb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SV_Metal
+    second: {fileID: 2100000, guid: 185a75b266662934f9f475b261e3b5c2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SV_Peach
+    second: {fileID: 2100000, guid: ca992d648dc588640b17f2c7d5ee0705, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SV_Road
+    second: {fileID: 2100000, guid: 56e7873703d0efa418dc508458d9dd40, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SV_Rock
+    second: {fileID: 2100000, guid: 1edce397c7beff4489abffd1fd3e734f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SV_RoofBlue
+    second: {fileID: 2100000, guid: 1e5a67e91495d6343910fe1f18b8cdb1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SV_RoofCoral
+    second: {fileID: 2100000, guid: 41733bbd15b1b754aa5fc1450c260799, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SV_RoofRed
+    second: {fileID: 2100000, guid: 08b0a6615ff09564e81ba750a82d913f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SV_RoofSlate
+    second: {fileID: 2100000, guid: 77b6958ece2e6674c8957e6d28a3c3ae, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SV_Rose
+    second: {fileID: 2100000, guid: 7336c8980d027c7428fa9e6d215cfa66, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SV_Sage
+    second: {fileID: 2100000, guid: 355e5b4b6609a3041b7a1f5a96783aea, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SV_ShutterBlue
+    second: {fileID: 2100000, guid: ac3d15f9b0e69dc48ae98c1a50dd481d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SV_ShutterGreen
+    second: {fileID: 2100000, guid: f13c763fcea3047489dabb0aa68cf97b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SV_ShutterRed
+    second: {fileID: 2100000, guid: 7a29ae67fe608df4f99fcdcc54148204, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SV_Snow
+    second: {fileID: 2100000, guid: aeef86fdfb734ae4e882bbc99a95036f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SV_Stone
+    second: {fileID: 2100000, guid: c71f772f612dbc144ae7ea44a54fed64, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SV_TreeGreen
+    second: {fileID: 2100000, guid: cd07b88dbf81c864fb155188979c0230, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SV_Trim
+    second: {fileID: 2100000, guid: de1edead061092d4292626edd92dca2c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SV_Water
+    second: {fileID: 2100000, guid: 99bc947b49d44544491f45f94f3dff47, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SV_White
+    second: {fileID: 2100000, guid: c70baa86aa3d829449a5b699f32761fd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SV_Window
+    second: {fileID: 2100000, guid: 0921bb84c7b265d48ab61f3ca37ca9c3, type: 2}
+  materials:
+    materialImportMode: 1
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 1
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

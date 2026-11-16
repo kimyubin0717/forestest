@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 599ab9e469e13494a80ae94d621726e4, type: 3}
+  m_Name: Ore_SilverOre
+  m_EditorClassIdentifier: Assembly-CSharp::ForestVoxelOreDefinition
+  oreId: SilverOre
+  displayName: "\uC740\uAD11\uC11D"
+  prefab: {fileID: 5726736157950912262, guid: 57f07252df4844e40a246a0274a39953, type: 3}
+  probability: 0.08
+  depthRange: {x: 8, y: 30}
+  scaleRange: {x: 0.35, y: 0.6}
+  yawRange: {x: 0, y: 360}
+  durability: 3
+  requiredTier: 3
+  reward: 3
+  item: 16
+  salePrice: 180

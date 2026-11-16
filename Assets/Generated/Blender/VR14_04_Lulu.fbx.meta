@@ -1,0 +1,255 @@
+fileFormatVersion: 2
+guid: 5cdfa0fcbd67af64c8973846ff8eda1a
+ModelImporter:
+  serializedVersion: 24200
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NPC_01_Naru_Body
+    second: {fileID: 2100000, guid: bef4fb89615f72e448605204ad74e317, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NPC_02_Dan_Body
+    second: {fileID: 2100000, guid: 14d2c25b30bc0d440bad81f44db40d22, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NPC_03_Bom_Body
+    second: {fileID: 2100000, guid: 37527c36cb23cf64eb1b15e4ca0a72ac, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NPC_AccessoryGold
+    second: {fileID: 2100000, guid: 597cfa3d360a21b448418bfb0ccd3ff2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NPC_AccessoryIvory
+    second: {fileID: 2100000, guid: 4dd29bfb906809e44b2d858d066ca159, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NPC_GlassesInk
+    second: {fileID: 2100000, guid: ea20a41147ae3c242bbdc1f78225d0d5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RP_WhiteBigWalkEyes
+    second: {fileID: 2100000, guid: d72fd7a95274706409e1b74883bdc6ed, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RP_WhiteBigWalkEyes.001
+    second: {fileID: 2100000, guid: dd6536e5077b03f419c151a63ce9717d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RP_WhiteBigWalkPupils
+    second: {fileID: 2100000, guid: 95e91cfebe5160f44865dac4d7b0c2bc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RP_WhiteBigWalkPupils.001
+    second: {fileID: 2100000, guid: abbd3852e2a6b2249a41bb60bf2af4b5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V14_04_Body
+    second: {fileID: 2100000, guid: 5168a7382ec6e2b46af60bafef5ed70d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V14_05_Body
+    second: {fileID: 2100000, guid: f1c6fb8487860c7428b2033c19cdd11d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V14_06_Body
+    second: {fileID: 2100000, guid: de100851dbcf2a04f8b3ec7ea3aa9f08, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V14_07_Body
+    second: {fileID: 2100000, guid: 9ae02cc626102284e8be85815c8347b8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V14_08_Body
+    second: {fileID: 2100000, guid: c9b9b7f314fceb541bcdb2c8296d72f6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V14_09_Body
+    second: {fileID: 2100000, guid: 797153da5f4c19f4a815418818504d6d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V14_10_Body
+    second: {fileID: 2100000, guid: 8469c38e14d1b5e45a807e91047b19a8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V14_11_Body
+    second: {fileID: 2100000, guid: 1c3caf0c2133d8041b0e7b4fd12ef889, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V14_12_Body
+    second: {fileID: 2100000, guid: 0ace3def73ae75e4b96b4be9fd79fcea, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V14_13_Body
+    second: {fileID: 2100000, guid: c0cd7ca60d83db5488da51707e62220a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V14_14_Body
+    second: {fileID: 2100000, guid: 81fbd09110ccd5440bae31d393deb24f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V14_CocoaFelt
+    second: {fileID: 2100000, guid: a75eda9413d0ed148a20a47117bc3614, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V14_DarkFrame
+    second: {fileID: 2100000, guid: bce1687acf7d8554ead999c766420ab6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V14_FlowerPink
+    second: {fileID: 2100000, guid: f35fc302bc327414a91b3508da3dfbde, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V14_Gold
+    second: {fileID: 2100000, guid: edcb2e612285c1a44892049a5ac60dc0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V14_Ivory
+    second: {fileID: 2100000, guid: 6d92d0537049bd84698434c8b007dcef, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V14_NavyCloth
+    second: {fileID: 2100000, guid: c3166bbf6c2fc8643a1dfdf7e0f72b4d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V14_Red
+    second: {fileID: 2100000, guid: f6b267dac4ba5a244a2a9105012e0cf6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: V14_Straw
+    second: {fileID: 2100000, guid: 7553c64e2b7674a40b6bb4a5f417dd87, type: 2}
+  materials:
+    materialImportMode: 1
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

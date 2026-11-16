@@ -1,0 +1,86 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+/// <summary>Left/right clicks extend the matching existing arm, then return it to guard.</summary>
+[DefaultExecutionOrder(-75)]
+[DisallowMultipleComponent]
+public sealed class ForestPlayerPunch : MonoBehaviour
+{
+    public ForestWhitePlayerAnimation rig;
+    private const float Duration = .34f, ExtensionTime = .10f, FistRadius = .095f;
+    private float leftStarted = float.NegativeInfinity, rightStarted = float.NegativeInfinity;
+    private bool leftContact, rightContact, hadControl;
+
+    private void Awake() { if (rig == null) rig = GetComponent<ForestWhitePlayerAnimation>(); }
+    private bool CanPunch => isActiveAndEnabled && rig != null && rig.player != null && rig.player.game != null &&
+        rig.player.game.CanControl && rig.player.vehicle == null && rig.tool != null && rig.tool.viewCamera != null &&
+        (!rig.tool.Equipped || rig.player.game.SelectedSlot < 6);
+    public bool IsPunching => Time.time - leftStarted < Duration || Time.time - rightStarted < Duration;
+
+    private void Update()
+    {
+        bool acceptClick = CanPunch && hadControl;
+        hadControl = CanPunch;
+        if (!acceptClick || Mouse.current == null) return;
+        if (Mouse.current.leftButton.wasPressedThisFrame) TryPunch(true);
+        if (Mouse.current.rightButton.wasPressedThisFrame) TryPunch(false);
+    }
+
+    public bool TryPunch(bool left)
+    {
+        if (!CanPunch || Time.time - (left ? leftStarted : rightStarted) < Duration) return false;
+        rig.tool.SetEquipped(false);
+        if (left) { leftStarted = Time.time; leftContact = false; }
+        else { rightStarted = Time.time; rightContact = false; }
+        return true;
+    }
+
+    private void LateUpdate()
+    {
+        if (!CanPunch || rig.tool.Equipped)
+        { leftStarted = rightStarted = float.NegativeInfinity; return; }
+        Pose(true, leftStarted, ref leftContact);
+        Pose(false, rightStarted, ref rightContact);
+    }
+
+    private void Pose(bool left, float started, ref bool contacted)
+    {
+        float elapsed = Time.time - started;
+        float extension = elapsed < ExtensionTime ? Mathf.SmoothStep(0, 1, elapsed / ExtensionTime) :
+            1 - Mathf.SmoothStep(0, 1, (elapsed - ExtensionTime) / (Duration - ExtensionTime));
+        float side = left ? -1 : 1;
+        var camera = rig.tool.viewCamera.transform;
+        Vector3 guard = new Vector3(side * .27f, -.30f, .42f);
+        Vector3 extended = new Vector3(side * .10f, -.12f, .98f);
+        Vector3 target = camera.TransformPoint(Vector3.Lerp(guard, extended, extension));
+        // Sweep from beside the camera so even a nearby wall can stop the fist.
+        Vector3 origin = camera.TransformPoint(new Vector3(0, -.22f, .02f));
+        Vector3 delta = target - origin;
+        var hits = Physics.SphereCastAll(origin, FistRadius, delta.normalized, delta.magnitude,
+            Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+        float nearest = delta.magnitude;
+        RaycastHit contact = default;
+        bool blocked = false;
+        foreach (var hit in hits)
+        {
+            if (hit.transform.IsChildOf(rig.player.transform) || hit.distance >= nearest) continue;
+            nearest = hit.distance; contact = hit; blocked = true;
+        }
+        if (blocked)
+        {
+            target = origin + delta.normalized * Mathf.Max(0, nearest - .015f);
+            if (!contacted && elapsed >= 0 && elapsed <= ExtensionTime + .06f)
+            {
+                contacted = true;
+                if (rig.tool.feedback != null) rig.tool.feedback.EmitPunch(contact.point);
+            }
+        }
+        rig.PoseHand(left, target, camera.rotation, 1 - extension);
+    }
+
+    private void OnDisable()
+    {
+        leftStarted = rightStarted = float.NegativeInfinity;
+        hadControl = false;
+    }
+}
