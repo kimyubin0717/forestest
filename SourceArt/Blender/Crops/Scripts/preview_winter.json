@@ -1,0 +1,1 @@
+{"tool":"execute_code","arguments":{"action":"execute","code":"var game=UnityEngine.Object.FindFirstObjectByType<ForestGameSession>();game.clock.Restore(22,12);foreach(var work in game.trees){var crop=work.GetComponent<ForestCropWork>();if(crop!=null)crop.RefreshSeason();}return \"Winter preview: only cabbage harvest patches are active.\";"}}

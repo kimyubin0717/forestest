@@ -14,7 +14,7 @@ public static class ForestScenario
         public string[] Thanks => groups.Where(g=>g.label.Contains("보고")||g.label.Contains("전달 후")||g.label.Contains("다음 연결")).SelectMany(g=>g.lines).ToArray();
         public string[] Waiting => groups.Where(g=>g.label.Contains("진행 중")||g.label.Contains("성장 중")||g.label.Contains("아직 읽지")||g.label=="waiting").SelectMany(g=>g.lines).ToArray();
     }
-    [Serializable] public sealed class Resident { public string name;public string[] lines; }
+    [Serializable] public sealed class Resident { public string name;public string[] lines,firstWork,upgrade,deep,repaid; }
     [Serializable] public sealed class Record { public string title,body; }
     [Serializable] public sealed class Script
     {
@@ -35,6 +35,7 @@ public static class ForestScenario
             return script;
         }
     }
+    public static string FirstSpeech(string[] lines)=>lines.FirstOrDefault(l=>!l.StartsWith("플레이어:")&&!l.StartsWith("["));
     public static Quest QuestText(string id)=>Text.quests.FirstOrDefault(q=>q.id==id);
     public static string[] Speaker(string[] lines,string name)=>lines.Where(l=>l.StartsWith(name+":" ,StringComparison.Ordinal)).ToArray();
     public static void Apply(ForestGameSession game)
@@ -42,8 +43,8 @@ public static class ForestScenario
         if(game.story!=null)for(int i=0;i<Mathf.Min(3,game.story.chapters.Length);i++)
         {
             var c=game.story.chapters[i];var t=Text.festival[i];c.title=t.title;
-            c.request=t.Offer.FirstOrDefault(l=>!l.StartsWith("플레이어:"))??t.title;
-            c.thanks=string.Join("\n",t.Thanks);
+            c.request=FirstSpeech(t.Offer)??t.title;
+            c.thanks=FirstSpeech(t.Thanks)??t.title;
         }
         if(game.expedition!=null){game.expedition.titles=Text.records.Select(r=>r.title).ToArray();game.expedition.bodies=Text.records.Select(r=>r.body).ToArray();game.expedition.bodies[3]=string.Join("\n\n",QuestText("B206").Offer)+"\n\n"+game.expedition.bodies[3];}
     }

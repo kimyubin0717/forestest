@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ForestVoxelOreDefinition
   oreId: Diamond
   displayName: "\uB2E4\uC774\uC544\uBAAC\uB4DC"
-  prefab: {fileID: 6860563724139819327, guid: 1798abff3c935d84fa475fb968d2a461, type: 3}
+  prefab: {fileID: 919132149155446097, guid: 8689ec601b4cae74382faca840dac56f, type: 3}
   probability: 0.12
   depthRange: {x: 12, y: 30}
   scaleRange: {x: 0.35, y: 0.6}

@@ -8,6 +8,10 @@ public sealed class ForestPoweredDrill : MonoBehaviour
     private float nextWork;
     private void Update()
     {
+        // The electric drill whirs while the trigger is held (the blast drill booms per dig in ForestVoxelMining).
+        if (tool != null && tool.game != null && tool.game.CanControl && tool.Equipped && tool.game.SelectedSlot == 6 &&
+            ForestVehicle.Mounted(tool.game) == null && Mouse.current != null && Mouse.current.leftButton.isPressed)
+            ForestSounds.Loop(this, ForestSoundId.DrillLoop, null, .9f);
         if (tool == null || tool.game == null || !tool.game.CanControl || !tool.Equipped ||
             ForestVehicle.Mounted(tool.game) != null || tool.game.SelectedSlot < 6 || Mouse.current == null || !Mouse.current.leftButton.isPressed || Time.time < nextWork) return;
         nextWork = Time.time + (tool.game.SelectedSlot == 7 ? .45f : .18f);
@@ -16,9 +20,10 @@ public sealed class ForestPoweredDrill : MonoBehaviour
         foreach (var anchor in tool.heldTool.GetComponentsInChildren<Transform>()) if (anchor.name.EndsWith("ContactTip")) tip = anchor;
         if (tip == null) return;
         // Downward work follows the physical bit, which sits below the reticle.
+        // Holding the trigger keeps digging: the bit reaches up to 1.2 m past the tip as the face recedes.
         var direction = tip.position - camera.position;
-        if (!Physics.Raycast(camera.position, direction.normalized, out var hit, Mathf.Min(2.6f, direction.magnitude + .5f), Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) ||
-            Vector3.Distance(tip.position, hit.point) > .5f) return;
+        const float reach = 1.2f;
+        if (!Physics.Raycast(camera.position, direction.normalized, out var hit, Mathf.Min(2.7f, direction.magnitude + reach), Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) return;
         var cell = hit.collider.GetComponentInParent<ForestDigCell>();
         if (cell == null && hit.collider.GetComponentInParent<ForestVoxelChunk>() == null && hit.collider.GetComponentInParent<ForestVoxelOre>() == null) return;
         if (ForestVoxelMining.TryHit(tool.game, hit.collider, hit.point)) return;

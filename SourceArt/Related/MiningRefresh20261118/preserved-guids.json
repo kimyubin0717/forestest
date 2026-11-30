@@ -1,0 +1,22 @@
+{
+  "Assets/Generated/Blender/RM_CavernShell.fbx": "a1e689c19f146be4cb21c817443509d2",
+  "Assets/Game/World/RoundMine/Prefabs/RM_CavernShell.prefab": "f527b37f6e40b714189a563c80b64262",
+  "Assets/Generated/Blender/RM_CavernRoof.fbx": "dc3074e98f037bb4abd0f60dc7e431c2",
+  "Assets/Game/World/RoundMine/Prefabs/RM_CavernRoof.prefab": "f61fb39bae1b4e24f85d1cffc3eaf110",
+  "Assets/Generated/Blender/RM_MineTimbers.fbx": "cfa282dfcfbeb2547a4f1d18d51c9d31",
+  "Assets/Game/World/RoundMine/Prefabs/RM_MineTimbers.prefab": "b577c5022df882346a69652c021db1a9",
+  "Assets/Generated/Blender/SM14_SlopeEntry_12m.fbx": "cf3a6d2197cc39842919c63c975105f8",
+  "Assets/Game/World/SlopedMine/Prefabs/SM14_SlopeEntry_12m.prefab": "caa849116c9bc284095e95314b1ecbc2",
+  "Assets/Generated/Blender/SM14_SlopeDarkRock_12m.fbx": "05a418e111677d148b2db2af4b72f055",
+  "Assets/Game/World/SlopedMine/Prefabs/SM14_SlopeDarkRock_12m.prefab": "fbf9bbc559069c841acf87f1bad9ec45",
+  "Assets/Generated/Blender/SM14_SlopeDeep_12m.fbx": "f25577c4b7c940844b7adde9da5dde59",
+  "Assets/Game/World/SlopedMine/Prefabs/SM14_SlopeDeep_12m.prefab": "e852a99572a20904fb6f119d9c6b40f8",
+  "Assets/Generated/Blender/MG14_BendLeft_90.fbx": "9696a4f0b3751d74288fcf38a2544c50",
+  "Assets/Game/World/SlopedMine/Prefabs/MG14_BendLeft_90.prefab": "d3cb60626908024459bb6cc7b1eba3ae",
+  "Assets/Generated/Blender/MG14_BendRight_90.fbx": "21611b9ee7becc246869eda4f73892b0",
+  "Assets/Game/World/SlopedMine/Prefabs/MG14_BendRight_90.prefab": "6dc0611aa760dd04f8cbcbeba5d9fb15",
+  "Assets/Generated/Blender/MG14_PassingBay_12m.fbx": "0247ac0c18b591344a490049057436c9",
+  "Assets/Game/World/SlopedMine/Prefabs/MG14_PassingBay_12m.prefab": "7e81c0f5b1964a64cae0add8c6d3f79d",
+  "Assets/Generated/Blender/MG14_TruthRoom_Open.fbx": "c697f33c96332d441909c0f321f44742",
+  "Assets/Game/World/SlopedMine/Prefabs/MG14_TruthRoom_Open.prefab": "831dfa56ca5238d43ae605afd03d573d"
+}

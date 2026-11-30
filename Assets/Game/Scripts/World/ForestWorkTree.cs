@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 /// <summary>공통 진행도/보상 처리. 대상별 규칙은 같은 오브젝트의 ForestWorkBehaviour가 담당합니다.</summary>
 [DisallowMultipleComponent]
@@ -145,8 +145,10 @@ public sealed class ForestWorkTree : MonoBehaviour
         game.CompleteJob(reward, DisplayName);
         var yield=GetComponent<ForestResourceYield>();
         if(yield!=null)yield.Drop(game);
-        if(GetComponent<ForestTreeWork>()!=null){GetComponent<ForestTreeWork>().MarkCut();game.quests?.Record("woodwork");}
-        GetComponent<ForestCropPlant>()?.Harvested();
+        if(GetComponent<ForestTreeWork>()!=null){GetComponent<ForestTreeWork>().MarkCut();game.quests?.Record("woodwork");ForestSounds.Play(ForestSoundId.TreeFall,transform.position);}
+        var crop=GetComponent<ForestCropPlant>();
+        if(crop==null){var cropWork=GetComponent<ForestCropWork>();if(cropWork!=null)crop=cropWork.plant;}
+        if(crop!=null)crop.Harvested();
         return true;
     }
 

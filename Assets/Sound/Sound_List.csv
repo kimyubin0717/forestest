@@ -1,0 +1,39 @@
+﻿file,label,seconds,loop,channels,peak_db,rms_db,seam
+Movement/Footstep_Dirt.wav,흙 발소리,0.42,False,1,-4.88,-26.98,0.0
+Movement/Footstep_Grass.wav,풀 발소리,0.42,False,1,-4.88,-26.0,0.0
+Movement/Footstep_Stone.wav,돌 발소리,0.42,False,1,-4.88,-27.04,0.0
+Movement/Footstep_Wood.wav,나무 바닥 발소리,0.42,False,1,-4.88,-21.01,0.0
+Movement/Jump.wav,점프,0.32,False,1,-6.38,-27.29,0.0
+Movement/Land.wav,착지,0.5,False,1,-3.35,-23.43,0.0
+Tools/Tool_Equip.wav,장비 교체,0.45,False,1,-6.02,-31.16,0.0
+Tools/Tool_Miss.wav,도구 헛치기,0.49,False,1,-5.04,-19.37,0.0
+Tools/Punch_Impact.wav,맨손 타격,0.55,False,1,-3.61,-28.25,0.0
+Tools/Axe_Hit.wav,도끼 타격,0.75,False,1,-1.94,-25.99,0.0
+Tools/Tree_Fall.wav,나무 쓰러짐,2.67,False,1,-2.85,-32.44,0.0
+Tools/Pickaxe_Hit.wav,곡괭이 타격,0.5,False,1,-2.85,-18.14,0.0
+Tools/Ore_Break.wav,광석 깨짐,1.25,False,1,-2.85,-22.77,0.0
+Tools/Soil_Dig.wav,흙 굴착,0.85,False,1,-2.85,-22.7,0.0
+Tools/Drill_Loop.wav,드릴 작동,5.8,True,1,-4.44,-18.92,0.0
+Tools/Blast_Drill.wav,폭발 드릴,2.7,False,1,-2.38,-27.24,0.0
+Tools/Mine_Section_Clear.wav,광산 구역 정리 완료,1.62,False,1,-2.85,-17.66,0.0
+Farming/Till.wav,경작,1.1,False,1,-2.85,-23.78,0.0
+Farming/Plant.wav,씨앗 심기,0.55,False,1,-6.38,-35.31,0.0
+Farming/Water.wav,물 주기,1.8,False,1,-4.73,-26.28,0.0
+Farming/Harvest.wav,수확,0.7,False,1,-6.02,-28.76,0.0
+Vehicles/Bicycle_Ride_Loop.wav,자전거 주행,6.8,True,1,-6.02,-30.14,0.0
+Vehicles/Excavator_Engine_Loop.wav,굴착기 엔진,7.8,True,1,-4.88,-25.44,0.0
+Vehicles/Excavator_Work_Loop.wav,굴착기 작업,8.8,True,1,-4.01,-25.22,0.0
+Life/Door.wav,문 열기·닫기,3.3,False,1,-4.15,-28.74,0.0
+Life/Item_Pickup.wav,아이템 획득,0.57,False,1,-4.73,-18.24,0.0
+Life/Trade_Complete.wav,거래 완료,0.91,False,1,-2.85,-17.96,0.0
+Life/Quest_Accept.wav,퀘스트 수락,0.97,False,1,-2.85,-17.06,0.0
+Life/Quest_Complete.wav,퀘스트 완료,1.5,False,1,-2.85,-16.54,0.0
+Life/Save_Sleep_Complete.wav,저장·수면 완료,1.77,False,1,-5.19,-19.52,0.0
+UI/UI_Select.wav,선택·클릭,0.115,False,1,-7.54,-14.55,0.0
+UI/UI_Cancel.wav,취소·닫기,0.23,False,1,-7.54,-17.67,0.0
+UI/UI_Denied.wav,사용 불가,0.26,False,1,-6.94,-15.65,0.0
+Ambience/Wind_Leaves_Loop.wav,바람·나뭇잎,23.8,True,2,-9.12,-27.72,0.0
+Ambience/Day_Birds_Loop.wav,낮의 새,24.8,True,2,-7.96,-31.94,0.0
+Ambience/Night_Insects_Loop.wav,밤의 벌레,27.8,True,2,-9.9,-26.92,0.0
+Ambience/Water_Stream_Loop.wav,물 흐름,21.8,True,2,-7.96,-42.23,0.0
+Ambience/Cave_Drips_Loop.wav,동굴 울림·물방울,27.8,True,2,-8.87,-44.81,0.0

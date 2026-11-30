@@ -7,6 +7,26 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Mine_CutRock
+    second: {fileID: 2100000, guid: 1f3c946b4975c5e47935bba39bde5f4b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mine_Iron
+    second: {fileID: 2100000, guid: ba4d525305fa986409ebe2b9ba53e172, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mine_Lamp
+    second: {fileID: 2100000, guid: 555c67f8673373149b92ff4bd21ef54d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mine_Timber
+    second: {fileID: 2100000, guid: 37790264a0863574ba3648b7943d58cb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: RM_Floor
     second: {fileID: 2100000, guid: f4a60ec02901871459cff456f5872642, type: 2}
   - first:
@@ -81,12 +101,12 @@ ModelImporter:
     importPhysicalCameras: 1
     importVisibility: 1
     importBlendShapes: 1
-    importCameras: 1
-    importLights: 1
+    importCameras: 0
+    importLights: 0
     nodeNameCollisionStrategy: 1
     fileIdsGeneration: 2
     swapUVChannels: 0
-    generateSecondaryUV: 0
+    generateSecondaryUV: 1
     useFileUnits: 1
     keepQuads: 0
     weldVertices: 1

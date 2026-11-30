@@ -1,0 +1,256 @@
+{
+  "materials": [
+    {
+      "name": "NQ_Bark",
+      "normal": null,
+      "color": [
+        1.0,
+        0.8799999952316284,
+        0.7200000286102295
+      ],
+      "texture": "bark01_bottom.tga",
+      "alpha": false,
+      "metallic": 0.0
+    },
+    {
+      "name": "NQ_CarrotFruit",
+      "normal": null,
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "Cartoon_Farm_Crops_Carrot_Fruit_Albedo.png",
+      "alpha": false,
+      "metallic": 0.0
+    },
+    {
+      "name": "NQ_CarrotPlant",
+      "normal": null,
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "Cartoon_Farm_Crops_Carrot_Plant_Albedo.png",
+      "alpha": true,
+      "metallic": 0.0
+    },
+    {
+      "name": "NQ_Copper",
+      "normal": null,
+      "color": [
+        0.5400000214576721,
+        0.30000001192092896,
+        0.12999999523162842
+      ],
+      "texture": null,
+      "alpha": false,
+      "metallic": 0.6000000238418579
+    },
+    {
+      "name": "NQ_CornFruit",
+      "normal": null,
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "Cartoon_Farm_Crops_Corn_Fruit_Albedo.png",
+      "alpha": false,
+      "metallic": 0.0
+    },
+    {
+      "name": "NQ_CornPlant",
+      "normal": null,
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "Cartoon_Farm_Crops_Corn_Plant_Albedo.png",
+      "alpha": true,
+      "metallic": 0.0
+    },
+    {
+      "name": "NQ_CutWood",
+      "normal": null,
+      "color": [
+        0.699999988079071,
+        0.47999998927116394,
+        0.23999999463558197
+      ],
+      "texture": null,
+      "alpha": false,
+      "metallic": 0.0
+    },
+    {
+      "name": "NQ_EggplantFruit",
+      "normal": null,
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "Cartoon_Farm_Crops_Eggplant_Fruit_Albedo.png",
+      "alpha": false,
+      "metallic": 0.0
+    },
+    {
+      "name": "NQ_EggplantPlant",
+      "normal": null,
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "Cartoon_Farm_Crops_Eggplant_Plant_Albedo.png",
+      "alpha": true,
+      "metallic": 0.0
+    },
+    {
+      "name": "NQ_Granite",
+      "normal": "GraniteNormal.png",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "texture": "GraniteAlbedo.png",
+      "alpha": false,
+      "metallic": 0.0
+    },
+    {
+      "name": "NQ_Iron",
+      "normal": null,
+      "color": [
+        0.30000001192092896,
+        0.36000001430511475,
+        0.38999998569488525
+      ],
+      "texture": null,
+      "alpha": false,
+      "metallic": 0.5
+    },
+    {
+      "name": "NQ_Leaves0",
+      "normal": null,
+      "color": [
+        1.0,
+        1.0,
+        0.8299999833106995
+      ],
+      "texture": "tree_branches.png",
+      "alpha": true,
+      "metallic": 0.0
+    },
+    {
+      "name": "NQ_Leaves1",
+      "normal": null,
+      "color": [
+        0.8199999928474426,
+        1.0,
+        0.8799999952316284
+      ],
+      "texture": "tree_branches.png",
+      "alpha": true,
+      "metallic": 0.0
+    },
+    {
+      "name": "NQ_Leaves2",
+      "normal": null,
+      "color": [
+        0.949999988079071,
+        1.0,
+        0.6800000071525574
+      ],
+      "texture": "tree_branches.png",
+      "alpha": true,
+      "metallic": 0.0
+    },
+    {
+      "name": "NQ_PumpkinFruit",
+      "normal": null,
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "Cartoon_Farm_Crops_Pumpkin_Fruit_Albedo.png",
+      "alpha": false,
+      "metallic": 0.0
+    },
+    {
+      "name": "NQ_PumpkinPlant",
+      "normal": null,
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "Cartoon_Farm_Crops_Pumpkin_Plant_Albedo.png",
+      "alpha": true,
+      "metallic": 0.0
+    },
+    {
+      "name": "NQ_Quartz",
+      "normal": "GraniteNormal.png",
+      "color": [
+        1.3,
+        1.3,
+        1.22
+      ],
+      "texture": "GraniteAlbedo.png",
+      "alpha": false,
+      "metallic": 0.0
+    },
+    {
+      "name": "NQ_TomatoFruit",
+      "normal": null,
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "Cartoon_Farm_Crops_Tomato_Fruit_Albedo.png",
+      "alpha": false,
+      "metallic": 0.0
+    },
+    {
+      "name": "NQ_TomatoPlant",
+      "normal": null,
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "Cartoon_Farm_Crops_Tomato_Plant_Albedo.png",
+      "alpha": true,
+      "metallic": 0.0
+    },
+    {
+      "name": "NQ_TurnipFruit",
+      "normal": null,
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "Cartoon_Farm_Crops_Turnip_Fruit_Albedo.png",
+      "alpha": false,
+      "metallic": 0.0
+    },
+    {
+      "name": "NQ_TurnipPlant",
+      "normal": null,
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "texture": "Cartoon_Farm_Crops_Turnip_Plant_Albedo.png",
+      "alpha": true,
+      "metallic": 0.0
+    }
+  ]
+}

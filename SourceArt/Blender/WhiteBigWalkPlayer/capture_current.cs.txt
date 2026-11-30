@@ -1,0 +1,5 @@
+var name=UnityEditor.SessionState.GetString("WBWCapture","");
+var cam=name.StartsWith("Unity_Body")?GameObject.Find("White Body Preview Camera").GetComponent<Camera>():GameObject.Find("__ForwardGripPlaySession").GetComponent<ForestGameSession>().tool.viewCamera;
+var rt=RenderTexture.GetTemporary(1280,720,24,RenderTextureFormat.ARGB32);var old=RenderTexture.active;var target=cam.targetTexture;Texture2D image=null;
+try{cam.targetTexture=rt;cam.Render();RenderTexture.active=rt;image=new Texture2D(1280,720,TextureFormat.RGB24,false);image.ReadPixels(new Rect(0,0,1280,720),0,0);image.Apply();System.IO.File.WriteAllBytes("C:/Users/pkt10/Documents/Codex3D/Models/WhiteBigWalkPlayer/"+name+".png",image.EncodeToPNG());return "Captured updated runtime skin pose "+name;}
+finally{cam.targetTexture=target;RenderTexture.active=old;RenderTexture.ReleaseTemporary(rt);if(image!=null)UnityEngine.Object.Destroy(image);}

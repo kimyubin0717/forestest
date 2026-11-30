@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>FOREST WORK · 현재 UI HTML 미리보기</title>
+  <meta name="description" content="Forest의 현재 Unity UI를 HTML로 옮긴 로컬 미리보기. 시작, HUD, 가방, 거래, 대화, 휴식 화면을 확인합니다.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="preview-model.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="preview-shell">
+    <header class="preview-header">
+      <div class="brand"><svg width="26" height="34" viewBox="0 0 26 34" fill="none" aria-hidden="true"><path d="M13 2 3 17h6L1 28h24l-8-11h6L13 2Z" stroke="currentColor" stroke-width="1.4"/><path d="M13 28v6" stroke="currentColor" stroke-width="1.4"/></svg><div>FOREST WORK<span>숲에서 만드는 작은 하루</span></div></div>
+      <div class="preview-meta"><span class="status-dot"></span>현재 UI · HTML PREVIEW <span>2026.11.07</span></div>
+    </header>
+    <nav id="screen-nav" class="screen-nav" aria-label="미리볼 UI 화면">
+      <button type="button" data-screen="title" aria-current="page">시작 화면</button>
+      <button type="button" data-screen="playing">플레이 HUD</button>
+      <button type="button" data-screen="inventory">가방</button>
+      <button type="button" data-screen="shop">상점</button>
+      <button type="button" data-screen="dialogue">주민 대화</button>
+      <button type="button" data-screen="pause">휴식</button>
+      <button type="button" data-screen="help">조작 안내</button>
+      <button type="button" data-screen="success">완료</button>
+      <button type="button" data-screen="sleeping">수면</button>
+    </nav>
+    <main class="stage" id="stage" aria-label="Forest 게임 UI 미리보기">
+      <div class="world" aria-hidden="true"></div>
+      <div class="stage-base" id="stage-base">
+        <div id="screen-content"></div>
+        <div id="toast" class="card toast" role="status" aria-live="polite" hidden></div>
+      </div>
+    </main>
+    <footer class="preview-footer">
+      <div class="preview-caption"><span id="screen-caption">시작 화면</span><span>960 × 540 · UI 배율 0.78</span></div>
+      <div class="preview-controls" id="preview-controls" aria-label="UI 동작을 확인하는 예시 조작"></div>
+      <p class="local-note">현재 UI 소스의 색상·문구·화면 구성을 옮겼습니다. 아래 예시 조작으로 화면 상태를 확인할 수 있습니다. <kbd>I</kbd> 가방 <kbd>Esc</kbd> 휴식 <kbd>E</kbd> 대화 <kbd>1</kbd>~<kbd>3</kbd> 도구 선택</p>
+      <p class="local-note">Unity 소스 <code>Assets/Game/Scripts/UI</code> · HTML과 브라우저 체크포인트는 독립된 미리보기 데이터입니다.</p>
+    </footer>
+  </div>
+</body>
+</html>

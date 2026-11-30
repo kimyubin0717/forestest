@@ -1,0 +1,38 @@
+[
+  {
+    "name": "SmallFlowerbed",
+    "name_ko": "작은 꽃밭",
+    "mesh_objects": 2,
+    "triangles": 2584
+  },
+  {
+    "name": "StreetLamp",
+    "name_ko": "가로등",
+    "mesh_objects": 2,
+    "triangles": 216
+  },
+  {
+    "name": "Mailbox",
+    "name_ko": "우편함",
+    "mesh_objects": 3,
+    "triangles": 172
+  },
+  {
+    "name": "SmallGarden",
+    "name_ko": "작은 정원",
+    "mesh_objects": 3,
+    "triangles": 1948
+  },
+  {
+    "name": "WoodFenceStraight",
+    "name_ko": "나무 울타리 · 직선",
+    "mesh_objects": 1,
+    "triangles": 186
+  },
+  {
+    "name": "WoodFenceCorner",
+    "name_ko": "나무 울타리 · 모서리",
+    "mesh_objects": 1,
+    "triangles": 354
+  }
+]

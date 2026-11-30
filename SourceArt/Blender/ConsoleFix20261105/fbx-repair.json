@@ -1,0 +1,75 @@
+[
+  {
+    "name": "ConnectionTestTree",
+    "source": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\ConnectionTestTree.blend",
+    "source_hash": "fea25b123e78c0103605c96440e79443a7b65abb550c4fc7d58c850f8551d350",
+    "export": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\ConsoleFix20261105\\ConnectionTestTree.fbx",
+    "objects": 3,
+    "triangulated": true
+  },
+  {
+    "name": "ForestMapVillage600",
+    "source": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\ForestVillage20261103\\ForestMapVillage600.blend",
+    "source_hash": "a25d3bdad68fe08b391fb2311d3c1225a42d0c61f9eaddb91b4cfa69943a35da",
+    "repair_from_existing_fbx": true,
+    "export": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\ConsoleFix20261105\\ForestMapVillage600.fbx",
+    "objects": 49,
+    "triangulated": true
+  },
+  {
+    "name": "MedievalWorldDistricts",
+    "source": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\MedievalDistricts20261103\\MedievalWorldDistricts.blend",
+    "source_hash": "0f2c9358f1430a04646b80e2e19f4aedf1eb773947ab25be7904a651d6a93c3b",
+    "export": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\ConsoleFix20261105\\MedievalWorldDistricts.fbx",
+    "objects": 140,
+    "triangulated": true
+  },
+  {
+    "name": "MedievalWorkKit",
+    "source": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\MedievalDistricts20261103\\MedievalWorldDistricts.blend",
+    "source_hash": "0f2c9358f1430a04646b80e2e19f4aedf1eb773947ab25be7904a651d6a93c3b",
+    "export": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\ConsoleFix20261105\\MedievalWorkKit.fbx",
+    "objects": 4,
+    "triangulated": true
+  },
+  {
+    "name": "NQ_Carrot_Fruit",
+    "source": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\NaturePolish20261104\\NatureQualityAssets.blend",
+    "source_hash": "be099988d6d0d03d4a12124bdfcfe297f56501bb7102807022261dd34b657834",
+    "export": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\ConsoleFix20261105\\NQ_Carrot_Fruit.fbx",
+    "objects": 1,
+    "triangulated": true
+  },
+  {
+    "name": "NQ_Carrot_Plant",
+    "source": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\NaturePolish20261104\\NatureQualityAssets.blend",
+    "source_hash": "be099988d6d0d03d4a12124bdfcfe297f56501bb7102807022261dd34b657834",
+    "export": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\ConsoleFix20261105\\NQ_Carrot_Plant.fbx",
+    "objects": 1,
+    "triangulated": true
+  },
+  {
+    "name": "NQ_Pumpkin_Plant",
+    "source": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\NaturePolish20261104\\NatureQualityAssets.blend",
+    "source_hash": "be099988d6d0d03d4a12124bdfcfe297f56501bb7102807022261dd34b657834",
+    "export": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\ConsoleFix20261105\\NQ_Pumpkin_Plant.fbx",
+    "objects": 1,
+    "triangulated": true
+  },
+  {
+    "name": "NQ_Turnip_Plant",
+    "source": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\NaturePolish20261104\\NatureQualityAssets.blend",
+    "source_hash": "be099988d6d0d03d4a12124bdfcfe297f56501bb7102807022261dd34b657834",
+    "export": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\ConsoleFix20261105\\NQ_Turnip_Plant.fbx",
+    "objects": 1,
+    "triangulated": true
+  },
+  {
+    "name": "SpringVillageWorld",
+    "source": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\SpringVillage20261104\\SpringVillageWorld.blend",
+    "source_hash": "d3e13d44dd1ea1704fd140c3ca242a2b17b67f9b0996c085b7ee44b9692062c9",
+    "export": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\ConsoleFix20261105\\SpringVillageWorld.fbx",
+    "objects": 136,
+    "triangulated": true
+  }
+]

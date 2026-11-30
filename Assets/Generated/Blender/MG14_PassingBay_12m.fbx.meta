@@ -3,7 +3,42 @@ guid: 0247ac0c18b591344a490049057436c9
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mine_CutRock
+    second: {fileID: 2100000, guid: 1f3c946b4975c5e47935bba39bde5f4b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mine_Earth
+    second: {fileID: 2100000, guid: 5bb25191df1ef804182ae2c3c8f40fb9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mine_EarthDark
+    second: {fileID: 2100000, guid: cc69a98850773bb4fa94686387978b8b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mine_EarthMid
+    second: {fileID: 2100000, guid: 5045b448a8964cb439c01a4fcc2271b4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mine_Iron
+    second: {fileID: 2100000, guid: ba4d525305fa986409ebe2b9ba53e172, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mine_Lamp
+    second: {fileID: 2100000, guid: 555c67f8673373149b92ff4bd21ef54d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mine_Timber
+    second: {fileID: 2100000, guid: 37790264a0863574ba3648b7943d58cb, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -46,7 +81,7 @@ ModelImporter:
     nodeNameCollisionStrategy: 1
     fileIdsGeneration: 2
     swapUVChannels: 0
-    generateSecondaryUV: 0
+    generateSecondaryUV: 1
     useFileUnits: 1
     keepQuads: 0
     weldVertices: 1
@@ -79,7 +114,7 @@ ModelImporter:
     blendShapeNormalImportMode: 1
     normalSmoothingSource: 0
   referencedClips: []
-  importAnimation: 1
+  importAnimation: 0
   humanDescription:
     serializedVersion: 3
     human: []

@@ -1,0 +1,56 @@
+[
+  {
+    "name": "ConnectionTestTree",
+    "retained": true,
+    "sameMeshes": true,
+    "maxBoundsDifference": 0.0
+  },
+  {
+    "name": "ForestMapVillage600",
+    "retained": true,
+    "sameMeshes": true,
+    "maxBoundsDifference": 0.0
+  },
+  {
+    "name": "MedievalWorldDistricts",
+    "retained": true,
+    "sameMeshes": true,
+    "maxBoundsDifference": 0.0
+  },
+  {
+    "name": "MedievalWorkKit",
+    "retained": true,
+    "sameMeshes": true,
+    "maxBoundsDifference": 0.0
+  },
+  {
+    "name": "NQ_Carrot_Fruit",
+    "retained": true,
+    "sameMeshes": true,
+    "maxBoundsDifference": 0.0
+  },
+  {
+    "name": "NQ_Carrot_Plant",
+    "retained": true,
+    "sameMeshes": true,
+    "maxBoundsDifference": 0.0
+  },
+  {
+    "name": "NQ_Pumpkin_Plant",
+    "retained": true,
+    "sameMeshes": true,
+    "maxBoundsDifference": 0.0
+  },
+  {
+    "name": "NQ_Turnip_Plant",
+    "retained": true,
+    "sameMeshes": true,
+    "maxBoundsDifference": 0.0
+  },
+  {
+    "name": "SpringVillageWorld",
+    "retained": true,
+    "sameMeshes": true,
+    "maxBoundsDifference": 0.0
+  }
+]

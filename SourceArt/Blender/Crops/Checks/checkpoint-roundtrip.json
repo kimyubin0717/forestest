@@ -1,0 +1,2124 @@
+{
+    "version": 1,
+    "scene": "ForestPlayground",
+    "checkpointName": "Seasonal farm verification",
+    "savedAt": "2026-11-05T11:05:27.7458290Z",
+    "position": {
+        "x": 0.0,
+        "y": 1.1200000047683716,
+        "z": -19.0
+    },
+    "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+    },
+    "pitch": 6.0,
+    "money": 0,
+    "debt": 0,
+    "jobs": 12,
+    "selectedSlot": 2,
+    "day": 1,
+    "hour": 12.0,
+    "owned": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+    ],
+    "equipped": true,
+    "axeCollected": false,
+    "bag": [
+        {
+            "item": 12,
+            "count": 7
+        },
+        {
+            "item": 0,
+            "count": 0
+        },
+        {
+            "item": 0,
+            "count": 0
+        },
+        {
+            "item": 0,
+            "count": 0
+        },
+        {
+            "item": 0,
+            "count": 0
+        },
+        {
+            "item": 0,
+            "count": 0
+        },
+        {
+            "item": 0,
+            "count": 0
+        },
+        {
+            "item": 0,
+            "count": 0
+        },
+        {
+            "item": 0,
+            "count": 0
+        },
+        {
+            "item": 0,
+            "count": 0
+        },
+        {
+            "item": 0,
+            "count": 0
+        },
+        {
+            "item": 0,
+            "count": 0
+        },
+        {
+            "item": 0,
+            "count": 0
+        },
+        {
+            "item": 0,
+            "count": 0
+        },
+        {
+            "item": 0,
+            "count": 0
+        },
+        {
+            "item": 0,
+            "count": 0
+        },
+        {
+            "item": 0,
+            "count": 0
+        },
+        {
+            "item": 0,
+            "count": 0
+        },
+        {
+            "item": 0,
+            "count": 0
+        },
+        {
+            "item": 0,
+            "count": 0
+        },
+        {
+            "item": 0,
+            "count": 0
+        },
+        {
+            "item": 0,
+            "count": 0
+        },
+        {
+            "item": 0,
+            "count": 0
+        },
+        {
+            "item": 0,
+            "count": 0
+        },
+        {
+            "item": 0,
+            "count": 0
+        },
+        {
+            "item": 0,
+            "count": 0
+        },
+        {
+            "item": 0,
+            "count": 0
+        },
+        {
+            "item": 0,
+            "count": 0
+        },
+        {
+            "item": 0,
+            "count": 0
+        },
+        {
+            "item": 0,
+            "count": 0
+        },
+        {
+            "item": 0,
+            "count": 0
+        },
+        {
+            "item": 0,
+            "count": 0
+        },
+        {
+            "item": 0,
+            "count": 0
+        },
+        {
+            "item": 0,
+            "count": 0
+        },
+        {
+            "item": 0,
+            "count": 0
+        },
+        {
+            "item": 0,
+            "count": 0
+        }
+    ],
+    "work": [
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 55[0]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 53[1]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 8[2]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 12[3]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Turnip_Plant[0]",
+            "progress": 3,
+            "prepared": false,
+            "completed": true,
+            "renewRemaining": 6.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Corn_Plant[1]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 16[4]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 14[5]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Pumpkin_Plant[2]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 35[6]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Corn_Plant[3]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 54[7]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 90[8]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 59[9]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 6[10]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Turnip_Plant[4]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Tomato_Plant[5]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 94[11]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Tomato_Plant[6]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Pumpkin_Plant[7]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 46[12]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 50[13]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 19[14]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 19[15]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 57[16]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 43[17]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 36[18]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 93[19]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Corn_Plant[8]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 8[20]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 99[21]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Pumpkin_Plant[9]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 104[22]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Carrot_Plant[10]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 42[23]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Pumpkin_Plant[11]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 47[24]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 56[25]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 60[26]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Pumpkin_Plant[12]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 62[27]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Tomato_Plant[13]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 91[28]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Carrot_Plant[14]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 98[29]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 24[30]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Pumpkin_Plant[15]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 106[31]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 108[32]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 52[33]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 20[34]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Carrot_Plant[16]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 37[35]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 31[36]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 3[37]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Pumpkin_Plant[17]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 28[38]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 48[39]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 118[40]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 25[41]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 25[42]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Tomato_Plant[18]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 4[43]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 10[44]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 57[45]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/북쪽 광산[1]/Mining Rock 1[0]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Corn_Plant[19]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 21[46]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Corn_Plant[20]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 70[47]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 39[48]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 7[49]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Carrot_Plant[21]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 44[50]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 77[51]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 18[52]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 73[53]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 61[54]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Carrot_Plant[22]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 113[55]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 80[56]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 65[57]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Tomato_Plant[23]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 82[58]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 17[59]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Pumpkin_Plant[24]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 74[60]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 115[61]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 5[62]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 29[63]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 62[64]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 92[65]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Tomato_Plant[25]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 10[66]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Carrot_Plant[26]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Corn_Plant[27]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Corn_Plant[28]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Corn_Plant[29]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 33[67]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Eggplant_Plant[30]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 41[68]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 49[69]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 4[70]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 30[71]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Corn_Plant[31]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Eggplant_Plant[32]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 88[72]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Corn_Plant[33]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 28[73]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Pumpkin_Plant[34]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 65[74]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 35[75]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 22[76]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 38[77]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 48[78]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Eggplant_Plant[35]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Eggplant_Plant[36]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Tomato_Plant[37]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Turnip_Plant[38]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 23[79]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 26[80]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Corn_Plant[39]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 60[81]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 40[82]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Turnip_Plant[40]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 55[83]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Tomato_Plant[41]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Pumpkin_Plant[42]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 32[84]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 20[85]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 46[86]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 63[87]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 45[88]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 52[89]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 15[90]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Pumpkin_Plant[43]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Corn_Plant[44]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 7[91]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 100[92]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 107[93]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Carrot_Plant[45]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 89[94]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/북쪽 광산[1]/Mining Rock 4[1]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 15[95]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 103[96]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 40[97]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 63[98]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Tomato_Plant[46]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Corn_Plant[47]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Tomato_Plant[48]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 26[99]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 33[100]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 79[101]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 61[102]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 64[103]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 120[104]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 32[105]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 27[106]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 59[107]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Carrot_Plant[49]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 2[108]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 17[109]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 30[110]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Turnip_Plant[50]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 45[111]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Tomato_Plant[51]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 2[112]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 41[113]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 5[114]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 51[115]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/북쪽 광산[1]/Mining Rock 5[2]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 13[116]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 23[117]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Carrot_Plant[52]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 68[118]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 56[119]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 53[120]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 72[121]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Pumpkin_Plant[53]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Carrot_Plant[54]",
+            "progress": 3,
+            "prepared": false,
+            "completed": true,
+            "renewRemaining": 6.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 78[122]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 3[123]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Tomato_Plant[55]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 83[124]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 34[125]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 110[126]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 75[127]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 51[128]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 9[129]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Eggplant_Plant[56]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 43[130]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/북쪽 광산[1]/Mining Rock 3[3]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 47[131]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Carrot_Plant[57]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 49[132]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 84[133]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Eggplant_Plant[58]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 16[134]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 112[135]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Carrot_Plant[59]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 58[136]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 11[137]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 27[138]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 50[139]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 81[140]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 44[141]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 9[142]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 109[143]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 31[144]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/북쪽 광산[1]/Mining Rock 2[4]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 12[145]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 117[146]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Corn_Plant[60]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 116[147]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 105[148]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 64[149]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 87[150]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Carrot_Plant[61]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 11[151]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 71[152]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 1[153]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 86[154]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 39[155]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/북쪽 광산[1]/Mining Rock 6[5]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 14[156]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 97[157]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 66[158]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 119[159]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Corn_Plant[62]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Carrot_Plant[63]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 42[160]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 22[161]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Tomato_Plant[64]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Tomato_Plant[65]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 37[162]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 1[163]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 36[164]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Pumpkin_Plant[66]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 58[165]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 69[166]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Pumpkin_Plant[67]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 54[167]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Pumpkin_Plant[68]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 6[168]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 102[169]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 101[170]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Carrot_Plant[69]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 29[171]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 76[172]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Tomato_Plant[70]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 38[173]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 24[174]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 18[175]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 13[176]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Turnip_Plant[71]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 34[177]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 21[178]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 67[179]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Additional Mine Ores[8]/Mine Ore 07[0]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Additional Mine Ores[8]/Mine Ore 08[1]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Additional Mine Ores[8]/Mine Ore 09[2]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Additional Mine Ores[8]/Mine Ore 10[3]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Additional Mine Ores[8]/Mine Ore 11[4]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Additional Mine Ores[8]/Mine Ore 12[5]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Additional Mine Ores[8]/Mine Ore 13[6]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Additional Mine Ores[8]/Mine Ore 14[7]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Additional Mine Ores[8]/Mine Ore 15[8]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Additional Mine Ores[8]/Mine Ore 16[9]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Additional Mine Ores[8]/Mine Ore 17[10]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Additional Mine Ores[8]/Mine Ore 18[11]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Additional Mine Ores[8]/Mine Ore 19[12]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        },
+        {
+            "id": "Additional Mine Ores[8]/Mine Ore 20[13]",
+            "progress": 0,
+            "prepared": false,
+            "completed": false,
+            "renewRemaining": 0.0
+        }
+    ],
+    "drops": [],
+    "market": {
+        "percentages": [
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            100,
+            100,
+            100,
+            100
+        ],
+        "previous": [
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            100,
+            100,
+            100,
+            100
+        ],
+        "randomState": 12345
+    },
+    "storyStep": 0,
+    "storyAccepted": false
+}

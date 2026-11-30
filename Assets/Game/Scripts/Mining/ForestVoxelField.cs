@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -14,11 +14,15 @@ public sealed class ForestVoxelField
     private readonly Vector4[] openings;
     public readonly Dictionary<int, float> Changes = new Dictionary<int, float>();
     private readonly float ceiling,front;
+    /// <summary>Local xz area where digging may reach the surface (the mine chamber floor). Outside it the top
+    /// RoofThickness of soil stays, so nobody digs up and out under the village terrain. Empty = everywhere.</summary>
+    public readonly Rect OpenRoof; public const float RoofThickness = 3f;
+    private bool Roof(int x,int y,int z)=>OpenRoof.width>0&&y*Spacing>ceiling-RoofThickness&&!OpenRoof.Contains(new Vector2(x*Spacing,z*Spacing));
     public ForestVoxelField(int seed,Vector3Int size,float spacing,Vector4[] initialAir=null):this(seed,size,spacing,initialAir,float.PositiveInfinity,float.NegativeInfinity){}
-    public ForestVoxelField(int seed, Vector3Int size, float spacing,Vector4[] initialAir,float ceiling,float front)
+    public ForestVoxelField(int seed, Vector3Int size, float spacing,Vector4[] initialAir,float ceiling,float front,Rect openRoof=default)
     {
-        this.ceiling=ceiling;this.front=front;
-        if (size.x < 8 || size.y < 8 || size.z < 8 || size.x > 128 || size.y > 128 || size.z > 128 || !Finite(spacing) || spacing < .2f || spacing > 2)
+        this.ceiling=ceiling;this.front=front;OpenRoof=openRoof;
+        if (size.x < 8 || size.y < 8 || size.z < 8 || size.x > 256 || size.y > 256 || size.z > 256 || !Finite(spacing) || spacing < .2f || spacing > 2)
             throw new ArgumentException("Invalid voxel dimensions");
         Seed = seed; Size = size; Spacing = spacing;openings=initialAir==null?new Vector4[0]:(Vector4[])initialAir.Clone();
         surfaceHeights=new float[size.x+1,size.z+1];
@@ -38,8 +42,27 @@ public sealed class ForestVoxelField
         {
             untrimmedBaseline=(float[])baseline.Clone();
             for(int z=0;z<=Size.z;z++)for(int y=0;y<=Size.y;y++)for(int x=0;x<=Size.x;x++)
-            {int key=Key(new Vector3Int(x,y,z));baseline[key]=Mathf.Min(baseline[key],Mathf.Min(ceiling-y*Spacing,Mathf.Max(z*Spacing-front,ceiling-3f-y*Spacing)));}
+            {
+                int key=Key(new Vector3Int(x,y,z));
+                // The 3 m slab in front of the entrance is only cut under the chamber floor, never under open ground.
+                float slab=OpenRoof.width>0&&!OpenRoof.Contains(new Vector2(x*Spacing,z*Spacing))?float.PositiveInfinity:Mathf.Max(z*Spacing-front,ceiling-3f-y*Spacing);
+                baseline[key]=Mathf.Min(baseline[key],Mathf.Min(ceiling-y*Spacing,slab));
+            }
         }
+    }
+    /// <summary>Fresh copy of a generated field (no edits, zone or opened room): copying the arrays takes a few ms,
+    /// generating them ~1 s, so the main mine generates once in the background and every run starts from a copy.</summary>
+    public ForestVoxelField(ForestVoxelField source)
+    {
+        Seed=source.Seed;Size=source.Size;Spacing=source.Spacing;ceiling=source.ceiling;front=source.front;OpenRoof=source.OpenRoof;
+        openings=source.openings;surfaceHeights=source.surfaceHeights;   // never written after generation
+        baseline=(float[])source.baseline.Clone();untrimmedBaseline=source.untrimmedBaseline;   // OpenBox only writes baseline
+    }
+    public bool SameGeneration(int seed,Vector3Int size,float spacing,Vector4[] air,float ceiling,float front,Rect openRoof)
+    {
+        if(seed!=Seed||size!=Size||spacing!=Spacing||ceiling!=this.ceiling||front!=this.front||openRoof!=OpenRoof||(air==null?0:air.Length)!=openings.Length)return false;
+        for(int i=0;i<openings.Length;i++)if(openings[i]!=air[i])return false;
+        return true;
     }
         // Keep the original generation samples so existing ore IDs and saves remain stable.
     public float GenerationOriginal(Vector3Int p)=>untrimmedBaseline==null?Original(p):untrimmedBaseline[Key(p)];
@@ -64,6 +87,29 @@ public sealed class ForestVoxelField
             Mathf.Lerp(Mathf.Lerp(Hash(a.x,a.y,a.z+1),Hash(a.x+1,a.y,a.z+1),t.x),Mathf.Lerp(Hash(a.x,a.y+1,a.z+1),Hash(a.x+1,a.y+1,a.z+1),t.x),t.y),t.z);
     }
     public float Original(Vector3Int p)=>baseline[Key(p)];
+    /// <summary>Main mine: signed distance (local metres, &lt;= 0 inside) to the diggable tube around the route.
+    /// Only soil inside can be dug; null = everywhere.</summary>
+    public Func<Vector3,float> ZoneDistance;
+    public bool InDigZone(Vector3Int p)=>ZoneDistance==null||ZoneDistance((Vector3)p*Spacing)<=0;
+    /// <summary>Surfaces farther than this from the tube are never seen from inside the mine: the mesher drops them.</summary>
+    public const float ZoneSurfaceMargin = 1f;
+    /// <summary>Main mine: true on the stone path's top surface (third submesh). Null = no path.</summary>
+    public Func<Vector3,bool> PathSurface;
+    public bool NearDigZone(Vector3 local)=>ZoneDistance==null||ZoneDistance(local)<=ZoneSurfaceMargin;
+    /// <summary>Opens an authored room (local box) after generation. Generation samples are untouched, so ores and saves keep their IDs.</summary>
+    public void OpenBox(Bounds box)
+    {
+        var min=Vector3Int.Max(Vector3Int.zero,Vector3Int.FloorToInt((box.min-Vector3.one*Spacing*2)/Spacing));
+        var max=Vector3Int.Min(Size,Vector3Int.CeilToInt((box.max+Vector3.one*Spacing*2)/Spacing));
+        for(int z=min.z;z<=max.z;z++)for(int y=min.y;y<=max.y;y++)for(int x=min.x;x<=max.x;x++)
+        {
+            var p=new Vector3Int(x,y,z);var q=Vector3.Max(Vector3.zero,Abs((Vector3)p*Spacing-box.center)-box.extents);
+            var inside=Abs((Vector3)p*Spacing-box.center)-box.extents;
+            float d=q.magnitude+Mathf.Min(Mathf.Max(inside.x,Mathf.Max(inside.y,inside.z)),0f);   // box signed distance
+            int key=Key(p);baseline[key]=Mathf.Min(baseline[key],d);
+        }
+    }
+    private static Vector3 Abs(Vector3 v)=>new Vector3(Mathf.Abs(v.x),Mathf.Abs(v.y),Mathf.Abs(v.z));
     public bool IsExteriorTrim(Vector3Int p)=>p.y*Spacing>=ceiling||p.z*Spacing<=front&&p.y*Spacing>ceiling-3f;
     private float BaseDensity(Vector3Int p)
     {
@@ -83,9 +129,15 @@ public sealed class ForestVoxelField
     private bool SideSkin(Vector3Int p) => p.x <= 1 || p.z <= 1 || p.x >= Size.x - 1 || p.z >= Size.z - 1;
     public float Sample(Vector3 local)=>Interpolate(local,false);
     public float SampleForGeneration(Vector3 local)=>Interpolate(local,true);
-    private float Interpolate(Vector3 local,bool generation)
+    public float SampleOriginal(Vector3 local)=>Interpolate(local,false,true);
+    private float Interpolate(Vector3 local,bool generation,bool original=false)
     {
-        float Value(Vector3Int p)=>generation?GenerationOriginal(Vector3Int.Max(Vector3Int.zero,Vector3Int.Min(Size,p))):At(p);
+        float Value(Vector3Int p)
+        {
+            if(!original&&!generation)return At(p);
+            p=Vector3Int.Max(Vector3Int.zero,Vector3Int.Min(Size,p));
+            return original?Original(p):GenerationOriginal(p);
+        }
         var p = local / Spacing; var a = Vector3Int.FloorToInt(p); var t = p - (Vector3)a;
         return Mathf.Lerp(Mathf.Lerp(Mathf.Lerp(Value(a),Value(a+Vector3Int.right),t.x),Mathf.Lerp(Value(a+Vector3Int.up),Value(a+Vector3Int.right+Vector3Int.up),t.x),t.y),
             Mathf.Lerp(Mathf.Lerp(Value(a+new Vector3Int(0,0,1)),Value(a+new Vector3Int(1,0,1)),t.x),Mathf.Lerp(Value(a+new Vector3Int(0,1,1)),Value(a+Vector3Int.one),t.x),t.y),t.z);
@@ -95,8 +147,15 @@ public sealed class ForestVoxelField
         const float e = .03f;
         return -new Vector3(Sample(p+Vector3.right*e)-Sample(p-Vector3.right*e),Sample(p+Vector3.up*e)-Sample(p-Vector3.up*e),Sample(p+Vector3.forward*e)-Sample(p-Vector3.forward*e)).normalized;
     }
+    /// <summary>Exit cone (local space): voxels below apex.y - floorDepth - horizontalDistance*tan are kept, so a
+    /// dug pit always leaves a walkable slope back to where the player stands. tan &lt;= 0 disables it.</summary>
+    public Vector3 ExitApex; public float ExitTan, ExitFloorDepth = .2f;   // below the player step offset (0.3 m)
+    /// <summary>Chunks from the last Carve whose geometry changed (subset of the returned dirty set, which also holds
+    /// neighbours that only need shading refreshed).</summary>
+    public readonly HashSet<Vector3Int> LastPrimary = new HashSet<Vector3Int>();
     public HashSet<Vector3Int> Carve(Vector3 center, float radius, int chunkSize,float minimumY=float.NegativeInfinity)
     {
+        LastPrimary.Clear();
         var dirty = new HashSet<Vector3Int>();
         if (!Finite(center.x) || !Finite(center.y) || !Finite(center.z) || !Finite(radius) || radius < Spacing || radius > 3 || chunkSize < 1) return dirty;
         var min = Vector3Int.Max(Vector3Int.one, Vector3Int.FloorToInt((center-Vector3.one*radius)/Spacing));
@@ -104,16 +163,43 @@ public sealed class ForestVoxelField
         for (int z=min.z;z<=max.z;z++) for(int y=min.y;y<=max.y;y++) for(int x=min.x;x<=max.x;x++)
         {
             if(y*Spacing<minimumY)continue;
-            var p = new Vector3Int(x,y,z); if (SideSkin(p)) continue;
+            var p = new Vector3Int(x,y,z); if (SideSkin(p) || Roof(x,y,z)) continue;
             float d = ((Vector3)p*Spacing-center).magnitude-radius;
+            if (ZoneDistance != null)
+            {
+                // Signed distance to the dig tube on both sides of its wall, so the mesher puts the wall (and the path
+                // floor) exactly on the boundary. With the raw far-solid values it sat up to one cell inside and the
+                // floor rose 0.5 m (user 2026-11-26).
+                float zone = ZoneDistance((Vector3)p*Spacing);
+                if (zone > 0) { if (zone > Spacing * 2 || d > Spacing * 2) continue; d = zone; }   // outside: stays solid, only shaped
+                else d = Mathf.Max(d, zone);
+            }
+            if(ExitTan>0)
+            {
+                // Intersect the brush with the solid below the exit cone using signed distances, so the mesher
+                // interpolates a smooth ramp instead of voxel-sized terraces.
+                float hx=x*Spacing-ExitApex.x,hz=z*Spacing-ExitApex.z;
+                // In front of the feet the floor falls away at the exit slope (cone); behind the feet it rises at
+                // the same slope, matching the ramp the player walked down, so big brushes (blast drill) never
+                // leave a ledge behind the player.
+                float r=Mathf.Sqrt(hx*hx+hz*hz);
+                float fx=center.x-ExitApex.x,fz=center.z-ExitApex.z,fl=Mathf.Sqrt(fx*fx+fz*fz);
+                float along=fl>.1f?(hx*fx+hz*fz)/fl:r;
+                float floorY=along>=0?ExitApex.y-ExitFloorDepth-r*ExitTan:ExitApex.y-ExitFloorDepth+(-along)*ExitTan;
+                d=Mathf.Max(d,(floorY-y*Spacing)/Mathf.Sqrt(1+ExitTan*ExitTan));
+            }
             if (d >= At(p)) continue;
             Changes[Key(p)] = d;
+            // Chunks whose cells contain this voxel change shape and collision: rebuild them immediately.
+            var pf=Vector3Int.Max(Vector3Int.zero,Vector3Int.FloorToInt(((Vector3)p-Vector3.one)/chunkSize));
+            var pl=Vector3Int.Min((Size-Vector3Int.one)/chunkSize,Vector3Int.FloorToInt((Vector3)p/chunkSize));
+            for(int cz=pf.z;cz<=pl.z;cz++)for(int cy=pf.y;cy<=pl.y;cy++)for(int cx=pf.x;cx<=pl.x;cx++)
+                LastPrimary.Add(new Vector3Int(cx,cy,cz));
             // Normals and cavity shading sample nearby density, including adjacent chunk faces.
-            for(int dz=-3;dz<=2;dz++) for(int dy=-3;dy<=2;dy++) for(int dx=-3;dx<=2;dx++)
-            {
-                var c = new Vector3Int(Mathf.FloorToInt((x+dx)/(float)chunkSize),Mathf.FloorToInt((y+dy)/(float)chunkSize),Mathf.FloorToInt((z+dz)/(float)chunkSize));
-                if(c.x>=0&&c.y>=0&&c.z>=0&&c.x*chunkSize<Size.x&&c.y*chunkSize<Size.y&&c.z*chunkSize<Size.z) dirty.Add(c);
-            }
+            var first=Vector3Int.Max(Vector3Int.zero,Vector3Int.FloorToInt(((Vector3)p-Vector3.one*3)/chunkSize));
+            var last=Vector3Int.Min((Size-Vector3Int.one)/chunkSize,Vector3Int.FloorToInt(((Vector3)p+Vector3.one*2)/chunkSize));
+            for(int cz=first.z;cz<=last.z;cz++)for(int cy=first.y;cy<=last.y;cy++)for(int cx=first.x;cx<=last.x;cx++)
+                dirty.Add(new Vector3Int(cx,cy,cz));
         }
         return dirty;
     }

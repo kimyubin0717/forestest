@@ -1,0 +1,68 @@
+if(Application.isPlaying)throw new System.Exception("Edit mode required");
+var original=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var scene=UnityEditor.SceneManagement.EditorSceneManager.NewScene(UnityEditor.SceneManagement.NewSceneSetup.EmptyScene,UnityEditor.SceneManagement.NewSceneMode.Additive);
+var cursor=Cursor.lockState;bool visible=Cursor.visible;
+var passed=new System.Collections.Generic.List<string>();
+System.Action<bool,string> check=(ok,label)=>{if(!ok)throw new System.Exception(label);passed.Add(label);};
+try{
+UnityEngine.SceneManagement.SceneManager.SetActiveScene(scene);
+var root=(GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Game/Prefabs/ForestPlayer.prefab"));root.name="__WhiteRigVerification";root.transform.position=new Vector3(5000,1000,5000);
+var tool=root.GetComponent<ForestFirstPersonTool>();var animation=root.GetComponent<ForestWhitePlayerAnimation>();
+var g=new GameObject("White Rig Test Session").AddComponent<ForestGameSession>();g.tool=tool;g.player=root.GetComponent<ForestPlayerController>();g.view=root.GetComponent<ForestFirstPersonView>();g.inventory=root.GetComponent<ForestPlayerInventory>();g.wallet=g.gameObject.AddComponent<ForestWallet>();g.shop=g.gameObject.AddComponent<ForestShop>();
+tool.game=g;g.player.game=g;g.view.game=g;g.view.pitch=0;g.view.ApplyLookDelta(Vector2.zero);g.Resume();
+check(animation!=null&&animation.bodyAnimator!=null&&animation.firstPersonAnimator!=null,"Player prefab contains both connected animators");
+check(!root.transform.Find("Human Visual").gameObject.activeSelf,"Old human body disabled");
+check(g.view.worldBody.All(r=>r is SkinnedMeshRenderer&&r.shadowCastingMode==UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly),"White body casts first-person shadows without camera obstruction");
+check(tool.toolPivot.Find("Two Hand View Model").GetComponentsInChildren<Renderer>(true).All(r=>!r.enabled),"Old mitten/sleeve renderers disabled");
+var body=animation.bodyAnimator;var fp=animation.firstPersonAnimator;
+foreach(var a in new[]{body,fp}){check(a.avatar!=null&&a.avatar.isValid,"Valid Generic avatar "+a.name);a.Rebind();a.Update(0);}
+var bodyClips=UnityEditor.AssetDatabase.LoadAllAssetsAtPath("Assets/Generated/Blender/WhiteBigWalkBody.fbx").OfType<AnimationClip>().Where(c=>!c.name.StartsWith("__preview")).ToArray();
+var fpClips=UnityEditor.AssetDatabase.LoadAllAssetsAtPath("Assets/Generated/Blender/WhiteBigWalkFirstPerson.fbx").OfType<AnimationClip>().Where(c=>!c.name.StartsWith("__preview")).ToArray();
+check(bodyClips.Length==5&&fpClips.Length==4,"Nine animation clips imported");
+foreach(var clip in bodyClips.Concat(fpClips))check(clip.length>.5f&&!clip.legacy,"Usable clip "+clip.name);
+var leg=body.GetComponentsInChildren<Transform>().Single(t=>t.name=="L_UpperLeg");
+foreach(string name in new[]{"WBW_Walk","WBW_Run","WBW_Jump","WBW_Wave"}){
+var clip=bodyClips.Single(c=>c.name==name);var bone=body.GetComponentsInChildren<Transform>().Single(t=>t.name==(name.EndsWith("Wave")?"L_Forearm":"L_UpperLeg"));
+clip.SampleAnimation(body.gameObject,0);Quaternion start=bone.localRotation;clip.SampleAnimation(body.gameObject,clip.length*.22f);
+check(Quaternion.Angle(start,bone.localRotation)>1f,"Real skeletal animation changes bones "+name);
+}
+body.Rebind();body.Update(0);
+animation.SetMotion(3.5f,false);body.Update(.25f);check(Mathf.Abs(body.GetFloat("Speed")-3.5f)<.001f,"Movement speed drives locomotion blend");
+animation.SetMotion(0,true);body.Update(.25f);check(body.GetBool("Airborne"),"Jump state driven by airborne parameter");
+animation.SetMotion(0,false);body.Update(.25f);
+System.Action<string> verifyHands=label=>{
+foreach(var pair in new[]{new[]{animation.leftHand,animation.leftUpperArm},new[]{animation.rightHand,animation.rightUpperArm}}){
+var hand=pair[0];float side=hand==animation.leftHand?-1:1;var grip=tool.GetComponent<ForestTwoHandGrip>();
+Vector3 desired=tool.rightHand.position+grip.GripRotation*new Vector3(side*.103f,0,0);
+check(Vector3.Distance(hand.position,desired)<.0015f,label+" hand follows collision-resolved handle "+side);
+var renderer=fp.GetComponentsInChildren<SkinnedMeshRenderer>().Single(r=>r.name.Contains(side<0?"Left_SphereHand":"Right_SphereHand"));
+var baked=new Mesh();try{renderer.BakeMesh(baked,true);float error=baked.vertices.Max(v=>Mathf.Abs(Vector3.Distance(renderer.transform.TransformPoint(v),hand.position)-.085f));check(error<.002f,label+" spherical hand shape preserved "+side+" maxRadiusError="+error);}finally{UnityEngine.Object.DestroyImmediate(baked);}
+}
+};
+System.Type[] rules={typeof(ForestTreeWork),typeof(ForestOreWork),typeof(ForestCropWork),typeof(ForestCarpentryWork),typeof(ForestDiggingWork),typeof(ForestTreeWork)};
+for(int slot=0;slot<6;slot++){
+g.GrantTool(slot);animation.SetMotion(0,false);fp.Play("Hold",0,0);fp.Update(0);tool.contactLimiter.ResetContact();tool.UpdatePresentation();animation.UpdateGrip();
+check(tool.Equipped&&g.SelectedSlot==slot,"Tool selection "+slot);verifyHands("Rest slot "+slot);
+foreach(float pitch in new[]{0f,45f,80f,-60f}){
+g.view.pitch=pitch;g.view.ApplyLookDelta(Vector2.zero);tool.contactLimiter.ResetContact();tool.UpdatePresentation();animation.UpdateGrip();verifyHands("Pitch "+pitch+" slot "+slot);
+var left=tool.viewCamera.WorldToViewportPoint(animation.leftHand.position);var right=tool.viewCamera.WorldToViewportPoint(animation.rightHand.position);
+check(left.x<.5f&&right.x>.5f&&Mathf.Abs(left.y-right.y)<.002f,"Stable left/right hand view slot "+slot+" pitch "+pitch);
+}
+g.view.pitch=0;g.view.ApplyLookDelta(Vector2.zero);tool.ApplyGesture(slot==0||slot==5?new Vector2(65,0):new Vector2(0,65));animation.UpdateGrip();verifyHands("Swing slot "+slot);
+check(Quaternion.Angle(tool.toolPivot.localRotation,Quaternion.identity)>20,"Manual swing remains visible "+slot);
+tool.presentation.ResetPose();tool.contactLimiter.ResetContact();tool.UpdatePresentation();animation.UpdateGrip();
+var obstacleObject=new GameObject("Contact test "+slot);var work=obstacleObject.AddComponent<ForestWorkTree>();work.behaviour=(ForestWorkBehaviour)obstacleObject.AddComponent(rules[slot]);work.kind=work.behaviour.Kind;work.game=g;work.requiredHits=20;work.visual=new GameObject("Test visual");work.visual.transform.SetParent(obstacleObject.transform);var box=obstacleObject.AddComponent<BoxCollider>();box.size=Vector3.one*.20f;work.workCollider=box;
+obstacleObject.transform.position=tool.heldTool.transform.TransformPoint(new Vector3(0,.45f,0));Physics.SyncTransforms();tool.contactLimiter.ResetContact();tool.UpdatePresentation();animation.UpdateGrip();
+check(tool.contactLimiter.Blocked&&tool.contactLimiter.ContactCollider==box,"Mesh contact limiter remains active "+slot);verifyHands("Collision slot "+slot);
+g.view.CaptureCursor();tool.ResetGesture();tool.stroke.ProcessGesture(slot==0||slot==5?new Vector2(40,0):new Vector2(0,-40));
+check(work.Progress==1,"Physical work hit remains functional "+slot);tool.UpdatePresentation();animation.UpdateGrip();verifyHands("Recoil slot "+slot);
+UnityEngine.Object.DestroyImmediate(obstacleObject);Physics.SyncTransforms();
+tool.SetEquipped(false);animation.SetMotion(0,false);fp.Play("Locomotion",0,0);fp.Update(0);
+check(!fp.GetBool("Equipped")&&fp.GetComponentsInChildren<SkinnedMeshRenderer>().All(r=>r.enabled&&r.gameObject.activeInHierarchy),"Unarmed white hands stay visible "+slot);
+}
+var live=original.GetRootGameObjects().SelectMany(o=>o.GetComponentsInChildren<ForestPlayerController>(true)).Single();
+check(live.GetComponent<ForestWhitePlayerAnimation>()!=null&&live.visual.name=="White Big Walk Body","Actual saved scene uses white player");
+string json="{\"success\":true,\"passedCount\":"+passed.Count+",\"checks\":["+string.Join(",",passed.Select(s=>"\""+s+"\""))+"]}";
+System.IO.File.WriteAllText("C:/Users/pkt10/Documents/Codex3D/Models/WhiteBigWalkPlayer/unity-rig-verification.json",json);
+return "PASS "+passed.Count+" skeletal animation, spherical-hand preservation, camera, six-tool grip/collision and scene assertions";
+}finally{UnityEngine.SceneManagement.SceneManager.SetActiveScene(original);UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);Cursor.lockState=cursor;Cursor.visible=visible;}

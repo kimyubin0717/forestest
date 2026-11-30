@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ForestVoxelOreDefinition
   oreId: Coal
   displayName: "\uC11D\uD0C4"
-  prefab: {fileID: 2738623335832573203, guid: 1c272f6eadeee73498efacbcf56f30d3, type: 3}
+  prefab: {fileID: 919132149155446097, guid: 15ef66037927db44f9df89e13483d200, type: 3}
   probability: 0.12
   depthRange: {x: 1, y: 30}
   scaleRange: {x: 0.35, y: 0.6}

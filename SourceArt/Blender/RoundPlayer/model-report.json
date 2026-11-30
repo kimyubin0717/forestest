@@ -1,0 +1,9 @@
+{
+  "file": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\RoundPlayer\\RoundPlayer.blend",
+  "fullbody_scene": "01_RoundPlayer_FullBody",
+  "firstperson_scene": "02_RoundPlayer_FirstPerson",
+  "fullbody_meshes": 22,
+  "firstperson_meshes": 4,
+  "unity_export": false,
+  "rigged": false
+}

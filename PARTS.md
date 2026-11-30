@@ -1,3 +1,9 @@
+## 2026-11-30 개선 파트와 확인 위치
+
+탈것: `World/ForestVehicle`·`Story/ForestExpedition`·`UI/ForestInventoryUI`, 선택 ID를 호환 저장. 성장 수치: 씬의 `ForestPlayerInventory` 가격/효율, `ForestVehicle.price`; 효과 설명 `UpgradeSummary`. 대사: `Resources/Story/ForestScenario.json`·`ForestVillageStory`. 읽기/접근성: `Core/ForestAccessibility`·`UI/ForestGameUI`·기존 대화 패널. 포탈: `ForestMinePortal` → `ForestGameUI.StartTravel`. 분수 환경음: `ForestWaterAmbience`. 집중 검사: `ForestFinishTests`·`ForestFinishPlayTests`, 에디터 실행 검증 도구는 `Editor/QA/ForestPolishVerification`·`ForestFilmVerification`. 상세는 [개선 기록](Docs/Polish20261130.md).
+
+---
+
 # 파트별 수정 위치
 
 빠른 수정: `NEXT_TASK.md`와 아래 해당 행만 읽는다. 지도·표식·광산 조명의 생성 책임은 분리돼 있다.
@@ -6,10 +12,14 @@
 
 | 요청한 파트 | 실행 코드 | 모델·재질·배치 | 필요한 확인 |
 |---|---|---|---|
-| 연속 채굴 지형·깊이 등급 | `Scripts/Mining/ForestContinuousMine.cs`, `ForestVoxelWorld.cs`, `ForestVoxelField.cs`, `ForestVoxelMining.cs` | `Shaders/Mining/ContinuousGround.shader`, `Editor/Mining/ForestMainMineSetup.cs` | 본 광산 Scene/Game 화면·국소 굴착·3/7/13/20m 등급·벽/바닥/천장/귀환 |
+| 연속 채굴 지형·깊이 등급·굴착기 X 자동 굴착(비밀의 방) | `Scripts/Mining/ForestContinuousMine.cs`(자동 굴착), `ForestVoxelWorld.cs`, `ForestVoxelField.cs`, `ForestVoxelMining.cs`, `ForestVoxelMesher.cs`(작은 큐브 표시/부드러운 충돌) | `Shaders/Mining/ContinuousGround.shader`, `Editor/Mining/ForestMainMineSetup.cs` | 본 광산 Scene/Game 화면·국소 굴착·3/7/13/20m 등급·벽/바닥/천장/귀환 |
 | 퀘스트·주민 대사·HUD 목표 | `Scripts/Story/ForestQuestProgress.cs`, `ForestVillageStory.cs`, `Scripts/UI/ForestHUD.cs` | `STORYBOARD.md`, 기존 하단 대화 UI | `ForestEveningTests.AcceptingTheNextQuestReplacesFestivalTrackingImmediately` + 변경한 HUD |
 | NPC 입체 !/? | `Scripts/Residents/ForestNpcQuestMarkerSystem.cs`(생성), `ForestNpcQuestMarker.cs`(모델/상태) | `Resources/QuestMarkers`, `Editor/Residents/ForestQuestMarkerSetup.cs` | `ForestPartIsolationTests.MarkersWorkWhenMapIsRemoved`, `ForestEveningTests.QuestMarksAreSolidMeshesWithDepthAndNoCanvas` |
 | M 지도·지도 배경 | `Scripts/UI/ForestVillageOverlay.cs`(지도 전용) | `Resources/Maps`, `Editor/UI/ForestMapSetup.cs` | `ForestMapInputTests`, `ForestEveningTests.TopViewMapUsesSquareNorthUpWorldBoundsAndARealImage`; 배치 변경 때만 지도 재촬영 |
+| 본 광산 범위·탈출 방지 | `ForestVoxelField.OpenRoof`(방 바닥 밖 지표 3m 보호), `ForestContinuousMine.roofOpening` | 2026-11-24 ×2 확장, 흙 볼륨 = TimberFrames 범위 1.1배, 재굽기 `ForestMainMineSetup.Apply` | 방 안/밖 지표 굴착, 옆·뒤 벽 탈출 |
+| 광산 구역 정리(90% → 흙 제거·점등) | `Scripts/Mining/ForestMineSections.cs`, 호출 `ForestVoxelWorld.Dig` | `ForestContinuousMine.wallLantern`(FEP_26_Lantern), 저장 없음(흙 상태로 재계산) | 한 구역 90% 굴착 → 정리·조명·이웃 벽 메시, 저장/불러오기 |
+| 소리 설정 | `Scripts/Core/ForestAudioSettings.cs`, `UI/ForestMenuUI.SettingsScreen` | PlayerPrefs `forest.volume.*` | 새 소리는 `ForestAudioSettings.PlayEffect`/`Music` 경유 |
+| 효과음·환경음 | `Scripts/Core/ForestSounds.cs`(Play/Loop/환경음), `ForestSoundLibrary.cs` | `Assets/Sound`(원본 WAV), `Resources/Audio/ForestSoundLibrary.asset`, 메뉴 Forest/Audio/Rebuild sound library | 소리 추가 시 `ForestSoundLibrarySetup.Files`에 등록 → 재빌드, Play에서 재생 확인 |
 | 광산 작업등 | `Scripts/Mining/ForestMiningLight.cs` | `Core/ForestGameSession.ResetRun`에서 연결; UI와 독립 | `ForestPartIsolationTests.MiningLightIsCreatedWithoutUIAndDoesNotDuplicate` |
 | 광산·채광 | `Assets/Game/Scripts/Mining` | `Assets/Game/World/RoundMine`, `Editor/Mining/ForestMineEntranceSetup.cs` | 광산 화면·통행, 채광 변경 시 `Editor/Mining/Checks` |
 | 경사 굴착·지하 기록 | `Assets/Game/Scripts/Mining`, `Scripts/Story/ForestExpedition.cs`, `ForestRecord.cs` | `World/SlopedMine`, 씬의 `Sloped Mine Expansion` | `Editor/Mining/ForestExpansionVerification.cs`의 필요한 파트만, 입구/바닥만 조정 |

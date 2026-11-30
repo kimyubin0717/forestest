@@ -1,0 +1,128 @@
+{
+  "leafy_grass": {
+    "source": "https://polyhaven.com/a/leafy_grass",
+    "license": "CC0",
+    "maps": {
+      "diff": {
+        "file": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\MedievalDistricts20261103\\Textures\\leafy_grass\\leafy_grass_diff.jpg",
+        "sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113"
+      },
+      "nor_gl": {
+        "file": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\MedievalDistricts20261103\\Textures\\leafy_grass\\leafy_grass_nor_gl.jpg",
+        "sha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45"
+      },
+      "rough": {
+        "file": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\MedievalDistricts20261103\\Textures\\leafy_grass\\leafy_grass_rough.jpg",
+        "sha256": "34e1733bf4064b6950a575ff57e78c8b7ff71b63749eb48a49221bd65de6fb4f"
+      }
+    }
+  },
+  "brown_mud_leaves_01": {
+    "source": "https://polyhaven.com/a/brown_mud_leaves_01",
+    "license": "CC0",
+    "maps": {
+      "diff": {
+        "file": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\MedievalDistricts20261103\\Textures\\brown_mud_leaves_01\\brown_mud_leaves_01_diff.jpg",
+        "sha256": "29c997d77f56e4ea16d3e998a306be0c17fddb28ab4822657c7cd8249040ffda"
+      },
+      "nor_gl": {
+        "file": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\MedievalDistricts20261103\\Textures\\brown_mud_leaves_01\\brown_mud_leaves_01_nor_gl.jpg",
+        "sha256": "b6ec386e00d9d2a1c3a1da6a98a67066b0dfaa88ddb779341df29700cf081bdf"
+      },
+      "rough": {
+        "file": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\MedievalDistricts20261103\\Textures\\brown_mud_leaves_01\\brown_mud_leaves_01_rough.jpg",
+        "sha256": "9556215f5fef905c37cdf19c77aef7822f124890f8fb7dcce65d57c5eafc0ca5"
+      }
+    }
+  },
+  "cobblestone_floor_01": {
+    "source": "https://polyhaven.com/a/cobblestone_floor_01",
+    "license": "CC0",
+    "maps": {
+      "diff": {
+        "file": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\MedievalDistricts20261103\\Textures\\cobblestone_floor_01\\cobblestone_floor_01_diff.jpg",
+        "sha256": "c0e10581fa805b3fb316c26082e534e8aa6f8f5dd74c28a6b838659f37194d1a"
+      },
+      "nor_gl": {
+        "file": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\MedievalDistricts20261103\\Textures\\cobblestone_floor_01\\cobblestone_floor_01_nor_gl.jpg",
+        "sha256": "2a40f79ce71d39834aace659313e691230744985ec677ee367d35d0bafb200bf"
+      },
+      "rough": {
+        "file": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\MedievalDistricts20261103\\Textures\\cobblestone_floor_01\\cobblestone_floor_01_rough.jpg",
+        "sha256": "507c28bf00e8addaf529170b254f3d4f874fff7e0e6bc12aacd25b9b13cb6585"
+      }
+    }
+  },
+  "medieval_blocks_02": {
+    "source": "https://polyhaven.com/a/medieval_blocks_02",
+    "license": "CC0",
+    "maps": {
+      "diff": {
+        "file": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\MedievalDistricts20261103\\Textures\\medieval_blocks_02\\medieval_blocks_02_diff.jpg",
+        "sha256": "71036b29cc236f06dcc89f246d8ef4218a553e78ae0dee125e655cd32190ff69"
+      },
+      "nor_gl": {
+        "file": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\MedievalDistricts20261103\\Textures\\medieval_blocks_02\\medieval_blocks_02_nor_gl.jpg",
+        "sha256": "958b59a1cdb345fd816e54b17914267286e62ff2f03cfeea06d415a85b1ec6eb"
+      },
+      "rough": {
+        "file": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\MedievalDistricts20261103\\Textures\\medieval_blocks_02\\medieval_blocks_02_rough.jpg",
+        "sha256": "b4a0d32f88416ca91b7a3edb41b75982a58247a002480796ecfa34a2618ccedc"
+      }
+    }
+  },
+  "white_rough_plaster": {
+    "source": "https://polyhaven.com/a/white_rough_plaster",
+    "license": "CC0",
+    "maps": {
+      "diff": {
+        "file": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\MedievalDistricts20261103\\Textures\\white_rough_plaster\\white_rough_plaster_diff.jpg",
+        "sha256": "4fb1f54ac26b28b23c8f8efa708d3062684fe6122e3f001b18bcd268027fcb17"
+      },
+      "nor_gl": {
+        "file": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\MedievalDistricts20261103\\Textures\\white_rough_plaster\\white_rough_plaster_nor_gl.jpg",
+        "sha256": "75668cb16a244c3647e78fd3dd4601616a15bf59e90bb090655b19a8095da71c"
+      },
+      "rough": {
+        "file": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\MedievalDistricts20261103\\Textures\\white_rough_plaster\\white_rough_plaster_rough.jpg",
+        "sha256": "eb3983e5c8688efe58f311446e681fd27624fdd1bc5d0e60b617b408d6488125"
+      }
+    }
+  },
+  "medieval_wood": {
+    "source": "https://polyhaven.com/a/medieval_wood",
+    "license": "CC0",
+    "maps": {
+      "diff": {
+        "file": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\MedievalDistricts20261103\\Textures\\medieval_wood\\medieval_wood_diff.jpg",
+        "sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413"
+      },
+      "nor_gl": {
+        "file": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\MedievalDistricts20261103\\Textures\\medieval_wood\\medieval_wood_nor_gl.jpg",
+        "sha256": "499b784619a59b140155120a51e3b9ac24a88d8cc15fa186706b521f39f61a56"
+      },
+      "rough": {
+        "file": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\MedievalDistricts20261103\\Textures\\medieval_wood\\medieval_wood_rough.jpg",
+        "sha256": "1354a7af595ce39464523fa3fe3d99222ebcbb29a9bcfd5e091d72190f2e3da0"
+      }
+    }
+  },
+  "roof_tiles": {
+    "source": "https://polyhaven.com/a/roof_tiles",
+    "license": "CC0",
+    "maps": {
+      "diff": {
+        "file": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\MedievalDistricts20261103\\Textures\\roof_tiles\\roof_tiles_diff.jpg",
+        "sha256": "3b09b333e68460beb2a127216f393da4806063e4d330617817f9deb762909f13"
+      },
+      "nor_gl": {
+        "file": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\MedievalDistricts20261103\\Textures\\roof_tiles\\roof_tiles_nor_gl.jpg",
+        "sha256": "35e06336354d047ec422f499a68ecd9e0d0fe0acb24453fb76eccd3006c72bcf"
+      },
+      "rough": {
+        "file": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\MedievalDistricts20261103\\Textures\\roof_tiles\\roof_tiles_rough.jpg",
+        "sha256": "6c29fd6569769b00572d1439ed29a6c61074195cb145958bcc28c206efa7dacb"
+      }
+    }
+  }
+}

@@ -12,6 +12,7 @@ public sealed class ForestExpedition : MonoBehaviour
         public bool[] found, read;
         public bool endingA, endingB;
         public ForestVehicle.State[] vehicles;
+        public string selectedVehicle;
     }
     public ForestGameSession game;
     public ForestSlopedMine mine;
@@ -23,6 +24,22 @@ public sealed class ForestExpedition : MonoBehaviour
     public bool[] Read { get; private set; } = new bool[4];
     public bool EndingASeen { get; private set; }
     public bool EndingBSeen { get; private set; }
+    public string SelectedVehicleId { get; private set; }
+    public ForestVehicle SelectedVehicle => vehicles.FirstOrDefault(v => v != null && v.Owned && v.vehicleId == SelectedVehicleId);
+    public bool SelectVehicle(string id)
+    {
+        if (!vehicles.Any(v => v != null && v.Owned && v.vehicleId == id)) return false;
+        SelectedVehicleId = id; return true;
+    }
+    public bool ToggleVehicle()
+    {
+        if (game == null || !game.CanControl || ForestContinuousMine.AnyBusy || ForestGameUI.Loading) return false;
+        var mounted = ForestVehicle.Mounted(game);
+        if (mounted != null) return mounted.TryDismount();
+        var selected = SelectedVehicle;
+        if (selected == null) { game.Notify("가방의 탈것칸에서 보유 탈것을 선택하세요"); return false; }
+        return selected.TrySummon();
+    }
     public int ActiveRecord { get; private set; } = -1;
     public int ReadingVersion { get; private set; }
     public string ActiveEnding { get; private set; }
@@ -30,6 +47,7 @@ public sealed class ForestExpedition : MonoBehaviour
     public void ResetProgress()
     {
         foreach (var v in vehicles) v.ResetVehicle();
+        SelectedVehicleId = vehicles.FirstOrDefault(v => v.Owned)?.vehicleId;
         mine.ResetMine(); Found = new bool[4]; Read = new bool[4];
         EndingASeen = EndingBSeen = false; ActiveRecord = -1; ActiveEnding = null; readingInRoom = false;
     }
@@ -68,7 +86,7 @@ public sealed class ForestExpedition : MonoBehaviour
     }
     public State Capture() => new State { cells = mine.Capture(), maxDepth = mine.MaxDepth,
         found = (bool[])Found.Clone(), read = (bool[])Read.Clone(), endingA = EndingASeen, endingB = EndingBSeen,
-        vehicles = vehicles.Select(v => v.Capture()).ToArray() };
+        vehicles = vehicles.Select(v => v.Capture()).ToArray(), selectedVehicle = SelectedVehicleId };
     private static bool Finite(float n) => !float.IsNaN(n) && !float.IsInfinity(n);
     private static bool Position(Vector3 p) => Finite(p.x) && Finite(p.y) && Finite(p.z) && p.sqrMagnitude < 100000000;
     public static bool ValidState(State s)
@@ -81,7 +99,8 @@ public sealed class ForestExpedition : MonoBehaviour
                 (v.id == "forest-bicycle" || v.id == "forest-excavator") && Position(v.position) &&
                 Finite(v.rotation.x) && Finite(v.rotation.y) && Finite(v.rotation.z) && Finite(v.rotation.w) &&
                 Mathf.Abs(Quaternion.Dot(v.rotation, v.rotation) - 1) < .01f && (!v.mounted || v.owned)) &&
-            s.vehicles.Select(v => v.id).Distinct().Count() == 2 && s.vehicles.Count(v => v.mounted) <= 1;
+            s.vehicles.Select(v => v.id).Distinct().Count() == 2 && s.vehicles.Count(v => v.mounted) <= 1 &&
+            (string.IsNullOrEmpty(s.selectedVehicle) || s.vehicles.Any(v => v.id == s.selectedVehicle && v.owned));
     }
     public bool Valid(State s) => ValidState(s) && mine.Valid(s.cells, s.maxDepth) && vehicles.All(v => s.vehicles.Any(saved => saved.id == v.vehicleId));
     public void Restore(State s)
@@ -89,10 +108,11 @@ public sealed class ForestExpedition : MonoBehaviour
         mine.Restore(s.cells, s.maxDepth); Found = (bool[])s.found.Clone(); Read = (bool[])s.read.Clone();
         EndingASeen = s.endingA; EndingBSeen = s.endingB;
         foreach (var v in vehicles) v.Restore(s.vehicles.First(saved => saved.id == v.vehicleId));
+        SelectedVehicleId = string.IsNullOrEmpty(s.selectedVehicle) ? vehicles.FirstOrDefault(v => v.Owned)?.vehicleId : s.selectedVehicle;
     }
     public void RestoreRider(State s)
     {
         var riding = s.vehicles.FirstOrDefault(v => v.mounted);
-        if (riding != null) vehicles.First(v => v.vehicleId == riding.id).TryMount();
+        if (riding != null) vehicles.First(v => v.vehicleId == riding.id).RestoreMount();
     }
 }

@@ -52,6 +52,7 @@ public sealed class ForestToolStroke : MonoBehaviour
         if (tool.IsOverheadTool && delta.y >= 0f) return;
 
         ForestToolContactLimiter contact = tool.contactLimiter;
+        // A swing through air is silent: tools only sound when they meet a tree, ore/soil or crop (user 2026-11-25).
         if (contact == null || !contact.Blocked || contact.ContactCollider == null) return;
 
         if (ForestVoxelMining.TryHit(tool.game, contact.ContactCollider, contact.ContactPoint)) { strokeHit = true; return; }

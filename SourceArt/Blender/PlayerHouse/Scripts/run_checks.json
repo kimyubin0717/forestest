@@ -1,0 +1,1 @@
+{"tool":"execute_code","arguments":{"action":"execute","code":"ForestHousePlayVerification.Begin();return \"Started focused house / sleep / save verification, using isolated checkpoint IO.\";"}}

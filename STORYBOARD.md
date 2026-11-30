@@ -1,3 +1,5 @@
+> 2026-11-30: 사용자 대사 개정본 v2를 실제 실행 데이터에 반영했다. [적용 범위·검증](Docs/Story/REVISION_V2_20261130.md). 아래 진행 조건과 ID는 그대로이며, 최신 대사는 `Assets/Game/Resources/Story/ForestScenario.json`을 기준으로 한다.
+
 # 봄빛 마을 — 돌아올 자리를 만드는 일
 
 시나리오 적용 명세 · 2026-11-16. [전체 대본](Docs/Story/FOREST_SCENARIO_DRAFT_V1.md) · [실행 데이터](Assets/Game/Resources/Story/ForestScenario.json) · [검증 기록](Verification/StoryApplied20261116/README.md).

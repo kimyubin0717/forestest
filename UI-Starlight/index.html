@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>FOREST WORK · Starlight UI 시안</title>
+  <meta name="description" content="Forest의 현재 Unity UI를 HTML로 옮긴 로컬 미리보기. 시작, HUD, 가방, 대화, 휴식 화면을 확인합니다.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="starlight.css">
+  <script src="preview-model.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="preview-shell">
+    <header class="preview-header">
+      <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M17 2c1 10 5 14 15 15-10 1-14 5-15 15C16 22 12 18 2 17 12 16 16 12 17 2Z" fill="currentColor"/></svg><div>FOREST WORK<span>작은 숲에서 함께하는 하루</span></div></div>
+      <div class="preview-meta"><span class="status-dot"></span>STARLIGHT CONCEPT <span>01 / 2026</span></div>
+    </header>
+    <nav id="screen-nav" class="screen-nav" aria-label="미리볼 UI 화면">
+      <button type="button" data-screen="title" aria-current="page">시작 화면</button>
+      <button type="button" data-screen="playing">플레이 HUD</button>
+      <button type="button" data-screen="inventory">가방</button>
+      <button type="button" data-screen="dialogue">주민 대화</button>
+      <button type="button" data-screen="quests">퀘스트</button>
+      <button type="button" data-screen="market">판매·상환</button>
+      <button type="button" data-screen="pause">휴식</button>
+      <button type="button" data-screen="help">조작 안내</button>
+      <button type="button" data-screen="success">엔딩</button>
+      <button type="button" data-screen="sleeping">수면</button>
+    </nav>
+    <main class="stage" id="stage" aria-label="Forest 게임 UI 미리보기">
+      <div class="world" aria-hidden="true"></div>
+      <div class="stage-base" id="stage-base">
+        <div id="screen-content"></div>
+      </div>
+    </main>
+    <footer class="preview-footer">
+      <div class="work-preview"><span>작업 테스트 · 1 도끼 10회 / 2 곡괭이 20회 / 3 괭이 6회</span><label for="crop-preview">작물</label><select id="crop-preview"><option value="2">당근</option><option value="3">옥수수</option><option value="4">호박</option><option value="5">토마토</option><option value="6">순무</option><option value="7">가지</option><option value="9">밀</option><option value="10">감자</option><option value="11">양배추</option><option value="12">딸기</option></select><button type="button" id="work-swing" data-action="work-swing" disabled>선택 도구 휘두르기</button></div>
+      <div class="season-controls" aria-label="사계절 색상 미리보기">
+        <span id="season-date">봄 · 1일째</span>
+        <div class="season-buttons"><button type="button" data-season="0">봄</button><button type="button" data-season="1">여름</button><button type="button" data-season="2">가을</button><button type="button" data-season="3">겨울</button></div>
+        <label for="season-progress">계절의 흐름</label><input id="season-progress" type="range" min="0" max="27.99" step="0.05" value="0.42" aria-label="28일 사계절 주기">
+      </div>
+      <div class="preview-caption"><span id="screen-caption">시작 화면</span><label class="location-preview-label" for="location-preview">도착 지역 미리보기 <select id="location-preview" disabled><option>마을 광장</option><option>집</option><option>농장</option><option>광산</option><option>숲</option></select></label></div>
+      <p class="local-note">STELLIVE에서 영감받은 Forest UI 시안 · 화면을 선택하거나 버튼으로 둘러보세요. <kbd>I</kbd> 가방 <kbd>Esc</kbd> 휴식 <kbd>E</kbd> 대화 <kbd>1</kbd>~<kbd>3</kbd> 도구 선택</p>
+      <p class="local-note">작업·드롭·판매·대출 밸런스를 확인하는 HTML 시안입니다.</p>
+    </footer>
+  </div>
+</body>
+</html>

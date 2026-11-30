@@ -22,7 +22,6 @@ public sealed class ForestToolInteraction : MonoBehaviour
     {
         if (tool != null && tool.game != null && tool.game.State == ForestGameSession.ScreenState.Dialogue)
         {
-            if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame) tool.game.NextDialogue();
             return;
         }
         if (tool == null || (tool.game != null && !tool.game.CanControl)) return;

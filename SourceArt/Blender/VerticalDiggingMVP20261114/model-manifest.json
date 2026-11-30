@@ -1,0 +1,149 @@
+{
+  "date": "2026-11-14",
+  "blender": "5.2.3 LTS",
+  "unit": "metres",
+  "source": "VerticalDiggingMVP.blend",
+  "preview": "VerticalDiggingMVP-preview.png",
+  "models": [
+    {
+      "collection": "VDM_SoilCell_1m",
+      "objects": 1,
+      "bounds_min_m": [
+        -0.5,
+        -0.5,
+        0.0
+      ],
+      "bounds_max_m": [
+        0.5,
+        0.5,
+        1.0
+      ],
+      "dimensions_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "base_triangles_before_bevel": 192,
+      "non_manifold_edges": 0,
+      "uv": true
+    },
+    {
+      "collection": "VDM_RockCell_1m",
+      "objects": 1,
+      "bounds_min_m": [
+        -0.5,
+        -0.5,
+        0.0
+      ],
+      "bounds_max_m": [
+        0.5,
+        0.5,
+        1.0
+      ],
+      "dimensions_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "base_triangles_before_bevel": 192,
+      "non_manifold_edges": 0,
+      "uv": true
+    },
+    {
+      "collection": "VDM_CopperCell_1m",
+      "objects": 6,
+      "bounds_min_m": [
+        -0.5,
+        -0.525,
+        0.0
+      ],
+      "bounds_max_m": [
+        0.5,
+        0.5,
+        1.0
+      ],
+      "dimensions_m": [
+        1.0,
+        1.025,
+        1.0
+      ],
+      "base_triangles_before_bevel": 252,
+      "non_manifold_edges": 0,
+      "uv": true
+    },
+    {
+      "collection": "VDM_ShaftFrame_3m",
+      "objects": 13,
+      "bounds_min_m": [
+        -1.75,
+        -0.3845,
+        0.0
+      ],
+      "bounds_max_m": [
+        1.75,
+        0.18,
+        3.2
+      ],
+      "dimensions_m": [
+        3.5,
+        0.5645,
+        3.2
+      ],
+      "base_triangles_before_bevel": 204,
+      "non_manifold_edges": 0,
+      "uv": true
+    },
+    {
+      "collection": "VDM_Ladder_3m",
+      "objects": 16,
+      "bounds_min_m": [
+        -0.43,
+        -0.065,
+        0.0
+      ],
+      "bounds_max_m": [
+        0.43,
+        0.24,
+        3.0
+      ],
+      "dimensions_m": [
+        0.86,
+        0.305,
+        3.0
+      ],
+      "base_triangles_before_bevel": 432,
+      "non_manifold_edges": 0,
+      "uv": true
+    },
+    {
+      "collection": "VDM_Landing_3m",
+      "objects": 21,
+      "bounds_min_m": [
+        -1.5,
+        -1.0,
+        -0.12
+      ],
+      "bounds_max_m": [
+        1.5,
+        1.0,
+        1.2
+      ],
+      "dimensions_m": [
+        3.0,
+        2.0,
+        1.32
+      ],
+      "base_triangles_before_bevel": 252,
+      "non_manifold_edges": 0,
+      "uv": true
+    }
+  ],
+  "notes": [
+    "Six independent CodexExport child collections. No Unity assets exported or scenes changed.",
+    "Cell pivots: bottom centre. Exact 1m soil/rock envelopes. Copper overlay is decoration, not a collision envelope.",
+    "Frame/ladder pivots: ground centre. Landing deck top is local z=0.18m; support bottom=-0.12m.",
+    "Raw mesh checks passed; bevel modifiers are not included in base triangle totals.",
+    "No runtime digging, climbing, collision or save implementation. FBX export and Unity checks remain pending.",
+    "Original default Scene with Cube/Camera/Light retained. Auto export disabled."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "checks": [
+    "Door frame 1 = 0 degrees",
+    "Door frame 30 = 90 degrees",
+    "Door frame 60 = 90 degrees",
+    "Door frame 90 = 0 degrees",
+    "Open door leaves 1.37m clear width; 2.4m entrance height",
+    "Central entry/walking route is clear of furniture"
+  ],
+  "mesh_objects": 24,
+  "door_action": "EntryDoor_Open_Close",
+  "source": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\PlayerHouse\\Source\\PlayerHouse.blend"
+}

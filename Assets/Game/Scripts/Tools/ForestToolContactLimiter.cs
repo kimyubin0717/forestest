@@ -9,6 +9,8 @@ public sealed class ForestToolContactLimiter : MonoBehaviour
     public float movementStep = .025f;
     public float angleStep = 4f;
     public float separation = .006f;
+    // 도구 끝을 지나 이만큼 더 먼 지면까지 작업 지점으로 인정 (m). 45° 아래를 보면 발밑(눈높이 1.6m)까지 닿는다.
+    public const float AimReach = 1.5f;
     public Collider ContactCollider { get; private set; }
     public Vector3 ContactPoint { get; private set; }
     public Vector3 ContactNormal { get; private set; }
@@ -90,6 +92,7 @@ public sealed class ForestToolContactLimiter : MonoBehaviour
             accepted = fraction;
         }
         PoseLook(view, yaw, pitch, targetPitch, degrees.x, accepted);
+        if (!Blocked) AimContact();   // the stroke reads contact right after the look, before LateUpdate's Resolve
         acceptedPosition = tool.toolPivot.position;
         acceptedRotation = tool.toolPivot.rotation;
         AcceptedFraction = accepted;
@@ -114,55 +117,22 @@ public sealed class ForestToolContactLimiter : MonoBehaviour
         // View prediction, gesture handling and LateUpdate all resolve in one frame.
         // Keep the first contact available to the stroke even after the camera is clamped.
         if (contactFrame != Time.frameCount) { Blocked=false;ContactCollider=null;contactFrame=Time.frameCount; }
-        if(!ready||Vector3.Distance(acceptedPosition,desiredPosition)>3f)
-        {
-            acceptedPosition=desiredPosition;acceptedRotation=desiredRotation;ready=true;
-            Pose(acceptedPosition,acceptedRotation);
-            for(int i=0;i<8;i++)
-            {
-                Vector3 push;float depth;Collider obstacle;
-                if(!Penetration(out push,out depth,out obstacle))break;
-                Record(obstacle,push);acceptedPosition+=push*(depth+separation);Pose(acceptedPosition,acceptedRotation);
-            }
-            return;
-        }
-        Vector3 start=acceptedPosition;Quaternion rotation=acceptedRotation;
-        int steps=Mathf.Clamp(Mathf.CeilToInt(Mathf.Max(Vector3.Distance(start,desiredPosition)/movementStep,
-            Quaternion.Angle(rotation,desiredRotation)/angleStep)),1,96);
-        float safeFraction=0;
-        for(int i=1;i<=steps;i++)
-        {
-            float fraction=(float)i/steps;
-            Pose(Vector3.Lerp(start,desiredPosition,fraction),Quaternion.Slerp(rotation,desiredRotation,fraction));
-            Vector3 push;float depth;Collider obstacle;
-            if(Penetration(out push,out depth,out obstacle))
-            {
-                Record(obstacle,push);
-                // Refine the first blocked pose, then retain the last non-penetrating pose.
-                float low=safeFraction,high=fraction;
-                for(int n=0;n<6;n++)
-                {
-                    float middle=(low+high)*.5f;
-                    Pose(Vector3.Lerp(start,desiredPosition,middle),Quaternion.Slerp(rotation,desiredRotation,middle));
-                    if(Penetration(out push,out depth,out obstacle))high=middle;else low=middle;
-                }
-                safeFraction=low;break;
-            }
-            safeFraction=fraction;
-        }
-        AcceptedFraction=safeFraction;
-        acceptedPosition=Vector3.Lerp(start,desiredPosition,safeFraction);
-        acceptedRotation=Quaternion.Slerp(rotation,desiredRotation,safeFraction);
-        Pose(acceptedPosition,acceptedRotation);
-        // Mesh bark can have several contact faces. Resolve every face after the
-        // swept rotation, rather than separating only along the first normal.
-        for(int i=0;i<16;i++)
-        {
-            Vector3 push;float depth;Collider obstacle;
-            if(!Penetration(out push,out depth,out obstacle))break;
-            Record(obstacle,push);acceptedPosition+=push*(depth+separation);
-            Pose(acceptedPosition,acceptedRotation);
-        }
+        // The arms and tool stay in their screen pose (user request 2026-11-23): never push the pose out of
+        // the ground, only report the contact so the stroke digs. Pushing made the arms jump to the floor.
+        acceptedPosition=desiredPosition;acceptedRotation=desiredRotation;ready=true;
+        Pose(desiredPosition,desiredRotation);
+        Vector3 push;float depth;Collider obstacle;
+        if(Penetration(out push,out depth,out obstacle))Record(obstacle,push);
+        else if(!Blocked)AimContact();
+    }
+    // Like ForestPoweredDrill: the work point lies on the ray from the eye through the tool tip, a little past the tip.
+    private void AimContact()
+    {
+        var eye=tool.viewCamera.transform.position;
+        var direction=tool.heldTool.transform.TransformPoint(tool.ActiveContactPoint)-eye;
+        if(!Physics.Raycast(eye,direction.normalized,out var hit,Mathf.Min(2.7f,direction.magnitude+AimReach),Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore)||
+            hit.collider.transform.IsChildOf(transform))return;
+        Blocked=true;ContactCollider=hit.collider;ContactNormal=hit.normal;ContactPoint=hit.point;
     }
     private void Record(Collider obstacle,Vector3 normal)
     {

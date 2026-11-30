@@ -15,7 +15,7 @@ public static class ForestVillageStory
         if(npc==null)return new string[0];
         var name=ForestScenario.Text.residents.FirstOrDefault(r=>npc.displayName.Contains(r.name))?.name;
         if(name=="도리"&&game!=null&&(game.story==null||game.story.Step==0)&&!(game.quests!=null&&game.quests.Get("S301").completed))return new string[0];
-        if(name=="루비")return ForestScenario.Text.afterB.Take(4).ToArray();
+        if(name=="루비")return ForestScenario.Text.afterB.TakeWhile(l=>!l.StartsWith("하늘:",StringComparison.Ordinal)).ToArray();
         return name==null?new string[0]:ForestScenario.Speaker(ForestScenario.Text.afterB,name);
     }
     public static string[] Dialogue(ForestQuestProgress progress,ForestNpc npc)
@@ -38,7 +38,21 @@ public static class ForestVillageStory
         var resident=ForestScenario.Text.residents.FirstOrDefault(r=>npc.displayName.Contains(r.name));
         if(resident==null)return npc.lines;
         var greeting=game!=null&&game.expedition!=null&&game.expedition.EndingASeen?ForestScenario.Speaker(ForestScenario.Text.afterA,resident.name):new string[0];
-        return greeting.Concat(resident.lines).ToArray();
+        if(greeting.Length>0)return greeting.Concat(resident.lines.Take(1)).ToArray();
+        string[] moment=null;
+        if(game!=null&&game.wallet!=null&&game.wallet.TotalRepaid>0)moment=resident.repaid;
+        var expedition=game!=null?game.expedition:null;
+        float depth=Mathf.Max(progress.MaxDepth,expedition!=null&&expedition.mine!=null?expedition.mine.MaxDepth:0);
+        bool deep=depth>=12;
+        // These lines compare specific evidence, not just how far the player walked.
+        if(resident.name=="루비")deep=deep&&expedition!=null&&expedition.Found[0]&&expedition.Found[1]&&expedition.Read[0]&&expedition.Read[1];
+        if(resident.name=="단")deep=deep&&expedition!=null&&expedition.Found[0];
+        if(deep&&resident.deep!=null)moment=resident.deep;
+        bool upgrade=game!=null&&(game.HasTool(5)||game.HasTool(6)||game.HasTool(7));
+        if(resident.name=="하늘"||resident.name=="단")upgrade=game!=null&&game.HasTool(6);
+        if(moment==null&&upgrade)moment=resident.upgrade;
+        if(moment==null&&progress.Has("woodsale"))moment=resident.firstWork;
+        return moment!=null&&moment.Length>0?moment:resident.lines;
     }
     public static string Marker(ForestGameSession game,ForestNpc npc)
     {

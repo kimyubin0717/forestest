@@ -1,0 +1,14 @@
+if(Application.isPlaying)throw new System.Exception("Already playing");
+var live=UnityEngine.Object.FindFirstObjectByType<ForestFirstPersonTool>(FindObjectsInactive.Include);
+var original=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+UnityEditor.SessionState.SetInt("FPGOriginalScene",original.handle);
+var temporary=UnityEditor.SceneManagement.EditorSceneManager.NewScene(UnityEditor.SceneManagement.NewSceneSetup.EmptyScene,UnityEditor.SceneManagement.NewSceneMode.Additive);
+UnityEngine.SceneManagement.SceneManager.SetActiveScene(temporary);
+var root=(GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Game/Prefabs/ForestPlayer.prefab"));
+root.name="__ForwardGripPlayVerification";root.transform.SetPositionAndRotation(live.transform.position+new Vector3(2,0,3),live.transform.rotation*Quaternion.Euler(0,20,0));
+var tool=root.GetComponent<ForestFirstPersonTool>();var g=new GameObject("__ForwardGripPlaySession").AddComponent<ForestGameSession>();
+g.player=root.GetComponent<ForestPlayerController>();g.view=root.GetComponent<ForestFirstPersonView>();g.tool=tool;g.inventory=root.GetComponent<ForestPlayerInventory>();g.wallet=g.gameObject.AddComponent<ForestWallet>();g.shop=g.gameObject.AddComponent<ForestShop>();g.resources=root.GetComponent<ForestResourceInventory>();
+tool.game=g;g.player.game=g;g.view.game=g;g.shop.game=g;g.shop.inventory=g.inventory;g.shop.wallet=g.wallet;
+tool.viewCamera.enabled=false;foreach(var listener in root.GetComponentsInChildren<AudioListener>())listener.enabled=false;
+UnityEngine.SceneManagement.SceneManager.SetActiveScene(original);
+return "Created temporary additive play-mode fixture without saving the user scene.";

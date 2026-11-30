@@ -1,0 +1,31 @@
+if(!Application.isPlaying)throw new System.Exception("Play mode required");
+var g=GameObject.Find("__ForwardGripPlaySession").GetComponent<ForestGameSession>();var tool=g.tool;var animation=tool.GetComponent<ForestWhitePlayerAnimation>();
+foreach(var component in tool.GetComponents<MonoBehaviour>())component.enabled=false;
+g.view.ReleaseCursor();g.view.pitch=0;g.view.ApplyLookDelta(Vector2.zero);
+var cam=tool.viewCamera;cam.aspect=16f/9f;
+string folder="C:/Users/pkt10/Documents/Codex3D/Models/WhiteBigWalkPlayer/";
+System.Action<Camera,string> capture=(camera,name)=>{
+var rt=RenderTexture.GetTemporary(1280,720,24,RenderTextureFormat.ARGB32);var old=RenderTexture.active;var target=camera.targetTexture;Texture2D image=null;
+try{camera.targetTexture=rt;camera.Render();RenderTexture.active=rt;image=new Texture2D(1280,720,TextureFormat.RGB24,false);image.ReadPixels(new Rect(0,0,1280,720),0,0);image.Apply();System.IO.File.WriteAllBytes(folder+name+".png",image.EncodeToPNG());}
+finally{camera.targetTexture=target;RenderTexture.active=old;RenderTexture.ReleaseTemporary(rt);if(image!=null)UnityEngine.Object.Destroy(image);}};
+var passed=new System.Collections.Generic.List<string>();
+tool.SetEquipped(false);animation.SetMotion(0,false);animation.firstPersonAnimator.Rebind();animation.firstPersonAnimator.Play("Locomotion",0,0);animation.firstPersonAnimator.Update(0);capture(cam,"Unity_FirstPerson_Unarmed");
+for(int slot=0;slot<6;slot++){
+g.GrantTool(slot);animation.SetMotion(0,false);animation.firstPersonAnimator.Play("Hold",0,0);animation.firstPersonAnimator.Update(0);tool.contactLimiter.ResetContact();tool.UpdatePresentation();animation.UpdateGrip();capture(cam,"Unity_Tool_"+slot+"_Rest");
+tool.ApplyGesture(slot==0||slot==5?new Vector2(65,0):new Vector2(0,65));animation.UpdateGrip();capture(cam,"Unity_Tool_"+slot+"_Swing");
+var grip=tool.GetComponent<ForestTwoHandGrip>();
+foreach(var hand in new[]{animation.leftHand,animation.rightHand}){float side=hand==animation.leftHand?-1:1;Vector3 desired=tool.rightHand.position+grip.GripRotation*new Vector3(side*.103f,0,0);if(Vector3.Distance(hand.position,desired)>.0015f)throw new System.Exception("Play-mode grip detached "+slot);}
+passed.Add("Six-tool play-mode selection and white skeletal grip slot "+slot);
+}
+g.GrantTool(0);tool.UpdatePresentation();animation.UpdateGrip();g.view.pitch=65;g.view.ApplyLookDelta(Vector2.zero);tool.contactLimiter.ResetContact();tool.UpdatePresentation();animation.UpdateGrip();capture(cam,"Unity_LookDown");
+var actor=(GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Game/WhiteBigWalk/WhiteBigWalkCharacter.prefab"));
+UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(actor,g.gameObject.scene);actor.transform.position=new Vector3(5000,1000,5000);
+var preview=new GameObject("White Body Preview Camera").AddComponent<Camera>();UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(preview.gameObject,g.gameObject.scene);preview.transform.position=actor.transform.position+new Vector3(-3,1.7f,5);preview.transform.rotation=Quaternion.LookRotation(actor.transform.position+Vector3.up*1.15f-preview.transform.position);preview.fieldOfView=35;preview.aspect=16f/9f;preview.enabled=false;
+var actorAnimator=actor.GetComponentInChildren<Animator>();actorAnimator.enabled=false;
+var clips=UnityEditor.AssetDatabase.LoadAllAssetsAtPath("Assets/Generated/Blender/WhiteBigWalkBody.fbx").OfType<AnimationClip>().Where(c=>!c.name.StartsWith("__preview")).ToArray();
+foreach(string state in new[]{"Idle","Walk","Run","Jump","Wave"}){
+var clip=clips.Single(c=>c.name=="WBW_"+state);clip.SampleAnimation(actorAnimator.gameObject,clip.length*.22f);capture(preview,"Unity_Body_"+state);passed.Add("Play-mode body animation "+state);
+}
+string json="{\"success\":true,\"passedCount\":"+passed.Count+",\"checks\":["+string.Join(",",passed.Select(s=>"\""+s+"\""))+"]}";
+System.IO.File.WriteAllText(folder+"unity-play-verification.json",json);
+return "PASS "+passed.Count+" play-mode checks, unarmed/6-tool poses and five skeletal animation screenshots saved.";

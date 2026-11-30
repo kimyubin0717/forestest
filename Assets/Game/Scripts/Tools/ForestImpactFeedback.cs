@@ -38,6 +38,8 @@ public sealed class ForestImpactFeedback : MonoBehaviour
     public void Emit(Vector3 point,Vector3 normal,ForestWorkTree.WorkKind kind,bool valid)
     {
         EmissionCount++;
+        // 파티클 이펙트: 벌목 톱밥·낙엽, 채굴 돌가루·불꽃, 흙 먼지 (ForestWorkEffects)
+        ForestWorkEffects.Play(kind==ForestWorkTree.WorkKind.Ore?ForestWorkEffects.Effect.Ore:(kind==ForestWorkTree.WorkKind.Soil||kind==ForestWorkTree.WorkKind.Digging)?ForestWorkEffects.Effect.Soil:ForestWorkEffects.Effect.Wood,point,normal,valid?1f:.4f);
         Material material=kind==ForestWorkTree.WorkKind.Ore?stoneMaterial:(kind==ForestWorkTree.WorkKind.Soil||kind==ForestWorkTree.WorkKind.Digging)?soilMaterial:woodMaterial;
         int count=valid?particleCount:Mathf.Max(3,particleCount/3);
         for(int i=0;i<count;i++)
@@ -52,18 +54,31 @@ public sealed class ForestImpactFeedback : MonoBehaviour
             obj.transform.localScale=scale;
             chips.Add(new Chip {transform=obj.transform,velocity=normal*Random.Range(.5f,1.8f)+Random.insideUnitSphere*1.2f+Vector3.up*.7f,life=.55f,maxLife=.55f,scale=scale});
         }
+        var sound=kind==ForestWorkTree.WorkKind.Ore?ForestSoundId.PickaxeHit:kind==ForestWorkTree.WorkKind.Soil?ForestSoundId.Till:kind==ForestWorkTree.WorkKind.Digging?ForestSoundId.SoilDig:ForestSoundId.AxeHit;
+        if(ForestSounds.Play(sound,point,valid?1f:.6f))return;
         if(audioSource!=null)
         {
             audioSource.transform.position=point;audioSource.pitch=Random.Range(.92f,1.08f);
-            audioSource.PlayOneShot(kind==ForestWorkTree.WorkKind.Ore?stoneSound:woodSound,valid?soundVolume:soundVolume*.6f);
+            ForestAudioSettings.PlayEffect(audioSource,kind==ForestWorkTree.WorkKind.Ore?stoneSound:woodSound,valid?soundVolume:soundVolume*.6f);
         }
+    }
+    /// <summary>Voxel digging: low thud for soil, bright strike for ore (dust comes from ForestWorkEffects).</summary>
+    public void EmitDig(Vector3 point, bool ore, bool valid, bool silent = false)
+    {
+        EmissionCount++;
+        if (silent) return;   // powered drills have their own loop / blast sound
+        if (ForestSounds.Play(ore ? ForestSoundId.PickaxeHit : ForestSoundId.SoilDig, point, valid ? 1f : .6f)) return;
+        if (audioSource == null) return;
+        audioSource.transform.position = point; audioSource.pitch = ore ? Random.Range(.95f, 1.05f) : Random.Range(.6f, .7f);
+        ForestAudioSettings.PlayEffect(audioSource, ore ? stoneSound : woodSound, valid ? soundVolume : soundVolume * .6f);
     }
     public void EmitPunch(Vector3 point)
     {
         EmissionCount++;
+        if (ForestSounds.Play(ForestSoundId.PunchImpact, point)) return;
         if (audioSource == null) return;
         audioSource.transform.position = point; audioSource.pitch = .7f;
-        audioSource.PlayOneShot(woodSound, soundVolume * .55f);
+        ForestAudioSettings.PlayEffect(audioSource, woodSound, soundVolume * .55f);
     }
 
     private void Update()

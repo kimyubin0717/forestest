@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ForestVoxelOreDefinition
   oreId: IronOre
   displayName: "\uCCA0\uAD11\uC11D"
-  prefab: {fileID: 1448679415598456051, guid: 7c7c745537fe66e42971c3ce5ae85228, type: 3}
+  prefab: {fileID: 919132149155446097, guid: 32999ad8b71b583419f30f21a95dd743, type: 3}
   probability: 0.12
   depthRange: {x: 1, y: 30}
   scaleRange: {x: 0.35, y: 0.6}

@@ -1,0 +1,27 @@
+{
+  "body": {
+    "WBW_LargeRoundBody": "313cb1399ed571b783d8cc88a11925baa5928a3cf0342b5476c78958120e882b",
+    "WBW_SmallChest": "42f5eb4af2b279c27435adb6321b265d14889ea81f9bf42955382700ae093fba",
+    "WBW_RoundHead": "9f06f2a21867a48ef9fbdd7f36c376b1eb93ae7a7d2ccd6a40317cecc09ef773",
+    "WBW_Left_Eye": "d9a158a5b9dedf23581f87ebd9e0f13010d0e78d3ef5b067c24b8d7d03662527",
+    "WBW_Left_Pupil": "64f4f58b98a2f7e353f75f900d933d2c85b4f70ee40c8e670693aa4dee2f990c",
+    "WBW_Left_LongArm": "551cb884d366838a121cd55984a01e5a29b1b175a56a366f31ecc14b0336578e",
+    "WBW_Left_SphereHand": "8cd359928941c42f1f814ec65202c578caa078d9bda65d07b53ec4c5f478559a",
+    "WBW_Left_StickLeg": "02c73c20c3cc0f55b7eed69d15d5ec88b55787bbd832a16b25b0696ca6f9cb62",
+    "WBW_Left_SimpleFoot": "0a69008a2ccd1ba70fe13c8c5ea3be0c8d74b4688be46d0d665406450a05b989",
+    "WBW_Right_Eye": "9b7c7d9cb1313517ca552af4d1ec3dbf0807b2a48d41bafa0aa479a096a320c6",
+    "WBW_Right_Pupil": "2d286b973e21045e5f96d77c6dd5cef09417d5eb555afa9912ad6ccf2ea26d8c",
+    "WBW_Right_LongArm": "b248dc302d6c21437a8cfdb1f2deef728d29712891a4b4316634e40ff9dba97e",
+    "WBW_Right_SphereHand": "13b852709404d6140a389227ea5455019c4f4455846ba8ac327f73b97158abc2",
+    "WBW_Right_StickLeg": "c7fb27120f26b001167e60fd7dd151115423729780e7d30d7f717955f8e98ab2",
+    "WBW_Right_SimpleFoot": "3965e479b12cd52b546a40971c4267de92939c1094360231b1e15fcb01977b8c",
+    "WBW_ShortBill": "83f99fe897ef990e57be49aa76b15a7579df466dbf52166d71f17f6ed26f3732",
+    "WBW_RoundedBillTip": "774cda7802ceaf02f69ab97ea50c75521cebd6403e22dcff3d1a2c71cafeacf1"
+  },
+  "firstperson": {
+    "WBW_FP_Left_Arm": "5e7700a3e5607acb05883ac4def5fb3a8e71c0727fb761f77d2f24c4e6427dc4",
+    "WBW_FP_Left_SphereHand": "736a701614edb81da82bb32e9a44f284379f38e533b746f34435c496c56c870d",
+    "WBW_FP_Right_Arm": "6bb0b0a04ef07725854a4410d899595e0e97204c127b266d790f76f1a699fb46",
+    "WBW_FP_Right_SphereHand": "ceac913bd0459df1220c422af414d8d5449c454ea391cbcd11f40114e22a728f"
+  }
+}

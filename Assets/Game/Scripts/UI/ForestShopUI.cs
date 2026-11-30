@@ -71,16 +71,16 @@ public sealed class ForestShopUI : MonoBehaviour
             float y = (i - 1 - (i>4?1:0)) * 49;
             if (ui.hotbar != null) ui.hotbar.ToolIcon(new Rect(3, y + 6, 28, 28), i, ui.Gold);
             ui.Text(50, y, 190, 40, game.toolNames[i], ui.Body);
-            string description = i == 1 ? "기본 곡괭이 · 흙/돌 굴착" : i == 6 ? "T3 · 좌클릭 연속 굴착" : i == 7 ? "T4 · 강력한 드릴" : i == 2 ? "밭 경작 · 작물 수확" : i == 3 ? "목공 작업" : "벌목용 개량 도끼";
-            ui.Text(266, y, 270, 40, description, ui.Small);
+            string description = game.inventory.UpgradeSummary(i);
+            ui.Text(246, y, 350, 40, description, ui.Label(11,ui.Muted));
             bool owned = game.HasTool(i);
-            if (ui.Button(606, y + 3, 128, 33, owned ? "구매 완료" : "$" + game.prices[i].ToString("N0"), !owned && game.inventory.HasModel(i) && game.Money >= game.prices[i], true)) game.BuyTool(i);
+            if (ui.Button(606, y + 3, 128, 33, owned ? (game.SelectedSlot==i?"장착 중":"보유 중") : game.Money < game.prices[i] ? "$"+game.prices[i].ToString("N0")+" · 부족" : "$" + game.prices[i].ToString("N0"), !owned && game.inventory.HasModel(i) && game.Money >= game.prices[i], true)) game.BuyTool(i);
         }
         if (game.expedition != null) for (int i = 0; i < vehicles; i++)
         {
             var vehicle = game.expedition.vehicles[i]; float y = (count + i) * 49;
             ui.Text(50, y, 190, 40, vehicle.DisplayName, ui.Body);
-            ui.Text(266, y, 270, 40, vehicle.kind == ForestVehicle.VehicleKind.Excavator ? "T5 · E 승하차 · 좌클릭 버킷" : "E 승하차 · 달리기 속도 ×1.7", ui.Small);
+            ui.Text(266, y, 270, 40, vehicle.kind == ForestVehicle.VehicleKind.Excavator ? "X 탑승 · 광산 좌클릭 자동 굴착" : "X 호출·탑승 · 달리기 ×1.7", ui.Small);
             if (ui.Button(606, y + 3, 128, 33, vehicle.Owned ? "보유 중" : "$" + vehicle.price.ToString("N0"), !vehicle.Owned && game.Money >= vehicle.price, true)) vehicle.Buy();
         }
         GUI.EndScrollView();

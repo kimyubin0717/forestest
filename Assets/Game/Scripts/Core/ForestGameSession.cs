@@ -31,6 +31,8 @@ public sealed class ForestGameSession : MonoBehaviour
     public ForestFarmProgress farm;
     public ForestQuestProgress quests;
     public ForestNarrative narrative;
+    public Transform newGameSpawn;
+    public ForestOpeningConversation opening;
     public bool DiscussingRecord { get; private set; }
     public string[] DialogueLines => ActiveNpc==null?new string[0]:DiscussingRecord?ForestVillageStory.RecordDiscussion(ActiveNpc,this):ActiveNpc.DialogueLines(this);
     public void DiscussRecord(){if(State==ScreenState.Dialogue&&expedition!=null&&expedition.EndingBSeen&&ForestVillageStory.RecordDiscussion(ActiveNpc,this).Length>0){DiscussingRecord=true;DialogueLine=0;}}
@@ -53,8 +55,9 @@ public sealed class ForestGameSession : MonoBehaviour
     public int Efficiency => inventory != null ? inventory.Efficiency : 1;
     public string Notice { get; private set; }
     public bool IsPlaying => State == ScreenState.Playing;
-    public bool CanControl => IsPlaying && view != null && view.CursorCaptured;
+    public bool CanControl => IsPlaying && view != null && view.CursorCaptured && !ForestGameUI.Loading && !ForestContinuousMine.AnyBusy;
 
+    private readonly System.Collections.Generic.Dictionary<Renderer,bool> readingRenderers = new System.Collections.Generic.Dictionary<Renderer,bool>();
     private Vector3 spawn;
     private Quaternion spawnRotation;
     private float noticeUntil;
@@ -116,12 +119,21 @@ public sealed class ForestGameSession : MonoBehaviour
     }
 
     public void StartGame() { ResetRun(); SetScreen(ScreenState.Playing); }
-    public void BeginNewStory(){StartGame();narrative.Show("아직 이름 없는 자리",ForestScenario.Text.prologue);}
+    public void BeginNewStory(){StartGame();narrative.Show("아직 이름 없는 자리",ForestScenario.Text.prologue);opening?.Begin();}
     public void ShowNarrative(bool ending=false){SetScreen(ending?ScreenState.Success:ScreenState.Narrative);}
     public void Resume() { SetScreen(ScreenState.Playing); }
     public void BeginSleep() { if (IsPlaying) SetScreen(ScreenState.Sleeping); }
     public void Pause() { SetScreen(ScreenState.Pause); }
-    public void ShowHelp() { SetScreen(ScreenState.Help); }
+    private ScreenState helpReturnState = ScreenState.Title;
+    public bool HelpReturnsToPause => helpReturnState == ScreenState.Pause;
+    public void ShowHelp()
+    {
+        if(State!=ScreenState.Title&&State!=ScreenState.Pause)return;
+        helpReturnState=State;
+        if(State==ScreenState.Pause)quests?.Record("controlsViewed");
+        SetScreen(ScreenState.Help);
+    }
+    public void CloseHelp(){if(State==ScreenState.Help)SetScreen(helpReturnState);}
     public void OpenShop()
     {
         var merchant=ForestMerchant.Focused(this);
@@ -145,6 +157,7 @@ public sealed class ForestGameSession : MonoBehaviour
         if(npc.displayName.Contains("나루"))quests?.Record("leader");
         DiscussingRecord=false; ActiveNpc = npc; DialogueLine = 0; SetScreen(ScreenState.Dialogue);
     }
+    public void PreviousDialogue(){if(State==ScreenState.Dialogue&&DialogueLine>0)DialogueLine--;}
     public void NextDialogue()
     {
         if (State != ScreenState.Dialogue || ActiveNpc == null) return;
@@ -155,6 +168,11 @@ public sealed class ForestGameSession : MonoBehaviour
 
     private void SetScreen(ScreenState state)
     {
+        if(state!=ScreenState.Narrative)opening?.End();
+        bool reading=state==ScreenState.Dialogue||state==ScreenState.Narrative||state==ScreenState.Record;
+        if(reading&&readingRenderers.Count==0&&tool!=null&&tool.viewCamera!=null)
+            foreach(var renderer in tool.viewCamera.GetComponentsInChildren<Renderer>(true)){readingRenderers[renderer]=renderer.enabled;renderer.enabled=false;}
+        if(!reading&&readingRenderers.Count>0){foreach(var pair in readingRenderers)if(pair.Key!=null)pair.Key.enabled=pair.Value;readingRenderers.Clear();}
         State = state;
         if(state!=ScreenState.Shop)ActiveMerchant=null;
         if(state!=ScreenState.Dialogue)ActiveNpc=null;
@@ -191,7 +209,7 @@ public sealed class ForestGameSession : MonoBehaviour
         if (trees != null)
             foreach (var target in trees) if (target != null) target.ResetWork();
         farm.ResetProgress();quests.ResetProgress();
-        player.ResetPosition(spawn, spawnRotation);
+        player.ResetPosition(newGameSpawn!=null?newGameSpawn.position:spawn, newGameSpawn!=null?newGameSpawn.rotation:spawnRotation);
         view.pitch = 6f;
         view.ApplyLookDelta(Vector2.zero);
     }

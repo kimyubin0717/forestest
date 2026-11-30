@@ -1,0 +1,242 @@
+{
+  "total": 14,
+  "approved_existing": 3,
+  "new": 11,
+  "unity_applied": false,
+  "exported_fbx": false,
+  "new_rigging": false,
+  "designs": [
+    {
+      "npc": "이장 나루",
+      "feature": "glasses",
+      "feature_label": "동그란 안경",
+      "color": "살구",
+      "rgb": [
+        0.94,
+        0.55,
+        0.26
+      ],
+      "collection": "V14_01_Naru",
+      "file": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\NpcDesigns20261104\\NPC_01_Naru.blend",
+      "preview": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\VillageNpc14_20261104\\NPC_01.png",
+      "number": 1,
+      "approved_existing": true,
+      "scene": "NPC_01 · 이장 나루"
+    },
+    {
+      "npc": "석공 단",
+      "feature": "cone_nose",
+      "feature_label": "원뿔 코",
+      "color": "하늘색",
+      "rgb": [
+        0.18,
+        0.49,
+        0.8
+      ],
+      "collection": "V14_02_Dan",
+      "file": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\NpcDesigns20261104\\NPC_02_Dan.blend",
+      "preview": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\VillageNpc14_20261104\\NPC_02.png",
+      "number": 2,
+      "approved_existing": true,
+      "scene": "NPC_02 · 석공 단"
+    },
+    {
+      "npc": "농부 봄",
+      "feature": "cone_hat",
+      "feature_label": "고깔모자",
+      "color": "라벤더",
+      "rgb": [
+        0.47,
+        0.29,
+        0.74
+      ],
+      "collection": "V14_03_Bom",
+      "file": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\NpcDesigns20261104\\NPC_03_Bom.blend",
+      "preview": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\VillageNpc14_20261104\\NPC_03.png",
+      "number": 3,
+      "approved_existing": true,
+      "scene": "NPC_03 · 농부 봄"
+    },
+    {
+      "number": 4,
+      "npc": "제빵사 루루",
+      "feature_label": "요리사 모자",
+      "color": "민트",
+      "rgb": [
+        0.1,
+        0.57,
+        0.43
+      ],
+      "collection": "V14_04_Lulu",
+      "approved_existing": false,
+      "scene": "NPC_04 · 제빵사 루루",
+      "preview": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\VillageNpc14_20261104\\NPC_04.png"
+    },
+    {
+      "number": 5,
+      "npc": "잡화점 로빈",
+      "feature_label": "사각 안경",
+      "color": "코랄",
+      "rgb": [
+        0.84,
+        0.27,
+        0.19
+      ],
+      "collection": "V14_05_Robin",
+      "approved_existing": false,
+      "scene": "NPC_05 · 잡화점 로빈",
+      "preview": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\VillageNpc14_20261104\\NPC_05.png"
+    },
+    {
+      "number": 6,
+      "npc": "여관지기 미루",
+      "feature_label": "늘어진 수면모",
+      "color": "버터색",
+      "rgb": [
+        0.91,
+        0.7,
+        0.24
+      ],
+      "collection": "V14_06_Miru",
+      "approved_existing": false,
+      "scene": "NPC_06 · 여관지기 미루",
+      "preview": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\VillageNpc14_20261104\\NPC_06.png"
+    },
+    {
+      "number": 7,
+      "npc": "공방장 토토",
+      "feature_label": "중절모",
+      "color": "청록",
+      "rgb": [
+        0.055,
+        0.36,
+        0.39
+      ],
+      "collection": "V14_07_Toto",
+      "approved_existing": false,
+      "scene": "NPC_07 · 공방장 토토",
+      "preview": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\VillageNpc14_20261104\\NPC_07.png"
+    },
+    {
+      "number": 8,
+      "npc": "우체부 피코",
+      "feature_label": "배달 모자",
+      "color": "분홍",
+      "rgb": [
+        0.88,
+        0.38,
+        0.52
+      ],
+      "collection": "V14_08_Pico",
+      "approved_existing": false,
+      "scene": "NPC_08 · 우체부 피코",
+      "preview": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\VillageNpc14_20261104\\NPC_08.png"
+    },
+    {
+      "number": 9,
+      "npc": "어부 모모",
+      "feature_label": "버킷햇",
+      "color": "아쿠아",
+      "rgb": [
+        0.16,
+        0.66,
+        0.68
+      ],
+      "collection": "V14_09_Momo",
+      "approved_existing": false,
+      "scene": "NPC_09 · 어부 모모",
+      "preview": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\VillageNpc14_20261104\\NPC_09.png"
+    },
+    {
+      "number": 10,
+      "npc": "약초상 새라",
+      "feature_label": "꽃 머리핀",
+      "color": "피스타치오",
+      "rgb": [
+        0.43,
+        0.62,
+        0.29
+      ],
+      "collection": "V14_10_Saera",
+      "approved_existing": false,
+      "scene": "NPC_10 · 약초상 새라",
+      "preview": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\VillageNpc14_20261104\\NPC_10.png"
+    },
+    {
+      "number": 11,
+      "npc": "목수 도리",
+      "feature_label": "귀 뒤 연필",
+      "color": "데님",
+      "rgb": [
+        0.13,
+        0.29,
+        0.53
+      ],
+      "collection": "V14_11_Dori",
+      "approved_existing": false,
+      "scene": "NPC_11 · 목수 도리",
+      "preview": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\VillageNpc14_20261104\\NPC_11.png"
+    },
+    {
+      "number": 12,
+      "npc": "정원사 초록",
+      "feature_label": "밀짚모자",
+      "color": "연두",
+      "rgb": [
+        0.61,
+        0.76,
+        0.24
+      ],
+      "collection": "V14_12_Chorok",
+      "approved_existing": false,
+      "scene": "NPC_12 · 정원사 초록",
+      "preview": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\VillageNpc14_20261104\\NPC_12.png"
+    },
+    {
+      "number": 13,
+      "npc": "사서 루비",
+      "feature_label": "반달 안경",
+      "color": "베리",
+      "rgb": [
+        0.59,
+        0.2,
+        0.38
+      ],
+      "collection": "V14_13_Ruby",
+      "approved_existing": false,
+      "scene": "NPC_13 · 사서 루비",
+      "preview": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\VillageNpc14_20261104\\NPC_13.png"
+    },
+    {
+      "number": 14,
+      "npc": "여행자 하늘",
+      "feature_label": "동그란 코",
+      "color": "크림",
+      "rgb": [
+        0.89,
+        0.82,
+        0.61
+      ],
+      "collection": "V14_14_Haneul",
+      "approved_existing": false,
+      "scene": "NPC_14 · 여행자 하늘",
+      "preview": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\VillageNpc14_20261104\\NPC_14.png"
+    }
+  ],
+  "geometry_checks": 275,
+  "protected_hashes": {
+    "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\WhiteBigWalkPlayer\\WhiteBigWalkPlayer.blend": "c211cac850a26400f7bd6fc0083be6548eef89fea3884a8d4c06b25d33864b25",
+    "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\WhiteBigWalkPlayer\\WhiteBigWalkPlayer_Rigged.blend": "bf2515fdb5738494332fbb712b2840ea67a91b19d30770ce91534ec4310bc92e",
+    "C:\\work\\forest\\Assets\\Scenes\\Gameplay\\ForestPlayground.unity": "95b841db6b0f9e313d366e8940dafc7acf0537beabff72838939b1b256f768ab",
+    "C:\\work\\forest\\Assets\\Game\\Prefabs\\ForestPlayer.prefab": "e6062b867711a6ea5c8c82ba2064270e89b78a1da3b98934d1d3223bcba26b17",
+    "C:\\work\\forest\\Assets\\Generated\\Blender\\WhiteBigWalkBody.fbx": "b4a14b56b739c759b56152acc7a190353af4a9245cf0e00397fded999bdca14f",
+    "C:\\work\\forest\\Assets\\Generated\\Blender\\WhiteBigWalkFirstPerson.fbx": "7d74072a238b635994137d66440fa975e76c26cb79830c57a2d5d227e636a766",
+    "C:\\work\\forest\\Assets\\Game\\Scripts\\ForestNpc.cs": "b6ea83851415dbd1549c7b8e6775adcd10c84e1b3c9944fd1bb54c8e6f78bed5",
+    "C:\\work\\forest\\Assets\\Game\\Scripts\\ForestStoryQuests.cs": "b7e72fbaa84b71355a242b14a3d6f0692e69d9dbb063a03c89c447a241458202",
+    "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\NpcDesigns20261104\\NPC_01_Naru.blend": "28b003d0bf708675acfbfd6117054a3ed6be47f98f480c2a4153588f4a89eb0c",
+    "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\NpcDesigns20261104\\NPC_02_Dan.blend": "a1797b1935cc4e48bcf10cc22a670b07d4ac5cfa7dc204af991191a52971efa7",
+    "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\NpcDesigns20261104\\NPC_03_Bom.blend": "05b46adcd37d21052a8a85f5259db6e7a228bde4163cfdef2ad11a1d536163b0",
+    "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\NpcDesigns20261104\\NPC_Lineup.blend": "e787f9582a12587129e3ca2b28a0064548eb07924c00e7afb12aa0211523ed21"
+  },
+  "protected_files_unchanged": true
+}

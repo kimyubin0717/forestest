@@ -12,7 +12,10 @@ public sealed class ForestResourceInventory : MonoBehaviour
     private static readonly Color[] Colors = {new Color(.48f,.29f,.12f),new Color(.58f,.62f,.65f),new Color(.95f,.43f,.12f),new Color(.96f,.79f,.21f),new Color(.95f,.48f,.10f),new Color(.82f,.19f,.12f),new Color(.83f,.73f,.87f),new Color(.42f,.23f,.63f),new Color(.38f,.25f,.15f),new Color(.90f,.69f,.24f),new Color(.57f,.37f,.18f),new Color(.49f,.73f,.27f),new Color(.88f,.15f,.26f),new Color(.15f,.17f,.2f),new Color(.55f,.5f,.45f),new Color(.8f,.44f,.2f),new Color(.73f,.8f,.88f),new Color(1,.76f,.14f),new Color(.63f,.45f,.92f),new Color(.55f,.9f,1)};
     public static bool IsValid(ForestResource item) => (int)item >= 0 && (int)item < ForestMarket.ItemCount;
     public Stack[] slots = new Stack[Capacity];
-    public void Clear() { slots = new Stack[Capacity]; }
+    public ForestResource RecentItem { get; private set; }
+    public int RecentAmount { get; private set; }
+    public float RecentUntil { get; private set; }
+    public void Clear() { slots = new Stack[Capacity]; RecentAmount=0;RecentUntil=0; }
     public int Count(ForestResource item) { if(!IsValid(item))return 0; int n=0; foreach(var s in slots) if(s!=null&&s.item==item)n+=s.count;return n; }
     // Returns the amount actually stored. A full bag never destroys remaining drops.
     public int Add(ForestResource item, int amount)
@@ -21,6 +24,13 @@ public sealed class ForestResourceInventory : MonoBehaviour
         int remaining=Mathf.Max(0,amount);
         foreach(var s in slots) if(s!=null&&s.item==item){int n=Mathf.Min(StackLimit-s.count,remaining);s.count+=n;remaining-=n;}
         for(int i=0;i<slots.Length&&remaining>0;i++)if(slots[i]==null||slots[i].count<=0){int n=Mathf.Min(StackLimit,remaining);slots[i]=new Stack{item=item,count=n};remaining-=n;}
+        int received=Mathf.Max(0,amount)-remaining;
+        if(received>0)
+        {
+            RecentAmount=RecentItem==item&&Time.unscaledTime<RecentUntil?RecentAmount+received:received;
+            RecentItem=item;RecentUntil=Time.unscaledTime+1.6f;
+            ForestSounds.Play(ForestSoundId.ItemPickup);
+        }   // something went into the bag
         return Mathf.Max(0,amount)-remaining;
     }
     public bool Remove(ForestResource item, int amount)

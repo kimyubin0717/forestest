@@ -39,6 +39,7 @@ public sealed class ForestShop : MonoBehaviour
         wallet.CreditSale((int)proceeds);
         wallet.RecordSale(item,(int)proceeds);if(item==ForestResource.Wood)game.quests?.Record("woodsale");
         game.Notify(ForestResourceInventory.Name(item) + " " + count + "개 판매 · +$" + proceeds.ToString("N0"));
+        ForestSounds.Play(ForestSoundId.TradeComplete);
         return (int)proceeds;
     }
 
@@ -53,7 +54,7 @@ public sealed class ForestShop : MonoBehaviour
             return false;
         }
         inventory.GrantTool(slot);
-        game.Notify(inventory.toolNames[slot] + " 구매 완료");
+        game.Notify(inventory.toolNames[slot] + " 장착 · " + inventory.UpgradeSummary(slot)); ForestSounds.Play(ForestSoundId.TradeComplete);
         return true;
     }
 
@@ -65,7 +66,7 @@ public sealed class ForestShop : MonoBehaviour
         if (amount == 0) game.Notify("상환할 돈이 없습니다");
         else
         {
-            game.Notify("$" + amount.ToString("N0") + " 상환했습니다");
+            game.Notify("$" + amount.ToString("N0") + " 상환했습니다"); ForestSounds.Play(ForestSoundId.TradeComplete);
             if (wallet.Debt == 0) game.Notify("빚을 모두 갚았습니다. 마을 광장에서 정착을 선택할 수 있습니다.");
         }
         return amount;

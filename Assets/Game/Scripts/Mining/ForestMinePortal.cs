@@ -12,13 +12,22 @@ public sealed class ForestMinePortal : MonoBehaviour
     public static ForestMinePortal Focused(ForestGameSession game)
     {
         if(game==null||game.tool==null||game.tool.viewCamera==null)return null;var camera=game.tool.viewCamera.transform;
-        if(!Physics.Raycast(camera.position,camera.forward,out var hit,3.2f,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore))return null;
+        // A mounted excavator's bucket keeps the seat ~2.4m from walls, so allow a longer reach while riding.
+        float reach=ForestVehicle.Mounted(game)!=null?6f:3.2f;
+        if(!Physics.Raycast(camera.position,camera.forward,out var hit,reach,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore))return null;
         var portal=hit.collider.GetComponentInParent<ForestMinePortal>();return portal!=null&&portal.game==game?portal:null;
     }
     public bool Interact()
     {
         if(game==null||!game.CanControl||destination==null||world==null||Focused(game)!=this)return false;
+        var ui=Object.FindObjectsByType<ForestGameUI>(FindObjectsSortMode.None).FirstOrDefault(u=>u.game==game);
+        return ui!=null?ui.StartTravel(Move):Move();
+    }
+    private bool Move()
+    {
+        if(game==null||destination==null||world==null)return false;
         if(!returning)world.PrepareLanding(destination.position);
+        Physics.SyncTransforms();
         var vehicle=ForestVehicle.Mounted(game);var controller=vehicle!=null?vehicle.GetComponent<CharacterController>():game.player.GetComponent<CharacterController>();
         Vector3 position=destination.position, center=position+destination.rotation*controller.center;
         float offset=Mathf.Max(0,controller.height*.5f-controller.radius);var physics=game.gameObject.scene.GetPhysicsScene();var overlaps=new Collider[64];

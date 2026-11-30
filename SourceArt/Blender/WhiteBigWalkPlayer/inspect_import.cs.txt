@@ -1,0 +1,6 @@
+var result=new System.Collections.Generic.List<string>();
+foreach(string name in new[]{"WhiteBigWalkBody","WhiteBigWalkFirstPerson"}){
+string path="Assets/Generated/Blender/"+name+".fbx";UnityEditor.AssetDatabase.ImportAsset(path,UnityEditor.ImportAssetOptions.ForceUpdate);
+var asset=UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(path);
+result.Add(name+" clips="+string.Join(",",UnityEditor.AssetDatabase.LoadAllAssetsAtPath(path).OfType<AnimationClip>().Select(c=>c.name+":"+c.length))+"\n"+string.Join(";",asset.GetComponentsInChildren<Transform>(true).Where(t=>t.name.Contains("Arm")||t.name=="Root"||t.name.Contains("Hand")).Select(t=>t.name+" pos="+t.position+" local="+t.localPosition+" rot="+t.localEulerAngles))+"\nrenderers="+string.Join(",",asset.GetComponentsInChildren<Renderer>().Select(r=>r.name+":"+r.GetType().Name)));
+}return string.Join("\n",result);

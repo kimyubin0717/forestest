@@ -41,9 +41,8 @@ public sealed class ForestVillageOverlay : MonoBehaviour
     public void Render()
     {
         var game=ui.game;if(game==null||!game.IsPlaying||game.player==null)return;
-        if(!MapOpen){ui.WorldText(new Rect(16,80,250,20),"M 지도 · ! 부탁 있음 · ? 완료 보고",12);return;}
+        if(!MapOpen)return;
         LoadImages();ui.Card(new Rect(16,86,268,306));ui.Text(30,94,240,24,"마을 지도",ui.Label(16,ui.White));
-        ui.Text(205,96,64,22,"M 닫기",ui.Label(11,ui.Muted,TextAnchor.MiddleRight));
         var area=new Rect(30,126,240,240);ui.Panel(area,new Color(.78f,.86f,.72f));
         if(map!=null)GUI.DrawTexture(area,map,ScaleMode.StretchToFill,false);
         var places=new[]{("마을",new Vector3(0,0,-19)),("숲",new Vector3(-150,0,0)),("농장",new Vector3(106,0,0)),("광산",new Vector3(0,0,167)),("집",new Vector3(0,0,-99))};

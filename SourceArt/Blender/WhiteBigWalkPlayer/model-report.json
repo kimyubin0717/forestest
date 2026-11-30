@@ -1,0 +1,11 @@
+{
+  "file": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\WhiteBigWalkPlayer\\WhiteBigWalkPlayer.blend",
+  "reference_character": "central raised-arm Big Walk character",
+  "color": "white with black pupils",
+  "scenes": [
+    "03_WhiteBigWalk_FullBody",
+    "04_WhiteBigWalk_FirstPerson"
+  ],
+  "unity_export": false,
+  "rigged": false
+}

@@ -1,0 +1,1 @@
+Verified 346 linked prefab instances; 6 decoration prefabs; 4 clear road openings; NPC clearance 2.51m; maximum fence foot height difference 0.015m. Player camera restored. No crop or bicycle instances added. Scene saved.

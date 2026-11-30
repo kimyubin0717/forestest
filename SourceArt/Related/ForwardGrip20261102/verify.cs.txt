@@ -1,0 +1,86 @@
+if(Application.isPlaying)throw new System.Exception("Use edit mode");
+var original=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var scene=UnityEditor.SceneManagement.EditorSceneManager.NewScene(UnityEditor.SceneManagement.NewSceneSetup.EmptyScene,UnityEditor.SceneManagement.NewSceneMode.Additive);
+var cursor=Cursor.lockState;bool visible=Cursor.visible;
+var passed=new System.Collections.Generic.List<string>();
+System.Action<bool,string> check=(ok,label)=>{if(!ok)throw new System.Exception(label);passed.Add(label);};
+try{
+UnityEngine.SceneManagement.SceneManager.SetActiveScene(scene);
+var root=(GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Game/Prefabs/ForestPlayer.prefab"));root.name="__ForwardGripVerification";root.transform.position=new Vector3(5000,1000,5000);
+var tool=root.GetComponent<ForestFirstPersonTool>();var rig=root.GetComponent<ForestTwoHandGrip>();
+var g=new GameObject("Verification Session").AddComponent<ForestGameSession>();
+g.tool=tool;g.player=root.GetComponent<ForestPlayerController>();g.view=root.GetComponent<ForestFirstPersonView>();g.inventory=root.GetComponent<ForestPlayerInventory>();g.wallet=g.gameObject.AddComponent<ForestWallet>();g.shop=g.gameObject.AddComponent<ForestShop>();
+tool.game=g;g.player.game=g;g.view.game=g;g.view.pitch=0;g.view.ApplyLookDelta(Vector2.zero);g.Resume();
+var cam=tool.viewCamera;cam.aspect=16f/9f;
+System.Action<string> grip=label=>{
+foreach(var hand in new[]{rig.leftHand,rig.rightHand}){
+Vector3 relative=Quaternion.Inverse(rig.GripRotation)*(hand.position-tool.rightHand.position);
+check(relative.magnitude<.001f,label+" hand stays on shaft "+hand.name);
+check(Quaternion.Angle(hand.rotation,rig.GripRotation)<.1f,label+" glove follows handle rotation "+hand.name);
+}
+foreach(var pair in new[]{new[]{rig.leftForearm,rig.leftHand},new[]{rig.rightForearm,rig.rightHand}}){
+var arm=pair[0];var hand=pair[1];float side=hand==rig.leftHand?-1:1;
+Vector3 wrist=hand.TransformPoint(new Vector3(side*.139f,-.017f,-.025f));
+Vector3 end=arm.position+arm.up*(arm.localScale.y-.012f);
+check(Vector3.Distance(wrist,end)<.002f,label+" continuous sleeve wrist "+hand.name);
+}
+};
+System.Type[] rules={typeof(ForestTreeWork),typeof(ForestOreWork),typeof(ForestCropWork),typeof(ForestCarpentryWork),typeof(ForestDiggingWork),typeof(ForestTreeWork)};
+for(int slot=0;slot<6;slot++){
+g.GrantTool(slot);tool.contactLimiter.ResetContact();tool.UpdatePresentation();
+check(g.SelectedSlot==slot&&tool.Equipped&&g.toolModels[slot].activeSelf,"Tool switch "+slot);
+check(g.toolModels.Take(6).Count(m=>m.activeSelf)==1,"Only selected tool visible "+slot);
+check(Vector3.Dot(tool.heldTool.transform.up,cam.transform.forward)>.97f,"Forward shaft "+slot);
+var left=cam.WorldToViewportPoint(rig.leftHand.GetComponentsInChildren<Renderer>().First(r=>r.gameObject.activeInHierarchy).bounds.center);
+var right=cam.WorldToViewportPoint(rig.rightHand.GetComponentsInChildren<Renderer>().First(r=>r.gameObject.activeInHierarchy).bounds.center);
+check(left.x<.5f&&right.x>.5f&&Mathf.Abs(left.y-right.y)<.005f,"Separate symmetric hands "+slot);
+check(left.y>=.20f&&left.y<=.25f,"Hands in lower 20-25 percent "+slot);
+foreach(float pitch in new[]{-60f,0f,45f,80f}){
+g.view.pitch=pitch;g.view.ApplyLookDelta(Vector2.zero);tool.contactLimiter.ResetContact();tool.UpdatePresentation();
+var p=cam.WorldToViewportPoint(rig.leftHand.GetComponentsInChildren<Renderer>().First(r=>r.gameObject.activeInHierarchy).bounds.center);
+check(Vector3.Distance(p,left)<.002f,"Camera-relative composition pitch "+pitch+" slot "+slot);
+grip("Pitch "+pitch+" slot "+slot);
+}
+g.view.pitch=0;g.view.ApplyLookDelta(Vector2.zero);tool.presentation.ResetPose();tool.contactLimiter.ResetContact();tool.UpdatePresentation();
+Quaternion rest=tool.toolPivot.localRotation;
+tool.ApplyGesture(slot==0||slot==5?new Vector2(65,0):new Vector2(60,65));
+check(Quaternion.Angle(rest,tool.toolPivot.localRotation)>20f,"Visible manual swing "+slot);
+if(slot>=1&&slot<=4)check(Mathf.Abs(tool.ToolAngles.x)<.001f,"Overhead tool ignores lateral gesture "+slot);
+else check(tool.ToolAngles.x>20f,"Axe lateral slash "+slot);
+grip("Swing "+slot);
+foreach(var filter in new[]{rig.leftHand,rig.rightHand,rig.leftForearm,rig.rightForearm}.SelectMany(t=>t.GetComponentsInChildren<MeshFilter>()).Where(f=>f.gameObject.activeInHierarchy)){
+float near=filter.sharedMesh.vertices.Min(v=>cam.transform.InverseTransformPoint(filter.transform.TransformPoint(v)).z);
+check(near>cam.nearClipPlane+.015f,"Closed glove/sleeve clear of near clip "+slot+" "+filter.name);
+}
+tool.presentation.ResetPose();tool.contactLimiter.ResetContact();tool.UpdatePresentation();
+var targetObject=new GameObject("Contact target "+slot);var target=targetObject.AddComponent<ForestWorkTree>();
+target.behaviour=(ForestWorkBehaviour)targetObject.AddComponent(rules[slot]);target.kind=target.behaviour.Kind;target.game=g;target.requiredHits=20;
+target.visual=new GameObject("Target visual");target.visual.transform.SetParent(targetObject.transform);
+var obstacle=targetObject.AddComponent<BoxCollider>();obstacle.size=Vector3.one*.20f;target.workCollider=obstacle;
+targetObject.transform.position=tool.heldTool.transform.TransformPoint(new Vector3(0,.45f,0));
+Physics.SyncTransforms();tool.contactLimiter.ResetContact();tool.UpdatePresentation();
+check(tool.contactLimiter.Blocked&&tool.contactLimiter.ContactCollider==obstacle,"Actual convex mesh collision "+slot);
+grip("Blocked "+slot);
+foreach(var shape in tool.heldTool.GetComponentsInChildren<MeshCollider>()){
+Vector3 normal;float depth;
+check(!Physics.ComputePenetration(shape,shape.transform.position,shape.transform.rotation,obstacle,obstacle.transform.position,obstacle.transform.rotation,out normal,out depth)||depth<.001f,"Collision separation "+slot);
+}
+g.view.CaptureCursor();check(g.CanControl,"Contact stroke control enabled "+slot);
+tool.ResetGesture();
+if(slot>=1&&slot<=4){tool.stroke.ProcessGesture(new Vector2(0,40));check(target.Progress==0,"Raised tool cannot hit "+slot);}
+tool.stroke.ProcessGesture(slot==0||slot==5?new Vector2(40,0):new Vector2(0,-40));
+check(target.Progress==1,"Physical contact delivers one work hit "+slot);
+tool.stroke.ProcessGesture(slot==0||slot==5?new Vector2(40,0):new Vector2(0,-40));
+check(target.Progress==1,"No duplicate hit in same stroke "+slot);
+tool.UpdatePresentation();grip("Impact recoil "+slot);
+UnityEngine.Object.DestroyImmediate(targetObject);Physics.SyncTransforms();
+tool.SetEquipped(false);check(!rig.leftHand.gameObject.activeInHierarchy&&!rig.rightHand.gameObject.activeInHierarchy,"Stowing hides both hands "+slot);
+}
+var live=original.GetRootGameObjects().SelectMany(o=>o.GetComponentsInChildren<ForestGameSession>(true)).Single();
+check(live.trees.Where(t=>t!=null&&!t.preparationOnly).All(t=>t.requiredHits==20),"Live scene keeps 20-hit work settings");
+check(live.resources!=null&&live.shop!=null&&live.GetComponent<ForestGameUI>().inventoryPanel!=null,"Live inventory and NPC shop wiring preserved");
+check(UnityEngine.Object.FindObjectsByType<ForestMerchant>(FindObjectsInactive.Include,FindObjectsSortMode.None).Any(m=>m.gameObject.scene==original),"Merchant remains in live scene");
+string json="{\"success\":true,\"passedCount\":"+passed.Count+",\"checks\":["+string.Join(",",passed.Select(s=>"\""+s+"\""))+"]}";
+System.IO.File.WriteAllText("C:/Users/pkt10/Documents/Codex3D/ForwardGrip20261102/forward-grip-verification.json",json);
+return "PASS "+passed.Count+" forward grip, swing, clipping, collision, switching and scene wiring assertions";
+}finally{UnityEngine.SceneManagement.SceneManager.SetActiveScene(original);UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);Cursor.lockState=cursor;Cursor.visible=visible;}

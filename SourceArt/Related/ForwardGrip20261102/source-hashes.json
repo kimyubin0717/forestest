@@ -1,0 +1,10 @@
+{
+  "Assets/Game/Scripts/ForestTwoHandGrip.cs": "c4c89cdfafb868810ddee70c3a1ca380254643be2f94456c84cac78f0d171a66",
+  "Assets/Game/Scripts/ForestToolPresentation.cs": "2ca3898d6fba101239f95a7af021286adc8f28f4bec27b169b488a085dc33b7a",
+  "Assets/Game/Editor/ForestForwardGripSetup.cs": null,
+  "Assets/Game/Scripts/ForestFirstPersonTool.cs": "bd8dbda02e66c554c66091fb03c8a7c3b020c01d108b8193f485e413fa030274",
+  "Assets/Game/Scripts/ForestToolStroke.cs": "f28c3511c3865d7d76b6d2052433cf8720361e5a7977dbf1e8277fc0516eb6da",
+  "Assets/Game/Editor/ForestResourceWorldSetup.cs": "a56c3fb926f96a76883c21fd63ec24803631d4cc0da8f73077d5bc1c13b05ed8",
+  "Assets/Game/Editor/ForestTradeWorldSetup.cs": "21f5c320550c4e041c18e898efebf65ed50ed5f85e00653558fcb4851e5c7139",
+  "Assets/Game/Editor/ForestTwoHandSetup.cs": "68e4b3f6683f685010d96b374680b9f0bf255d2bb57a06440b7a95c02bff6d2a"
+}

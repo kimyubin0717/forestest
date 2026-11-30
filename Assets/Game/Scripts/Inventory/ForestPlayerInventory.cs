@@ -75,6 +75,7 @@ public sealed class ForestPlayerInventory : MonoBehaviour
     public bool SelectSlot(int slot)
     {
         if (slot < 0 || slot >= SlotCount || slot == 4) return false;
+        // No equip sound when switching or picking up a tool (user 2026-11-26).
         if (tool != null) tool.SetEquipped(false);
         HideModels();
         SelectedSlot = slot;
@@ -85,6 +86,14 @@ public sealed class ForestPlayerInventory : MonoBehaviour
         return true;
     }
 
+    public string UpgradeSummary(int slot)
+    {
+        if (slot == 1) return "7m까지 · 기본 채굴";
+        if (slot == 6) return "13m까지 · 누르고 채굴 · 타격 ×" + efficiencies[slot] + " · 반경 1m";
+        if (slot == 7) return "20m까지 · 타격 ×" + efficiencies[slot] + " · 반경 2m";
+        if (slot == 5) return "나무 타격 ×" + efficiencies[slot];
+        return slot == 2 ? "밭 경작·수확" : "목공 작업";
+    }
     public bool CanChop => HasTool(SelectedSlot) && (SelectedSlot == 0 || SelectedSlot == 5);
     public bool CanWork(ForestWorkTree.WorkKind kind)
     {

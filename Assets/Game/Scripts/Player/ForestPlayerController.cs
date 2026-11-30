@@ -32,11 +32,13 @@ public sealed class ForestPlayerController : MonoBehaviour
     private InputAction jump;
     private InputAction sprint;
     private float verticalSpeed;
+    private float normalStepOffset, normalSlopeLimit;
     private Vector3 spawnPosition;
 
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
+        normalStepOffset=controller.stepOffset;normalSlopeLimit=controller.slopeLimit;
         if (movementCamera == null && Camera.main != null) movementCamera = Camera.main.transform;
         spawnPosition = transform.position;
         if (inputActions == null) return;
@@ -78,10 +80,12 @@ public sealed class ForestPlayerController : MonoBehaviour
         if (!firstPerson && visual != null && direction.sqrMagnitude > 0.01f)
             visual.rotation = Quaternion.Slerp(visual.rotation, Quaternion.LookRotation(direction), 12f * Time.deltaTime);
         if (grounded && jump != null && jump.WasPressedThisFrame())
-            verticalSpeed = Mathf.Sqrt(jumpHeight * -2f * gravity);
+        { verticalSpeed = Mathf.Sqrt(jumpHeight * -2f * gravity); ForestSounds.Play(ForestSoundId.Jump, null, .8f); }
         verticalSpeed += gravity * Time.deltaTime;
         float speed = sprint != null && sprint.IsPressed() ? sprintSpeed : moveSpeed;
+        UpdateGroundTraversal();
         controller.Move((direction * speed + Vector3.up * verticalSpeed) * Time.deltaTime);
+        StepSounds(grounded, direction.magnitude * speed, speed > moveSpeed);
         if (transform.position.y < spawnPosition.y - 15f && !System.Array.Exists(ForestVoxelWorld.For(game), w => w.Contains(transform.position)) && (game == null || game.expedition == null || !game.expedition.mine.Contains(transform.position)))
         {
             controller.enabled = false;
@@ -89,6 +93,47 @@ public sealed class ForestPlayerController : MonoBehaviour
             controller.enabled = true;
             verticalSpeed = 0f;
         }
+    }
+    private void UpdateGroundTraversal()
+    {
+        float step=normalStepOffset,slope=normalSlopeLimit;
+        // Small excavated pockets need more clearance than the village's flat paths.
+        if(verticalSpeed<=0&&Physics.Raycast(transform.position+Vector3.up*.35f,Vector3.down,out var ground,.8f,
+            Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore)&&ground.collider.GetComponent<ForestVoxelChunk>()!=null)
+        {step=Mathf.Min(controller.height,Mathf.Max(step,.45f));slope=Mathf.Max(slope,55f);}
+        if(!Mathf.Approximately(controller.stepOffset,step))controller.stepOffset=step;
+        if(!Mathf.Approximately(controller.slopeLimit,slope))controller.slopeLimit=slope;
+    }
+
+    // Footsteps follow the floor under the feet; a landing after a real fall gets its own thud.
+    private float stepDistance, airTime; private bool wasGrounded = true;
+    private void StepSounds(bool grounded, float speed, bool running)
+    {
+        if (!grounded) { airTime += Time.deltaTime; wasGrounded = false; return; }
+        if (!wasGrounded && airTime > .3f) { ForestSounds.Play(ForestSoundId.Land, null, .9f); stepDistance = 0; }
+        airTime = 0; wasGrounded = true;
+        if (speed < .5f) { stepDistance = 0; return; }
+        stepDistance += speed * Time.deltaTime;
+        if (stepDistance < (running ? 2.1f : 1.6f)) return;
+        stepDistance = 0; ForestSounds.Play(Floor(), null, running ? .425f : .35f, .08f);   // halved (user 2026-11-26: too loud)
+    }
+    private ForestSoundId Floor()
+    {
+        if (!Physics.Raycast(transform.position + Vector3.up * .3f, Vector3.down, out var hit, 1f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+            return ForestSoundId.FootstepGrass;
+        var chunk = hit.collider.GetComponent<ForestVoxelChunk>();
+        if (chunk != null)
+        {
+            var f = chunk.world != null ? chunk.world.Field : null;   // the mine's stone path sounds like stone
+            return f != null && f.PathSurface != null && f.PathSurface(chunk.world.transform.InverseTransformPoint(hit.point) + Vector3.up * .1f) ? ForestSoundId.FootstepStone : ForestSoundId.FootstepDirt;
+        }
+        for (var t = hit.collider.transform; t != null; t = t.parent)
+        {
+            string n = t.name;
+            if (n.Contains("Floor") && (n.Contains("House") || n.Contains("Home")) || n.Contains("Wood") || n.Contains("Plank") || n == "Player Home") return ForestSoundId.FootstepWood;
+            if (n.Contains("Stone") || n.Contains("Rock") || n.Contains("Mine") || n.StartsWith("RM_") || n.Contains("Cobble") || n.Contains("Pave")) return ForestSoundId.FootstepStone;
+        }
+        return ForestSoundId.FootstepGrass;
     }
     public void ResetPosition(Vector3 position, Quaternion rotation)
     {

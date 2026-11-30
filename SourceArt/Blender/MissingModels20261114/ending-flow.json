@@ -1,0 +1,19 @@
+{
+  "revision": "2026-11-14 user clarification",
+  "record_id": "ENDING_TRUTH_001",
+  "flow": [
+    "reach_end_of_mine",
+    "enter_truth_room",
+    "read_truth_to_end",
+    "ending_credits"
+  ],
+  "requires_final_door_choice": false,
+  "requires_secret_unlock": false,
+  "requires_collected_all_notes": false,
+  "extra_final_confirmation": false,
+  "ordinary_mine_notes_trigger_ending": false,
+  "truth": "이 마을은 관측을 위해\n만들어진 세계다.\n\n계절과 길, 익숙한 하루는\n정해진 규칙을 따른다.\n\n우리는 네가 빚을 갚고\n이곳에 머물 거라 생각했다.\n\n그러나 너는 땅 아래의\n끝까지 찾아왔다.\n\n네가 인공지능인지,\n기억을 가진 인간인지\n우리는 아직 알지 못한다.\n\n너는 주어진 목적을 넘어\n스스로 이곳을 찾았다.",
+  "requires_specific_tool_for_ending": false,
+  "entering_alone_ends_game": false,
+  "credits_immediately_after_truth_read_complete": true
+}

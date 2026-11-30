@@ -1,0 +1,27 @@
+{
+  "FW_WorkGlove": {
+    "objects": 1,
+    "triangles": 4044,
+    "materials": 3
+  },
+  "FW_WorkSleeve": {
+    "objects": 1,
+    "triangles": 2212,
+    "materials": 4
+  },
+  "FW_Robin": {
+    "objects": 1,
+    "triangles": 8144,
+    "materials": 12
+  },
+  "FW_MerchantCounter": {
+    "objects": 1,
+    "triangles": 7332,
+    "materials": 6
+  },
+  "FW_MerchantSign": {
+    "objects": 1,
+    "triangles": 4364,
+    "materials": 5
+  }
+}

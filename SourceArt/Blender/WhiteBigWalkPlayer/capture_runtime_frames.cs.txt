@@ -1,0 +1,32 @@
+if(!Application.isPlaying)throw new System.Exception("Play mode required");
+var g=GameObject.Find("__ForwardGripPlaySession").GetComponent<ForestGameSession>();var tool=g.tool;var animation=tool.GetComponent<ForestWhitePlayerAnimation>();animation.enabled=true;
+var actor=UnityEngine.Object.FindObjectsByType<Animator>(FindObjectsInactive.Include,FindObjectsSortMode.None).Single(a=>a.transform.parent!=null&&a.transform.parent.name=="WhiteBigWalkCharacter");
+var bodyCamera=GameObject.Find("White Body Preview Camera").GetComponent<Camera>();
+var clips=UnityEditor.AssetDatabase.LoadAllAssetsAtPath("Assets/Generated/Blender/WhiteBigWalkBody.fbx").OfType<AnimationClip>().Where(c=>!c.name.StartsWith("__preview")).ToArray();
+var jobs=new System.Collections.Generic.List<System.Action>();var names=new System.Collections.Generic.List<string>();
+jobs.Add(()=>{tool.SetEquipped(false);g.view.pitch=0;g.view.ApplyLookDelta(Vector2.zero);});names.Add("Unity_FirstPerson_Unarmed");
+for(int index=0;index<6;index++){
+int slot=index;
+jobs.Add(()=>{g.GrantTool(slot);g.view.pitch=0;g.view.ApplyLookDelta(Vector2.zero);tool.presentation.ResetPose();tool.contactLimiter.ResetContact();tool.UpdatePresentation();});names.Add("Unity_Tool_"+slot+"_Rest");
+jobs.Add(()=>{tool.presentation.ResetPose();tool.ApplyGesture(slot==0||slot==5?new Vector2(65,0):new Vector2(0,65));});names.Add("Unity_Tool_"+slot+"_Swing");
+}
+jobs.Add(()=>{g.GrantTool(0);g.view.pitch=65;g.view.ApplyLookDelta(Vector2.zero);tool.contactLimiter.ResetContact();tool.UpdatePresentation();});names.Add("Unity_LookDown");
+foreach(string state in new[]{"Idle","Walk","Run","Jump","Wave"}){var clip=clips.Single(c=>c.name=="WBW_"+state);jobs.Add(()=>{actor.enabled=false;clip.SampleAnimation(actor.gameObject,clip.length*.22f);});names.Add("Unity_Body_"+state);}
+string folder="C:/Users/pkt10/Documents/Codex3D/Models/WhiteBigWalkPlayer/";
+int job=0;int startingFrame=Time.frameCount;int frame=Time.frameCount;bool configured=false;
+UnityEditor.EditorApplication.CallbackFunction tick=null;
+tick=()=>{
+try{
+if(!Application.isPlaying)throw new System.Exception("Play mode stopped during capture");
+if(!configured){jobs[job]();configured=true;frame=Time.frameCount;return;}
+if(Time.frameCount<frame+3)return;
+var cam=names[job].StartsWith("Unity_Body")?bodyCamera:tool.viewCamera;
+var rt=RenderTexture.GetTemporary(1280,720,24,RenderTextureFormat.ARGB32);var old=RenderTexture.active;var target=cam.targetTexture;Texture2D image=null;
+try{cam.targetTexture=rt;cam.Render();RenderTexture.active=rt;image=new Texture2D(1280,720,TextureFormat.RGB24,false);image.ReadPixels(new Rect(0,0,1280,720),0,0);image.Apply();System.IO.File.WriteAllBytes(folder+names[job]+".png",image.EncodeToPNG());}
+finally{cam.targetTexture=target;RenderTexture.active=old;RenderTexture.ReleaseTemporary(rt);if(image!=null)UnityEngine.Object.Destroy(image);}
+job++;configured=false;
+if(job==jobs.Count){UnityEditor.EditorApplication.update-=tick;System.IO.File.WriteAllText(folder+"runtime-captures.json","{\"success\":true,\"screenshots\":"+job+",\"startFrame\":"+startingFrame+",\"endFrame\":"+Time.frameCount+"}");}
+}catch(System.Exception error){UnityEditor.EditorApplication.update-=tick;System.IO.File.WriteAllText(folder+"runtime-captures.json","{\"success\":false,\"error\":\""+error.Message.Replace("\"","'")+"\"}");}
+};
+UnityEditor.EditorApplication.update+=tick;
+return "Queued "+jobs.Count+" screenshots, each after three real play-mode frames for correct GPU skinning.";

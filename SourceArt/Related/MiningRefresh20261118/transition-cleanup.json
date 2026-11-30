@@ -1,0 +1,32 @@
+[
+  {
+    "name": "SM14_SlopeEntry_12m_Lanterns",
+    "removedTriangles": 4256,
+    "remainingTriangles": 0
+  },
+  {
+    "name": "SM14_SlopeEntry_12m_LongitudinalRunners",
+    "removedTriangles": 3456,
+    "remainingTriangles": 0
+  },
+  {
+    "name": "SM14_SlopeEntry_12m_TimberFrames",
+    "removedTriangles": 1104,
+    "remainingTriangles": 0
+  },
+  {
+    "name": "SM14_SlopeDarkRock_12m_Lanterns",
+    "removedTriangles": 1064,
+    "remainingTriangles": 3192
+  },
+  {
+    "name": "SM14_SlopeDarkRock_12m_LongitudinalRunners",
+    "removedTriangles": 3024,
+    "remainingTriangles": 432
+  },
+  {
+    "name": "SM14_SlopeDarkRock_12m_TimberFrames",
+    "removedTriangles": 828,
+    "remainingTriangles": 276
+  }
+]

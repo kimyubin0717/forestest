@@ -1,0 +1,29 @@
+if(Application.isPlaying)throw new System.Exception("Use edit mode");
+var original=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var live=UnityEngine.Object.FindFirstObjectByType<ForestFirstPersonTool>(FindObjectsInactive.Include);
+var temporary=UnityEditor.SceneManagement.EditorSceneManager.NewScene(UnityEditor.SceneManagement.NewSceneSetup.EmptyScene,UnityEditor.SceneManagement.NewSceneMode.Additive);
+var oldLock=Cursor.lockState;var oldVisible=Cursor.visible;
+try{
+UnityEngine.SceneManagement.SceneManager.SetActiveScene(temporary);
+var root=(GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Game/Prefabs/ForestPlayer.prefab"));
+root.name="__ForwardGripPreview";root.transform.SetPositionAndRotation(live.transform.position+new Vector3(2,0,3),live.transform.rotation*Quaternion.Euler(0,20,0));
+var tool=root.GetComponent<ForestFirstPersonTool>();var g=new GameObject("Preview Session").AddComponent<ForestGameSession>();
+g.player=root.GetComponent<ForestPlayerController>();g.view=root.GetComponent<ForestFirstPersonView>();g.tool=tool;g.inventory=root.GetComponent<ForestPlayerInventory>();g.wallet=g.gameObject.AddComponent<ForestWallet>();g.shop=g.gameObject.AddComponent<ForestShop>();
+tool.game=g;g.player.game=g;g.view.game=g;g.view.pitch=0;g.view.ApplyLookDelta(Vector2.zero);
+foreach(var renderer in g.view.worldBody)if(renderer!=null)renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly;
+var cam=tool.viewCamera;cam.enabled=false;cam.aspect=16f/9f;
+string folder="C:/Users/pkt10/Documents/Codex3D/ForwardGrip20261102/";
+System.Action<string> capture=name=>{
+var rt=RenderTexture.GetTemporary(1280,720,24,RenderTextureFormat.ARGB32);var old=RenderTexture.active;var target=cam.targetTexture;Texture2D image=null;
+try{cam.targetTexture=rt;cam.Render();RenderTexture.active=rt;image=new Texture2D(1280,720,TextureFormat.RGB24,false);image.ReadPixels(new Rect(0,0,1280,720),0,0);image.Apply();System.IO.File.WriteAllBytes(folder+name+".png",image.EncodeToPNG());}
+finally{cam.targetTexture=target;RenderTexture.active=old;RenderTexture.ReleaseTemporary(rt);if(image!=null)UnityEngine.Object.DestroyImmediate(image);}};
+var poses=new System.Collections.Generic.List<string>();
+for(int slot=0;slot<6;slot++){
+g.GrantTool(slot);tool.contactLimiter.ResetContact();tool.UpdatePresentation();Physics.SyncTransforms();
+capture("tool-"+slot+"-rest");
+var rig=tool.GetComponent<ForestTwoHandGrip>();
+poses.Add(slot+" axis="+cam.transform.InverseTransformDirection(tool.heldTool.transform.up)+" L="+cam.WorldToViewportPoint(rig.leftHand.GetComponentInChildren<Renderer>().bounds.center)+" R="+cam.WorldToViewportPoint(rig.rightHand.GetComponentInChildren<Renderer>().bounds.center));
+tool.ApplyGesture(slot==0||slot==5?new Vector2(65,0):new Vector2(0,65));capture("tool-"+slot+"-swing");
+}
+return string.Join("\n",poses);
+}finally{UnityEngine.SceneManagement.SceneManager.SetActiveScene(original);UnityEditor.SceneManagement.EditorSceneManager.CloseScene(temporary,true);Cursor.lockState=oldLock;Cursor.visible=oldVisible;}

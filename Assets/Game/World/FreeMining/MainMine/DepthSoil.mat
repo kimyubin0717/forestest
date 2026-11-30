@@ -29,10 +29,11 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _DepthRange: 23
-    - _SurfaceY: 1.04
+    - _DepthRange: 46
+    - _SurfaceY: 1.0799999
     m_Colors:
     - _BaseColor: {r: 0.52, g: 0.34, b: 0.2, a: 1}
+    - _CutColor: {r: 0.3, g: 0.17, b: 0.085, a: 1}
     - _DeepColor: {r: 0.11, g: 0.09, b: 0.075, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

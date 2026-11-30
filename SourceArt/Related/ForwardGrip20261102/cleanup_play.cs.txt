@@ -1,0 +1,10 @@
+if(Application.isPlaying)throw new System.Exception("Stop play mode before cleanup");
+var marker=UnityEngine.Object.FindObjectsByType<Transform>(FindObjectsInactive.Include,FindObjectsSortMode.None).SingleOrDefault(t=>t.name=="__ForwardGripPlayVerification");
+if(marker==null)throw new System.Exception("Temporary fixture marker missing");
+var temporary=marker.gameObject.scene;
+var original=Enumerable.Range(0,UnityEngine.SceneManagement.SceneManager.sceneCount).Select(i=>UnityEngine.SceneManagement.SceneManager.GetSceneAt(i)).Single(s=>s.path=="Assets/Scenes/Gameplay/ForestPlayground.unity");
+if(original.IsValid()&&original.isLoaded)UnityEngine.SceneManagement.SceneManager.SetActiveScene(original);
+UnityEditor.SceneManagement.EditorSceneManager.CloseScene(temporary,true);
+Cursor.lockState=CursorLockMode.None;Cursor.visible=true;
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+return "Temporary scene closed; active="+scene.path+" dirty="+scene.isDirty+" loadedScenes="+UnityEngine.SceneManagement.SceneManager.sceneCount;

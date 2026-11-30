@@ -29,7 +29,7 @@ public sealed class ForestSlopedMine : MonoBehaviour
                     float y = renderer.bounds.center.y;
                     if (name.Contains("Depth_") && int.TryParse(name.Substring(name.LastIndexOf('_') + 1), out int band))
                         y = module.TransformPoint(new Vector3(0, -(band % 12 + .5f) * .21255656f, band % 12 + .5f)).y;
-                    float depth = Mathf.Clamp01((entrance.position.y - y) / 23f);
+                    float depth = Mathf.Clamp01((entrance.position.y - y) / 46f);   // mine doubled 2026-11-24
                     Color shallow = soil ? new Color(.54f,.37f,.22f) : new Color(.48f,.43f,.37f);
                     Color deep = soil ? new Color(.16f,.14f,.12f) : new Color(.14f,.15f,.17f);
                     block.Clear(); block.SetColor("_BaseColor", Color.Lerp(shallow, deep, depth));

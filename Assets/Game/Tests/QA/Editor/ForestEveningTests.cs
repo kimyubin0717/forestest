@@ -29,7 +29,7 @@ public class ForestEveningTests
     {
         var type=T("ForestVoxelField");var size=new Vector3Int(32,24,32);
         var old=Activator.CreateInstance(type,new object[]{73151,size,.5f,null});
-        var trimmed=Activator.CreateInstance(type,new object[]{73151,size,.5f,null,6f,3f});
+        var trimmed=Activator.CreateInstance(type,new object[]{73151,size,.5f,null,6f,3f,default(Rect)});
         foreach(var position in new[]{new Vector3(8,7,8),new Vector3(8,3,2)})
         {Assert.That((float)Call(trimmed,"Sample",position),Is.LessThanOrEqualTo(0));Assert.That(Call(trimmed,"SampleForGeneration",position),Is.EqualTo(Call(old,"Sample",position)));}
         Assert.That((float)Call(trimmed,"Sample",new Vector3(8,3,8)),Is.GreaterThan(0));
@@ -71,6 +71,43 @@ public class ForestEveningTests
         try
         {Assert.That(mesh.colors.Length,Is.EqualTo(mesh.vertexCount));float low=1,high=0;foreach(var color in mesh.colors){low=Mathf.Min(low,color.r);high=Mathf.Max(high,color.r);}Assert.That(high-low,Is.GreaterThan(.1f),"Cavity surfaces must differ from flat soil");}
         finally{UnityEngine.Object.DestroyImmediate(mesh);}
+    }
+    [Test]public void ExcavationColorsDistinguishCutAndUncutSoilWithoutChangingDensity()
+    {
+        var field=Activator.CreateInstance(T("ForestVoxelField"),new object[]{1,new Vector3Int(32,24,32),.5f,null});
+        var point=new Vector3(8,10,8);float original=(float)Call(field,"Sample",point);
+        Call(field,"Carve",point,1f,8,float.NegativeInfinity);
+        Assert.That((float)Call(field,"SampleOriginal",point),Is.EqualTo(original));
+        var mesh=(Mesh)T("ForestVoxelMesher").GetMethod("Build").Invoke(null,new object[]{field,new Vector3Int(2,2,2),8});
+        try
+        {
+            bool cut=false,uncut=false;float cutShade=1;
+            foreach(var color in mesh.colors)
+            {
+                if(color.g>.8f){cut=true;cutShade=Mathf.Min(cutShade,color.r);}
+                if(color.g<.1f)uncut=true;
+                Assert.That(color.r,Is.InRange(.249f,1.001f));
+            }
+            Assert.That(cut&&uncut,Is.True,"The same surface mesh must distinguish excavated soil from untouched soil");
+            Assert.That(cutShade,Is.LessThan(.8f),"The cut needs visible concavity shading");
+        }
+        finally{UnityEngine.Object.DestroyImmediate(mesh);}
+    }
+    [Test]public void ExcavationColorsAgreeAcrossChunkSeams()
+    {
+        var field=Activator.CreateInstance(T("ForestVoxelField"),new object[]{42,new Vector3Int(16,24,16),.5f,null});
+        Call(field,"Carve",new Vector3(4,10,4),1.1f,8,float.NegativeInfinity);
+        var a=(Mesh)T("ForestVoxelMesher").GetMethod("Build").Invoke(null,new object[]{field,new Vector3Int(0,2,0),8});
+        var b=(Mesh)T("ForestVoxelMesher").GetMethod("Build").Invoke(null,new object[]{field,new Vector3Int(1,2,0),8});
+        try
+        {
+            int matched=0;var av=a.vertices;var bv=b.vertices;var ac=a.colors;var bc=b.colors;
+            for(int i=0;i<av.Length;i++)if(Mathf.Abs(av[i].x-4)<.00001f)
+                for(int j=0;j<bv.Length;j++)if((av[i]-bv[j]).sqrMagnitude<1e-10f)
+                {Assert.That(Mathf.Abs(ac[i].r-bc[j].r)+Mathf.Abs(ac[i].g-bc[j].g),Is.LessThan(.001f));matched++;break;}
+            Assert.That(matched,Is.GreaterThan(0));
+        }
+        finally{UnityEngine.Object.DestroyImmediate(a);UnityEngine.Object.DestroyImmediate(b);}
     }
     [Test]public void TopViewMapUsesSquareNorthUpWorldBoundsAndARealImage()
     {

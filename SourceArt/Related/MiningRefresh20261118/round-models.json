@@ -1,0 +1,32 @@
+[
+  {
+    "name": "RM_CavernShell",
+    "objects": 4,
+    "base_triangles": 2212,
+    "dimensions": [
+      13.656,
+      48.9,
+      5.861
+    ]
+  },
+  {
+    "name": "RM_CavernRoof",
+    "objects": 1,
+    "base_triangles": 656,
+    "dimensions": [
+      13.335,
+      48.0,
+      3.93
+    ]
+  },
+  {
+    "name": "RM_MineTimbers",
+    "objects": 4,
+    "base_triangles": 3180,
+    "dimensions": [
+      10.3,
+      48.283,
+      4.94
+    ]
+  }
+]

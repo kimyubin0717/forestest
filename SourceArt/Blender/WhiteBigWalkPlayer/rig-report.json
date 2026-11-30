@@ -1,0 +1,23 @@
+{
+  "source_geometry_unchanged": true,
+  "source_file_sha256": "c211cac850a26400f7bd6fc0083be6548eef89fea3884a8d4c06b25d33864b25",
+  "body_bones": 16,
+  "firstperson_bones": 7,
+  "body_clips": [
+    "WBW_Idle",
+    "WBW_Walk",
+    "WBW_Run",
+    "WBW_Jump",
+    "WBW_Wave"
+  ],
+  "firstperson_clips": [
+    "WBW_FP_Idle",
+    "WBW_FP_Walk",
+    "WBW_FP_Run",
+    "WBW_FP_Hold"
+  ],
+  "exports": [
+    "WhiteBigWalkBody.fbx",
+    "WhiteBigWalkFirstPerson.fbx"
+  ]
+}

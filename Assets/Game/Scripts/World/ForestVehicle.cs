@@ -55,11 +55,38 @@ public sealed class ForestVehicle : MonoBehaviour
     {
         if (Owned || game == null || game.State != ForestGameSession.ScreenState.Shop || game.ActiveMerchant == null ||
             !game.ActiveMerchant.CanTrade(game) || price < 0 || !game.wallet.TrySpend(price)) return false;
-        Owned = true; return true;
+        Owned = true; ForestSounds.Play(ForestSoundId.TradeComplete);
+        game.expedition?.SelectVehicle(vehicleId);
+        game.Notify(DisplayName + " 구매 · 가방 탈것칸에 등록 · X 호출/탑승");
+        return true;
     }
-    public bool TryMount()
+    public bool TrySummon()
     {
-        if (!Owned || game == null || !game.CanControl || Mounted(game) != null || seat == null ||
+        if (!Owned || game == null || !game.CanControl || Mounted(game) != null || ForestContinuousMine.AnyBusy || seat == null) return false;
+        var player = game.player.transform; var facing = Quaternion.Euler(0, player.eulerAngles.y, 0);
+        var before = Capture();
+        foreach (var offset in new[] { Vector3.forward * 3f, Vector3.back * 3f, Vector3.left * 3f, Vector3.right * 3f })
+        {
+            var probe = player.position + facing * offset;
+            foreach (var world in ForestVoxelWorld.For(game)) if (world.Contains(probe)) world.PrepareLanding(probe);
+            Physics.SyncTransforms();
+            var ground = Physics.RaycastAll(probe + Vector3.up * 2f, Vector3.down, 5f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)
+                .Where(h => Other(h.collider)).OrderBy(h => h.distance).FirstOrDefault();
+            if (ground.collider == null || ground.normal.y < .75f || Mathf.Abs(ground.point.y - player.position.y) > 1.2f) continue;
+            Vector3 spot = ground.point + Vector3.up * .06f;
+            if (!ClearAt(spot, facing)) continue;
+            controller.enabled = false; transform.SetPositionAndRotation(spot, facing); controller.enabled = true; fallSpeed = 0;
+            Physics.SyncTransforms();
+            if (TryMount()) return true;
+            Restore(before); Physics.SyncTransforms();
+        }
+        game.Notify("탈것을 부를 평평하고 넓은 공간이 없습니다"); return false;
+    }
+    public bool TryMount() => Mount(true);
+    public bool RestoreMount() => Mount(false);
+    private bool Mount(bool controlled)
+    {
+        if (!Owned || game == null || (controlled ? !game.CanControl : !game.IsPlaying) || Mounted(game) != null || seat == null ||
             Vector3.Distance(game.player.transform.position, transform.position) > 4.5f) return false;
         restoreEquipped = game.tool.Equipped;
         game.tool.SetEquipped(false);
@@ -97,17 +124,24 @@ public sealed class ForestVehicle : MonoBehaviour
         game.player.GetComponent<CharacterController>().enabled = true;
         if (restoreTool) game.tool.SetEquipped(restoreEquipped);
     }
-    private bool ClearAt(Vector3 position, Quaternion rotation)
+    // Wall-test box lifted off the ground: slopes and steps are the CharacterController's job, so the box must not scrape a ramp.
+    private const float FloorClearance = .3f;
+    private Vector3 BodyCenter => collisionCenter + Vector3.up * FloorClearance * .5f;
+    private Vector3 BodyExtents => new Vector3(collisionExtents.x, Mathf.Max(.1f, collisionExtents.y - FloorClearance * .5f), collisionExtents.z);
+    // The bucket digs soil, so only props stop it; the body and controller still stop at soil walls (an uphill ramp used to wedge the bucket).
+    private static bool Soil(Collider c) => c.GetComponent<ForestVoxelChunk>() != null;
+    private bool Other(Collider c) => !c.transform.IsChildOf(transform) && !c.transform.IsChildOf(game.player.transform);
+    private Collider[] Touching(Vector3 position, Quaternion rotation)
     {
-        bool clear = !Physics.OverlapBox(position + rotation * collisionCenter, collisionExtents, rotation,
-                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)
-            .Any(c => !c.transform.IsChildOf(transform) && !c.transform.IsChildOf(game.player.transform));
-        if (!clear || bucket == null) return clear;
+        var body = Physics.OverlapBox(position + rotation * BodyCenter, BodyExtents, rotation, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+        if (bucket == null) return body.Where(Other).ToArray();
         Vector3 point = position + rotation * transform.InverseTransformPoint(bucket.position) + Vector3.up * .35f;
-        return !Physics.OverlapBox(point, new Vector3(.45f, .3f, .45f), rotation,
-            Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)
-            .Any(c => !c.transform.IsChildOf(transform) && !c.transform.IsChildOf(game.player.transform));
+        return body.Concat(Physics.OverlapBox(point, new Vector3(.45f, .3f, .45f), rotation, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)
+            .Where(c => !Soil(c))).Where(Other).ToArray();
     }
+    // Colliders already touching are ignored so a box corner pressed into a prop can always back or turn away (the controller still blocks walls).
+    private bool ClearAt(Vector3 position, Quaternion rotation, Collider[] already = null) =>
+        !Touching(position, rotation).Any(c => already == null || !already.Contains(c));
     public void Drive(Vector2 input, float seconds)
     {
         if (Mounted(game) != this || !game.CanControl) return;
@@ -125,22 +159,32 @@ public sealed class ForestVehicle : MonoBehaviour
     }
     private void DriveStep(Vector2 input, float seconds)
     {
+        var already = Touching(transform.position, transform.rotation);
         var rotation = transform.rotation * Quaternion.Euler(0, input.x * 65f * seconds, 0);
-        if (ClearAt(transform.position, rotation)) transform.rotation = rotation;
+        if (ClearAt(transform.position, rotation, already)) transform.rotation = rotation;
         Vector3 delta = transform.forward * Mathf.Clamp(input.y, -1, 1) * Speed * seconds;
         // Sweep the body and bucket; the controller supplies gravity and slope/step handling.
-        if (delta.sqrMagnitude > 0 && Physics.BoxCastAll(transform.position + transform.rotation * collisionCenter,
-            collisionExtents, delta.normalized, transform.rotation, delta.magnitude + .02f,
+        Vector3 body = transform.position + transform.rotation * BodyCenter;
+        if (delta.sqrMagnitude > 0 && Physics.BoxCastAll(body,
+            BodyExtents, delta.normalized, transform.rotation, delta.magnitude + .02f,
             Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)
-            .Any(h => !h.transform.IsChildOf(transform) && !h.transform.IsChildOf(game.player.transform))) delta = Vector3.zero;
-        if (bucket != null && delta.sqrMagnitude > 0 && Physics.BoxCastAll(bucket.position + Vector3.up * .35f,
+            .Any(h => Blocks(h, body, delta, already))) delta = Vector3.zero;
+        Vector3 scoop = bucket != null ? bucket.position + Vector3.up * .35f : Vector3.zero;
+        if (bucket != null && delta.sqrMagnitude > 0 && Physics.BoxCastAll(scoop,
             new Vector3(.45f, .3f, .45f), delta.normalized, transform.rotation, delta.magnitude + .02f,
             Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)
-            .Any(h => !h.transform.IsChildOf(transform) && !h.transform.IsChildOf(game.player.transform))) delta = Vector3.zero;
+            .Any(h => !Soil(h.collider) && Blocks(h, scoop, delta, already))) delta = Vector3.zero;
         if (controller.isGrounded && fallSpeed < 0) fallSpeed = -2;
         fallSpeed += game.player.gravity * seconds;
         controller.Move(delta + Vector3.up * fallSpeed * seconds);
         FollowRider();
+    }
+    // A cast that starts flush against a prop reports distance 0 in every direction; only block when moving toward it.
+    private bool Blocks(RaycastHit h, Vector3 origin, Vector3 delta, Collider[] already)
+    {
+        if (!Other(h.collider) || already.Contains(h.collider)) return false;
+        if (h.distance > 0 || (h.collider is MeshCollider mesh && !mesh.convex)) return true;
+        return Vector3.Dot(delta, h.collider.ClosestPoint(origin) - origin) > 0;
     }
     private void FollowRider()
     {
@@ -148,18 +192,24 @@ public sealed class ForestVehicle : MonoBehaviour
     }
     private void Update()
     {
-        if (Mounted(game) != this || !game.CanControl) return;
+        if (Mounted(game) != this || !game.CanControl || ForestContinuousMine.AnyBusy) return;
         var k = Keyboard.current;
         if (k == null) return;
         Drive(new Vector2((k.dKey.isPressed ? 1 : 0) - (k.aKey.isPressed ? 1 : 0),
             (k.wKey.isPressed ? 1 : 0) - (k.sKey.isPressed ? 1 : 0)), Time.deltaTime);
         if (kind != VehicleKind.Excavator) return;
+        if (Mouse.current != null && Mouse.current.rightButton.isPressed) Dig();
         float axis = (k.rKey.isPressed ? 1 : 0) - (k.fKey.isPressed ? 1 : 0);
         if (boom != null) RotateJoint(boom, axis * 25 * Time.deltaTime, -25, 20);
         if (stick != null) RotateJoint(stick, ((k.tKey.isPressed ? 1 : 0) - (k.gKey.isPressed ? 1 : 0)) * 25 * Time.deltaTime, -25, 25);
         if (slew != null) slew.localRotation = Quaternion.Euler(0, Mathf.Clamp(Mathf.DeltaAngle(0, slew.localEulerAngles.y) +
             ((k.qKey.isPressed ? -1 : 0) + (k.zKey.isPressed ? 1 : 0)) * 30 * Time.deltaTime, -50, 50), 0);
-        if (Mouse.current != null && Mouse.current.leftButton.isPressed) Dig();
+        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            var mine = game.expedition?.mine?.continuousTerrain;
+            if (mine != null && (mine.mine.Contains(transform.position) || mine.terrain.Contains(transform.position))) mine.TryAutoExcavate();
+            else game.Notify("본 광산 안에서 좌클릭하면 전체 자동 굴착을 시작합니다");
+        }
     }
     private static void RotateJoint(Transform joint, float delta, float min, float max)
     { joint.localRotation = Quaternion.Euler(Mathf.Clamp(Mathf.DeltaAngle(0, joint.localEulerAngles.x) + delta, min, max), 0, 0); }
@@ -175,7 +225,19 @@ public sealed class ForestVehicle : MonoBehaviour
         if (bucketPivot != null) bucketPivot.localRotation = Quaternion.Euler(hit ? 18 : 0, 0, 0);
         return hit;
     }
-    private void LateUpdate() { FollowRider(); }
+    private Vector3 lastSoundPosition;
+    private void LateUpdate()
+    {
+        FollowRider();
+        // Wheel sound follows the bicycle. The excavator stays silent (user 2026-11-24: "너무 시끄럽네");
+        // its engine/work loops remain in the sound library if they are wanted back later.
+        if (kind == VehicleKind.Bicycle && Mounted(game) == this && Time.deltaTime > 0)
+        {
+            float speed = (transform.position - lastSoundPosition).magnitude / Time.deltaTime;
+            if (speed > .3f) ForestSounds.Loop(this, ForestSoundId.BicycleRideLoop, transform.position, Mathf.Clamp01(speed / 6f) * .9f + .1f);
+        }
+        lastSoundPosition = transform.position;
+    }
     public State Capture() => new State { id = vehicleId, position = transform.position, rotation = transform.rotation, owned = Owned, mounted = Mounted(game) == this };
     public void Restore(State s)
     {

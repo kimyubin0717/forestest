@@ -41,10 +41,16 @@ public sealed class ForestExpeditionUI : MonoBehaviour
                 }
                 GUI.EndScrollView();
             }
-            else for (int i = 0; i < 4; i++)
+            else
             {
-                if (!progress.Found[i]) continue;
-                if (ui.Button(200, 150 + i * 57, 560, 43, progress.titles[i] + (progress.Read[i] ? " · 읽음" : " · 미열람"))) progress.OpenRecord(i, false);
+                int shown = 0;
+                for (int i = 0; i < 4; i++)
+                {
+                    if (!progress.Found[i]) continue;
+                    if (ui.Button(200, 150 + shown++ * 57, 560, 43, progress.titles[i] + (progress.Read[i] ? " · 읽음" : " · 미열람"))) progress.OpenRecord(i, false);
+                }
+                // An empty card read as broken (UI check 2026-11-26).
+                if (shown == 0) ui.Text(200, 150, 560, 60, "아직 발견한 기록이 없습니다.\n광산 깊은 곳을 탐험하며 기록을 찾아보세요.", ui.Body);
             }
             if (ui.Button(200, 416, 560, 40, "닫기 · J")) game.Resume();
         }

@@ -1,0 +1,327 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ae75327c3809b941b86b9fe966b3430, type: 3}
+  m_Name: ForestSoundLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::ForestSoundLibrary
+  entries:
+  - id: 0
+    clip: {fileID: 8300000, guid: 66d8929945f1f9243b50fb4e7bb17943, type: 3}
+    gain: 1.0864701
+    trim: 0
+    loop: 0
+    ambience: 0
+    music: 0
+    limit: 0
+  - id: 1
+    clip: {fileID: 8300000, guid: 5321358ae470aff4ab739f5e98b0e1e8, type: 3}
+    gain: 1.539029
+    trim: 0
+    loop: 0
+    ambience: 0
+    music: 0
+    limit: 0
+  - id: 2
+    clip: {fileID: 8300000, guid: 69e8fd93e19897f4683b472d261a2786, type: 3}
+    gain: 2.2358491
+    trim: 0
+    loop: 0
+    ambience: 0
+    music: 0
+    limit: 1
+  - id: 3
+    clip: {fileID: 8300000, guid: 96612be5a5f1ea444aca9bcfb3c633c9, type: 3}
+    gain: 1.0915904
+    trim: 0
+    loop: 0
+    ambience: 0
+    music: 0
+    limit: 0
+  - id: 4
+    clip: {fileID: 8300000, guid: ca173bffd654e70488128708393cf6be, type: 3}
+    gain: 1.295889
+    trim: 0
+    loop: 0
+    ambience: 0
+    music: 0
+    limit: 0
+  - id: 5
+    clip: {fileID: 8300000, guid: d67e175051337f74f916d72baf1442f7, type: 3}
+    gain: 1.2419221
+    trim: 0
+    loop: 0
+    ambience: 0
+    music: 0
+    limit: 0
+  - id: 6
+    clip: {fileID: 8300000, guid: a96344b5a45598a40a6907c47b97a49a, type: 3}
+    gain: 3.643752
+    trim: 0
+    loop: 0
+    ambience: 0
+    music: 0
+    limit: 1
+  - id: 7
+    clip: {fileID: 8300000, guid: 93367b471825a3d43b1f3d55b537c10c, type: 3}
+    gain: 0.8880903
+    trim: 0
+    loop: 0
+    ambience: 0
+    music: 0
+    limit: 0
+  - id: 8
+    clip: {fileID: 8300000, guid: 0f5f0b20d8a3bf64a9411a62bdbb3b0e, type: 3}
+    gain: 1.5569965
+    trim: 0
+    loop: 0
+    ambience: 0
+    music: 0
+    limit: 1
+  - id: 9
+    clip: {fileID: 8300000, guid: 234d12a477457e54fa731cb8559adc57, type: 3}
+    gain: 0.7249941
+    trim: 0
+    loop: 0
+    ambience: 0
+    music: 0
+    limit: 0
+  - id: 10
+    clip: {fileID: 8300000, guid: 76d6518a1ee2cc6419e480b5900277d3, type: 3}
+    gain: 2.9303076
+    trim: 0.026768707
+    loop: 0
+    ambience: 0
+    music: 0
+    limit: 1
+  - id: 11
+    clip: {fileID: 8300000, guid: 8b2daf35f9f667c4cadfc8b3eb613341, type: 3}
+    gain: 0.6859556
+    trim: 0.112460315
+    loop: 0
+    ambience: 0
+    music: 0
+    limit: 0
+  - id: 12
+    clip: {fileID: 8300000, guid: cedd53732091331439885704564e9a3e, type: 3}
+    gain: 1.3773547
+    trim: 0
+    loop: 0
+    ambience: 0
+    music: 0
+    limit: 1
+  - id: 13
+    clip: {fileID: 8300000, guid: 4324cbbed56c51b43b6fa7520dc7b94e, type: 3}
+    gain: 1.0412693
+    trim: 0
+    loop: 0
+    ambience: 0
+    music: 0
+    limit: 0
+  - id: 14
+    clip: {fileID: 8300000, guid: 262a9a86cadba6f4e9bbc007eaeee4db, type: 3}
+    gain: 0.56891876
+    trim: 0
+    loop: 1
+    ambience: 0
+    music: 0
+    limit: 0
+  - id: 15
+    clip: {fileID: 8300000, guid: c966207c2c12637429dca2af40a3df44, type: 3}
+    gain: 1.7249941
+    trim: 0
+    loop: 0
+    ambience: 0
+    music: 0
+    limit: 1
+  - id: 16
+    clip: {fileID: 8300000, guid: be17aa557ee1640419cbb9b4ada3ae3a, type: 3}
+    gain: 0.56537044
+    trim: 0
+    loop: 0
+    ambience: 0
+    music: 0
+    limit: 0
+  - id: 17
+    clip: {fileID: 8300000, guid: 6017510ba892ef14986adef67b10b586, type: 3}
+    gain: 1.2265445
+    trim: 0
+    loop: 0
+    ambience: 0
+    music: 0
+    limit: 0
+  - id: 18
+    clip: {fileID: 8300000, guid: 1c1088007ef66fd41a364229eee47bfe, type: 3}
+    gain: 3.981072
+    trim: 0
+    loop: 0
+    ambience: 0
+    music: 0
+    limit: 1
+  - id: 19
+    clip: {fileID: 8300000, guid: e79e645172187c548853f263ea4c09c8, type: 3}
+    gain: 2.034176
+    trim: 0
+    loop: 0
+    ambience: 0
+    music: 0
+    limit: 1
+  - id: 20
+    clip: {fileID: 8300000, guid: 8da384603f2208241a084dc9b9dab2ce, type: 3}
+    gain: 2.0677176
+    trim: 0
+    loop: 0
+    ambience: 0
+    music: 0
+    limit: 1
+  - id: 21
+    clip: {fileID: 8300000, guid: 5d89c37d138b0774785c8ef023d5c5e8, type: 3}
+    gain: 2.0554695
+    trim: 0
+    loop: 1
+    ambience: 0
+    music: 0
+    limit: 1
+  - id: 22
+    clip: {fileID: 8300000, guid: 37a7f974765df254b9ac6a6293529647, type: 3}
+    gain: 1.1856028
+    trim: 0
+    loop: 1
+    ambience: 0
+    music: 0
+    limit: 0
+  - id: 23
+    clip: {fileID: 8300000, guid: 97e2b848a04dda04b8edc402220466bc, type: 3}
+    gain: 1.1550095
+    trim: 0
+    loop: 1
+    ambience: 0
+    music: 0
+    limit: 0
+  - id: 24
+    clip: {fileID: 8300000, guid: 0e48ad03bdd507f49b351d56e027d2f0, type: 3}
+    gain: 1.2143741
+    trim: 0.077630386
+    loop: 0
+    ambience: 0
+    music: 0
+    limit: 0
+  - id: 25
+    clip: {fileID: 8300000, guid: d964633f97b46e04f99e468a1d425dc9, type: 3}
+    gain: 0.76276755
+    trim: 0
+    loop: 0
+    ambience: 0
+    music: 0
+    limit: 0
+  - id: 26
+    clip: {fileID: 8300000, guid: acd1a163688b4004ea25c96bc33fc582, type: 3}
+    gain: 0.71494913
+    trim: 0
+    loop: 0
+    ambience: 0
+    music: 0
+    limit: 0
+  - id: 27
+    clip: {fileID: 8300000, guid: f9281252e4ad91e4a8a37107e4e121ba, type: 3}
+    gain: 0.62445223
+    trim: 0
+    loop: 0
+    ambience: 0
+    music: 0
+    limit: 0
+  - id: 28
+    clip: {fileID: 8300000, guid: ddf10c8088979d9439ed3bae2df4d948, type: 3}
+    gain: 0.54496574
+    trim: 0
+    loop: 0
+    ambience: 0
+    music: 0
+    limit: 0
+  - id: 29
+    clip: {fileID: 8300000, guid: ddbc54c0a2838dc4c8c158f44cf508b0, type: 3}
+    gain: 0.6883864
+    trim: 0
+    loop: 0
+    ambience: 0
+    music: 0
+    limit: 0
+  - id: 30
+    clip: {fileID: 8300000, guid: dec4faa5b11577d47af599e1c3986dd9, type: 3}
+    gain: 0.49836764
+    trim: 0
+    loop: 0
+    ambience: 0
+    music: 0
+    limit: 0
+  - id: 31
+    clip: {fileID: 8300000, guid: bf233c4652ebadf4294bdd90b6b718da, type: 3}
+    gain: 0.70838743
+    trim: 0
+    loop: 0
+    ambience: 0
+    music: 0
+    limit: 0
+  - id: 32
+    clip: {fileID: 8300000, guid: ac44a9f7a57f2f34e94a31dfbec9db7c, type: 3}
+    gain: 0.5898236
+    trim: 0
+    loop: 0
+    ambience: 0
+    music: 0
+    limit: 0
+  - id: 33
+    clip: {fileID: 8300000, guid: ba4168b6463dff840945d68bc852d57c, type: 3}
+    gain: 0.6089742
+    trim: 0
+    loop: 1
+    ambience: 1
+    music: 0
+    limit: 0
+  - id: 34
+    clip: {fileID: 8300000, guid: 006e0538e6cb0ca4d883829d7f2bb004, type: 3}
+    gain: 0.7677927
+    trim: 0
+    loop: 1
+    ambience: 1
+    music: 0
+    limit: 0
+  - id: 35
+    clip: {fileID: 8300000, guid: 241fc9e241f8dc74e98f09a14af9acae, type: 3}
+    gain: 0.5556
+    trim: 0
+    loop: 1
+    ambience: 1
+    music: 0
+    limit: 0
+  - id: 36
+    clip: {fileID: 8300000, guid: 1e425dffcca431d43b312eaa9bd66439, type: 3}
+    gain: 2.4280398
+    trim: 0
+    loop: 1
+    ambience: 1
+    music: 0
+    limit: 1
+  - id: 37
+    clip: {fileID: 8300000, guid: fa4a6693540ea2b41b448fe902066b00, type: 3}
+    gain: 2.0152428
+    trim: 0
+    loop: 1
+    ambience: 1
+    music: 0
+    limit: 0
+  - id: 38
+    clip: {fileID: 8300000, guid: 5a42ea0701fd36e4e8e4a897fd8d9760, type: 3}
+    gain: 0.16212285
+    trim: 0
+    loop: 1
+    ambience: 1
+    music: 1
+    limit: 0

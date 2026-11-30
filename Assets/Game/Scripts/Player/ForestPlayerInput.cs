@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.InputSystem;
 
 /// <summary>메뉴와 슬롯 단축키. 이동 입력은 ForestPlayerController가 담당합니다.</summary>
@@ -15,13 +15,17 @@ public sealed class ForestPlayerInput : MonoBehaviour
         if (game == null) return;
         var keyboard = Keyboard.current;
         if (keyboard == null) return;
-        if (keyboard.escapeKey.wasPressedThisFrame)
+        if (game.opening != null && game.opening.IsFilm) { if(keyboard.escapeKey.wasPressedThisFrame)game.opening.ToggleFilmPause(); return; }
+        if (ForestMineCinematic.Active) { if (keyboard.spaceKey.wasPressedThisFrame) ForestMineCinematic.RequestSkip(); return; }
+        if (ForestGameUI.Loading || ForestContinuousMine.AnyBusy) return;
+        if (keyboard.escapeKey.wasPressedThisFrame && !ForestMineCinematic.Active)   // the auto-dig film plays to its end (15 s)
         {
+            if (!game.IsPlaying) ForestSounds.Play(ForestSoundId.UICancel, null, .8f, 0f);   // closing a screen
             if (game.narrative!=null&&game.narrative.Active)game.narrative.Finish();
-            else if (game.IsPlaying) game.Pause();
+            else if (game.IsPlaying) { game.Pause(); ForestSounds.Play(ForestSoundId.UISelect, null, .8f, 0f); }
             else if (game.State == ForestGameSession.ScreenState.Pause || game.State == ForestGameSession.ScreenState.Shop || game.State == ForestGameSession.ScreenState.Inventory || game.State == ForestGameSession.ScreenState.Dialogue || game.State == ForestGameSession.ScreenState.Record || game.State == ForestGameSession.ScreenState.Journal || game.State == ForestGameSession.ScreenState.Settlement)
                 game.Resume();
-            else if (game.State == ForestGameSession.ScreenState.Help) game.ReturnToTitle();
+            else if (game.State == ForestGameSession.ScreenState.Help) game.CloseHelp();
         }
         if (keyboard.jKey.wasPressedThisFrame) game.ToggleJournal();
         if (keyboard.homeKey.wasPressedThisFrame && game.IsPlaying && game.player != null)
@@ -31,6 +35,7 @@ public sealed class ForestPlayerInput : MonoBehaviour
         }
         if (keyboard.iKey.wasPressedThisFrame) game.ToggleInventory();
         if (!game.IsPlaying) return;
+        if (keyboard.xKey.wasPressedThisFrame && game.expedition != null) { game.expedition.ToggleVehicle(); return; }
         if (game.inventory == null || ForestVehicle.Mounted(game) != null) return;
         if (keyboard.digit1Key.wasPressedThisFrame) game.SelectSlot(game.inventory.EquipmentTool(0));
         if (keyboard.digit2Key.wasPressedThisFrame) game.SelectSlot(game.inventory.EquipmentTool(1));

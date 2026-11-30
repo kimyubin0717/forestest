@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public sealed class ForestCropWork : ForestWorkBehaviour
 {
@@ -45,7 +45,7 @@ public sealed class ForestCropWork : ForestWorkBehaviour
         SyncYield();
         bool available = ReadyToHarvest && InSeason && !Target.Completed;
         if (Target.visual != null && Target.visual.activeSelf != available) Target.visual.SetActive(available);
-        if (Target.workCollider != null) Target.workCollider.enabled = available;
+        if (Target.workCollider != null) Target.workCollider.enabled = InSeason; // Empty/growing plots still need an E interaction target.
     }
     private void LateUpdate() => RefreshSeason();
 }

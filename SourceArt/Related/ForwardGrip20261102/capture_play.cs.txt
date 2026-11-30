@@ -1,0 +1,25 @@
+if(!Application.isPlaying)throw new System.Exception("Play mode required");
+var g=GameObject.Find("__ForwardGripPlaySession").GetComponent<ForestGameSession>();
+var tool=g.tool;var rig=tool.GetComponent<ForestTwoHandGrip>();
+foreach(var component in tool.GetComponents<MonoBehaviour>())component.enabled=false;
+g.view.ReleaseCursor();g.view.pitch=0;g.view.ApplyLookDelta(Vector2.zero);
+foreach(var renderer in g.view.worldBody)if(renderer!=null)renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly;
+var cam=tool.viewCamera;cam.aspect=16f/9f;
+string folder="C:/Users/pkt10/Documents/Codex3D/ForwardGrip20261102/";
+System.Action<string> capture=name=>{
+var rt=RenderTexture.GetTemporary(1280,720,24,RenderTextureFormat.ARGB32);var old=RenderTexture.active;var target=cam.targetTexture;Texture2D image=null;
+try{cam.targetTexture=rt;cam.Render();RenderTexture.active=rt;image=new Texture2D(1280,720,TextureFormat.RGB24,false);image.ReadPixels(new Rect(0,0,1280,720),0,0);image.Apply();System.IO.File.WriteAllBytes(folder+name+".png",image.EncodeToPNG());}
+finally{cam.targetTexture=target;RenderTexture.active=old;RenderTexture.ReleaseTemporary(rt);if(image!=null)UnityEngine.Object.Destroy(image);}};
+var passed=new System.Collections.Generic.List<string>();
+for(int slot=0;slot<6;slot++){
+g.GrantTool(slot);tool.contactLimiter.ResetContact();tool.UpdatePresentation();Physics.SyncTransforms();capture("tool-"+slot+"-rest");
+Vector3 before=rig.leftHand.position-tool.rightHand.position;
+tool.ApplyGesture(slot==0||slot==5?new Vector2(65,0):new Vector2(0,65));capture("tool-"+slot+"-swing");
+if(!tool.Equipped||Quaternion.Angle(Quaternion.identity,tool.toolPivot.localRotation)<20f||Vector3.Distance(rig.leftHand.position-tool.rightHand.position,before)>.001f)throw new System.Exception("Play mode swing/grip failed "+slot);
+passed.Add("Play mode tool switch, swing and grip slot "+slot);
+}
+g.GrantTool(0);tool.UpdatePresentation();
+g.view.pitch=65;g.view.ApplyLookDelta(Vector2.zero);tool.contactLimiter.ResetContact();tool.UpdatePresentation();capture("look-down-rest");
+string json="{\"success\":true,\"passedCount\":"+passed.Count+",\"checks\":["+string.Join(",",passed.Select(s=>"\""+s+"\""))+"]}";
+System.IO.File.WriteAllText(folder+"play-verification.json",json);
+return "PASS "+passed.Count+" play-mode tool checks; captured twelve tool poses and looking-down view.";

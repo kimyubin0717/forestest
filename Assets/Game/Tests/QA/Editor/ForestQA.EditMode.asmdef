@@ -1,1 +1,13 @@
-{"name":"ForestQA.EditMode","optionalUnityReferences":["TestAssemblies"],"includePlatforms":["Editor"],"autoReferenced":false}
+{
+  "name": "ForestQA.EditMode",
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": false,
+  "references": [
+    "Unity.Timeline"
+  ]
+}

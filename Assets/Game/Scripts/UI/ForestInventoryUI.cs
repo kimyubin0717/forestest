@@ -56,9 +56,17 @@ public sealed class ForestInventoryUI : MonoBehaviour
             if (GUI.Button(rect, GUIContent.none, GUIStyle.none) && owned) game.SelectSlot(tool);
         }
         ui.Text(167, 346, 120, 18, "우클릭 · 도구 전환", ui.Label(10, ui.Muted));
-        ui.Text(167, 367, 104, 20, "탈것", ui.Label(13, ui.Muted));
-        ui.Slot(new Rect(167, 394, 104, 60), false);
-        ui.Text(170, 394, 98, 60, game.expedition == null ? "—" : string.Join("\n", System.Array.ConvertAll(game.expedition.vehicles, v => v.DisplayName + (v.Owned ? " · 보유" : " · 미보유"))), ui.Label(11, ui.Muted, TextAnchor.MiddleCenter));
+        ui.Text(167, 367, 120, 20, "탈것 · X 호출", ui.Label(13, ui.Muted));
+        var expedition = game.expedition;
+        var vehicleRect = new Rect(167, 394, 104, 60);
+        ui.Slot(vehicleRect, expedition != null && expedition.SelectedVehicle != null);
+        ui.Text(170, 394, 98, 60, expedition?.SelectedVehicle != null ? expedition.SelectedVehicle.DisplayName : "미보유", ui.Label(11, ui.Gold, TextAnchor.MiddleCenter));
+        if (expedition != null && GUI.Button(vehicleRect, GUIContent.none, GUIStyle.none))
+        {
+            var owned = System.Array.FindAll(expedition.vehicles, v => v.Owned);
+            if (owned.Length > 0) expedition.SelectVehicle(owned[(System.Array.IndexOf(owned, expedition.SelectedVehicle) + 1) % owned.Length].vehicleId);
+        }
+        ui.Text(167, 459, 126, 18, "클릭 · 보유 탈것 전환", ui.Label(10, ui.Muted));
         const float width = 75.6667f;
         for (int i = 0; i < bag.slots.Length; i++)
         {

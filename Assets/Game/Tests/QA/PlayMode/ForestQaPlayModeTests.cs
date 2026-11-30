@@ -119,10 +119,11 @@ public class ForestQaPlayModeTests
         var wall=Cube("QA wall",new Vector3(bounds.center.x,bounds.center.y,bounds.max.z-.04f),new Vector3(2,2,.12f));Physics.SyncTransforms();
         Assert.That(wall.GetComponent<Collider>().bounds.Contains(camera.transform.position),Is.False,"Fixture leaves camera outside the wall");
         for(int i=0;i<5;i++){pivot.localPosition=new Vector3(0,-.29f,.68f);pivot.localRotation=Quaternion.identity;Call(limiter,"Resolve",pivot.position,pivot.rotation);}
+        // Design since 2026-11-23 (user): arms and tool keep their screen pose; a wall is reported as contact, not pushed out.
         Assert.That(wrapper.GetComponentsInChildren<MeshCollider>().Length,Is.GreaterThan(0));
-        bool penetrates=false;foreach(var shape in wrapper.GetComponentsInChildren<MeshCollider>())
-            penetrates|=Physics.ComputePenetration(shape,shape.transform.position,shape.transform.rotation,wall.GetComponent<Collider>(),wall.transform.position,wall.transform.rotation,out var direction,out var distance)&&distance>.002f;
-        Assert.That(penetrates,Is.False,"Powered drill ignores collision-adjusted toolPivot and remounts to camera every time");
+        Assert.That(Vector3.Distance(wrapper.transform.position,camera.transform.TransformPoint(new Vector3(.23f,-.3f,.52f))),Is.LessThan(.001f),"Drill left its screen pose at the wall");
+        Assert.That((bool)Get(limiter,"Blocked"),Is.True,"Drill touching the wall must report contact");
+        Assert.That(Get(limiter,"ContactCollider"),Is.SameAs(wall.GetComponent<Collider>()));
     }
     [Test]public void Regression_AdminTeleportMustReleaseMountedVehicle()
     {

@@ -1,0 +1,442 @@
+PASS: 441 focused seasonal-farm checks.
+72 targets contain exactly seven requested crop types
+Season 0 activates 27 harvest patches
+Potato model/collider follow season 0
+Potato accepts in-season hoe contact 0/0
+Potato accepts in-season hoe contact 0/1
+Potato accepts in-season hoe contact 0/2
+Potato harvest enters inventory in season 0
+Potato creates no loose crop pickup 0
+Strawberry model/collider follow season 0
+Strawberry accepts in-season hoe contact 0/0
+Strawberry accepts in-season hoe contact 0/1
+Strawberry accepts in-season hoe contact 0/2
+Strawberry harvest enters inventory in season 0
+Strawberry creates no loose crop pickup 0
+Corn model/collider follow season 0
+Corn rejects out-of-season hit even with stale visual/collider 0
+Corn creates no loose crop pickup 0
+Tomato model/collider follow season 0
+Tomato rejects out-of-season hit even with stale visual/collider 0
+Tomato creates no loose crop pickup 0
+Wheat model/collider follow season 0
+Wheat rejects out-of-season hit even with stale visual/collider 0
+Wheat creates no loose crop pickup 0
+Carrot model/collider follow season 0
+Carrot accepts in-season hoe contact 0/0
+Carrot accepts in-season hoe contact 0/1
+Carrot accepts in-season hoe contact 0/2
+Carrot harvest enters inventory in season 0
+Carrot creates no loose crop pickup 0
+Cabbage model/collider follow season 0
+Cabbage rejects out-of-season hit even with stale visual/collider 0
+Cabbage creates no loose crop pickup 0
+Season 1 activates 27 harvest patches
+Potato model/collider follow season 1
+Potato rejects out-of-season hit even with stale visual/collider 1
+Potato creates no loose crop pickup 1
+Strawberry model/collider follow season 1
+Strawberry rejects out-of-season hit even with stale visual/collider 1
+Strawberry creates no loose crop pickup 1
+Corn model/collider follow season 1
+Corn accepts in-season hoe contact 1/0
+Corn accepts in-season hoe contact 1/1
+Corn accepts in-season hoe contact 1/2
+Corn harvest enters inventory in season 1
+Corn creates no loose crop pickup 1
+Tomato model/collider follow season 1
+Tomato accepts in-season hoe contact 1/0
+Tomato accepts in-season hoe contact 1/1
+Tomato accepts in-season hoe contact 1/2
+Tomato harvest enters inventory in season 1
+Tomato creates no loose crop pickup 1
+Wheat model/collider follow season 1
+Wheat accepts in-season hoe contact 1/0
+Wheat accepts in-season hoe contact 1/1
+Wheat accepts in-season hoe contact 1/2
+Wheat harvest enters inventory in season 1
+Wheat creates no loose crop pickup 1
+Carrot model/collider follow season 1
+Carrot rejects out-of-season hit even with stale visual/collider 1
+Carrot creates no loose crop pickup 1
+Cabbage model/collider follow season 1
+Cabbage rejects out-of-season hit even with stale visual/collider 1
+Cabbage creates no loose crop pickup 1
+Season 2 activates 45 harvest patches
+Potato model/collider follow season 2
+Potato rejects out-of-season hit even with stale visual/collider 2
+Potato creates no loose crop pickup 2
+Strawberry model/collider follow season 2
+Strawberry rejects out-of-season hit even with stale visual/collider 2
+Strawberry creates no loose crop pickup 2
+Corn model/collider follow season 2
+Corn accepts in-season hoe contact 2/0
+Corn accepts in-season hoe contact 2/1
+Corn accepts in-season hoe contact 2/2
+Corn harvest enters inventory in season 2
+Corn creates no loose crop pickup 2
+Tomato model/collider follow season 2
+Tomato rejects out-of-season hit even with stale visual/collider 2
+Tomato creates no loose crop pickup 2
+Wheat model/collider follow season 2
+Wheat accepts in-season hoe contact 2/0
+Wheat accepts in-season hoe contact 2/1
+Wheat accepts in-season hoe contact 2/2
+Wheat harvest enters inventory in season 2
+Wheat creates no loose crop pickup 2
+Carrot model/collider follow season 2
+Carrot accepts in-season hoe contact 2/0
+Carrot accepts in-season hoe contact 2/1
+Carrot accepts in-season hoe contact 2/2
+Carrot harvest enters inventory in season 2
+Carrot creates no loose crop pickup 2
+Cabbage model/collider follow season 2
+Cabbage accepts in-season hoe contact 2/0
+Cabbage accepts in-season hoe contact 2/1
+Cabbage accepts in-season hoe contact 2/2
+Cabbage harvest enters inventory in season 2
+Cabbage creates no loose crop pickup 2
+Season 3 activates 18 harvest patches
+Potato model/collider follow season 3
+Potato rejects out-of-season hit even with stale visual/collider 3
+Potato creates no loose crop pickup 3
+Strawberry model/collider follow season 3
+Strawberry rejects out-of-season hit even with stale visual/collider 3
+Strawberry creates no loose crop pickup 3
+Corn model/collider follow season 3
+Corn rejects out-of-season hit even with stale visual/collider 3
+Corn creates no loose crop pickup 3
+Tomato model/collider follow season 3
+Tomato rejects out-of-season hit even with stale visual/collider 3
+Tomato creates no loose crop pickup 3
+Wheat model/collider follow season 3
+Wheat rejects out-of-season hit even with stale visual/collider 3
+Wheat creates no loose crop pickup 3
+Carrot model/collider follow season 3
+Carrot rejects out-of-season hit even with stale visual/collider 3
+Carrot creates no loose crop pickup 3
+Cabbage model/collider follow season 3
+Cabbage accepts in-season hoe contact 3/0
+Cabbage accepts in-season hoe contact 3/1
+Cabbage accepts in-season hoe contact 3/2
+Cabbage harvest enters inventory in season 3
+Cabbage creates no loose crop pickup 3
+Full inventory prevents harvesting without losing plants
+Partial stack with insufficient space also blocks harvest
+Exact three-item capacity accepts harvest 0
+Exact three-item capacity accepts harvest 1
+Exact three-item capacity accepts harvest 2
+Exact-capacity harvest preserves all items
+Legacy resource IDs are unchanged
+Resource has inventory name: Wood
+Resource has inventory icon color: Wood
+Resource has inventory name: Stone
+Resource has inventory icon color: Stone
+Resource has inventory name: Carrot
+Resource has inventory icon color: Carrot
+Resource has inventory name: Corn
+Resource has inventory icon color: Corn
+Resource has inventory name: Pumpkin
+Resource has inventory icon color: Pumpkin
+Resource has inventory name: Tomato
+Resource has inventory icon color: Tomato
+Resource has inventory name: Turnip
+Resource has inventory icon color: Turnip
+Resource has inventory name: Eggplant
+Resource has inventory icon color: Eggplant
+Resource has inventory name: Soil
+Resource has inventory icon color: Soil
+Resource has inventory name: Wheat
+Resource has inventory icon color: Wheat
+Resource has inventory name: Potato
+Resource has inventory icon color: Potato
+Resource has inventory name: Cabbage
+Resource has inventory icon color: Cabbage
+Resource has inventory name: Strawberry
+Resource has inventory icon color: Strawberry
+New crop has a valid sale price: Wheat
+New crop has a valid sale price: Potato
+New crop has a valid sale price: Cabbage
+New crop has a valid sale price: Strawberry
+Nine-item legacy market snapshot remains valid
+Legacy prices migrate without losing existing values
+Malformed mismatched market arrays are rejected
+Work target count retained
+Existing work/save ID retained 0
+Existing work/save ID retained 1
+Existing work/save ID retained 2
+Existing work/save ID retained 3
+Existing work/save ID retained 4
+Existing work/save ID retained 5
+Existing work/save ID retained 6
+Existing work/save ID retained 7
+Existing work/save ID retained 8
+Existing work/save ID retained 9
+Existing work/save ID retained 10
+Existing work/save ID retained 11
+Existing work/save ID retained 12
+Existing work/save ID retained 13
+Existing work/save ID retained 14
+Existing work/save ID retained 15
+Existing work/save ID retained 16
+Existing work/save ID retained 17
+Existing work/save ID retained 18
+Existing work/save ID retained 19
+Existing work/save ID retained 20
+Existing work/save ID retained 21
+Existing work/save ID retained 22
+Existing work/save ID retained 23
+Existing work/save ID retained 24
+Existing work/save ID retained 25
+Existing work/save ID retained 26
+Existing work/save ID retained 27
+Existing work/save ID retained 28
+Existing work/save ID retained 29
+Existing work/save ID retained 30
+Existing work/save ID retained 31
+Existing work/save ID retained 32
+Existing work/save ID retained 33
+Existing work/save ID retained 34
+Existing work/save ID retained 35
+Existing work/save ID retained 36
+Existing work/save ID retained 37
+Existing work/save ID retained 38
+Existing work/save ID retained 39
+Existing work/save ID retained 40
+Existing work/save ID retained 41
+Existing work/save ID retained 42
+Existing work/save ID retained 43
+Existing work/save ID retained 44
+Existing work/save ID retained 45
+Existing work/save ID retained 46
+Existing work/save ID retained 47
+Existing work/save ID retained 48
+Existing work/save ID retained 49
+Existing work/save ID retained 50
+Existing work/save ID retained 51
+Existing work/save ID retained 52
+Existing work/save ID retained 53
+Existing work/save ID retained 54
+Existing work/save ID retained 55
+Existing work/save ID retained 56
+Existing work/save ID retained 57
+Existing work/save ID retained 58
+Existing work/save ID retained 59
+Existing work/save ID retained 60
+Existing work/save ID retained 61
+Existing work/save ID retained 62
+Existing work/save ID retained 63
+Existing work/save ID retained 64
+Existing work/save ID retained 65
+Existing work/save ID retained 66
+Existing work/save ID retained 67
+Existing work/save ID retained 68
+Existing work/save ID retained 69
+Existing work/save ID retained 70
+Existing work/save ID retained 71
+Existing work/save ID retained 72
+Existing work/save ID retained 73
+Existing work/save ID retained 74
+Existing work/save ID retained 75
+Existing work/save ID retained 76
+Existing work/save ID retained 77
+Existing work/save ID retained 78
+Existing work/save ID retained 79
+Existing work/save ID retained 80
+Existing work/save ID retained 81
+Existing work/save ID retained 82
+Existing work/save ID retained 83
+Existing work/save ID retained 84
+Existing work/save ID retained 85
+Existing work/save ID retained 86
+Existing work/save ID retained 87
+Existing work/save ID retained 88
+Existing work/save ID retained 89
+Existing work/save ID retained 90
+Existing work/save ID retained 91
+Existing work/save ID retained 92
+Existing work/save ID retained 93
+Existing work/save ID retained 94
+Existing work/save ID retained 95
+Existing work/save ID retained 96
+Existing work/save ID retained 97
+Existing work/save ID retained 98
+Existing work/save ID retained 99
+Existing work/save ID retained 100
+Existing work/save ID retained 101
+Existing work/save ID retained 102
+Existing work/save ID retained 103
+Existing work/save ID retained 104
+Existing work/save ID retained 105
+Existing work/save ID retained 106
+Existing work/save ID retained 107
+Existing work/save ID retained 108
+Existing work/save ID retained 109
+Existing work/save ID retained 110
+Existing work/save ID retained 111
+Existing work/save ID retained 112
+Existing work/save ID retained 113
+Existing work/save ID retained 114
+Existing work/save ID retained 115
+Existing work/save ID retained 116
+Existing work/save ID retained 117
+Existing work/save ID retained 118
+Existing work/save ID retained 119
+Existing work/save ID retained 120
+Existing work/save ID retained 121
+Existing work/save ID retained 122
+Existing work/save ID retained 123
+Existing work/save ID retained 124
+Existing work/save ID retained 125
+Existing work/save ID retained 126
+Existing work/save ID retained 127
+Existing work/save ID retained 128
+Existing work/save ID retained 129
+Existing work/save ID retained 130
+Existing work/save ID retained 131
+Existing work/save ID retained 132
+Existing work/save ID retained 133
+Existing work/save ID retained 134
+Existing work/save ID retained 135
+Existing work/save ID retained 136
+Existing work/save ID retained 137
+Existing work/save ID retained 138
+Existing work/save ID retained 139
+Existing work/save ID retained 140
+Existing work/save ID retained 141
+Existing work/save ID retained 142
+Existing work/save ID retained 143
+Existing work/save ID retained 144
+Existing work/save ID retained 145
+Existing work/save ID retained 146
+Existing work/save ID retained 147
+Existing work/save ID retained 148
+Existing work/save ID retained 149
+Existing work/save ID retained 150
+Existing work/save ID retained 151
+Existing work/save ID retained 152
+Existing work/save ID retained 153
+Existing work/save ID retained 154
+Existing work/save ID retained 155
+Existing work/save ID retained 156
+Existing work/save ID retained 157
+Existing work/save ID retained 158
+Existing work/save ID retained 159
+Existing work/save ID retained 160
+Existing work/save ID retained 161
+Existing work/save ID retained 162
+Existing work/save ID retained 163
+Existing work/save ID retained 164
+Existing work/save ID retained 165
+Existing work/save ID retained 166
+Existing work/save ID retained 167
+Existing work/save ID retained 168
+Existing work/save ID retained 169
+Existing work/save ID retained 170
+Existing work/save ID retained 171
+Existing work/save ID retained 172
+Existing work/save ID retained 173
+Existing work/save ID retained 174
+Existing work/save ID retained 175
+Existing work/save ID retained 176
+Existing work/save ID retained 177
+Existing work/save ID retained 178
+Existing work/save ID retained 179
+Existing work/save ID retained 180
+Existing work/save ID retained 181
+Existing work/save ID retained 182
+Existing work/save ID retained 183
+Existing work/save ID retained 184
+Existing work/save ID retained 185
+Existing work/save ID retained 186
+Existing work/save ID retained 187
+Existing work/save ID retained 188
+Existing work/save ID retained 189
+Existing work/save ID retained 190
+Existing work/save ID retained 191
+Existing work/save ID retained 192
+Existing work/save ID retained 193
+Existing work/save ID retained 194
+Existing work/save ID retained 195
+Existing work/save ID retained 196
+Existing work/save ID retained 197
+Existing work/save ID retained 198
+Existing work/save ID retained 199
+Existing work/save ID retained 200
+Existing work/save ID retained 201
+Existing work/save ID retained 202
+Existing work/save ID retained 203
+Existing work/save ID retained 204
+Existing work/save ID retained 205
+Existing work/save ID retained 206
+Existing work/save ID retained 207
+Existing work/save ID retained 208
+Existing work/save ID retained 209
+Existing work/save ID retained 210
+Existing work/save ID retained 211
+Existing work/save ID retained 212
+Existing work/save ID retained 213
+Existing work/save ID retained 214
+Existing work/save ID retained 215
+Existing work/save ID retained 216
+Existing work/save ID retained 217
+Existing work/save ID retained 218
+Existing work/save ID retained 219
+Existing work/save ID retained 220
+Existing work/save ID retained 221
+Existing work/save ID retained 222
+Existing work/save ID retained 223
+Existing work/save ID retained 224
+Existing work/save ID retained 225
+Existing work/save ID retained 226
+Existing work/save ID retained 227
+Existing work/save ID retained 228
+Existing work/save ID retained 229
+Existing work/save ID retained 230
+Existing work/save ID retained 231
+Existing work/save ID retained 232
+Existing work/save ID retained 233
+Existing work/save ID retained 234
+Existing work/save ID retained 235
+Existing work/save ID retained 236
+Existing work/save ID retained 237
+Existing work/save ID retained 238
+Existing work/save ID retained 239
+Existing work/save ID retained 240
+Existing work/save ID retained 241
+Existing work/save ID retained 242
+Existing work/save ID retained 243
+Existing work/save ID retained 244
+Existing work/save ID retained 245
+Existing work/save ID retained 246
+Existing work/save ID retained 247
+Existing work/save ID retained 248
+Existing work/save ID retained 249
+Existing work/save ID retained 250
+Existing work/save ID retained 251
+Existing work/save ID retained 252
+Existing work/save ID retained 253
+Existing work/save ID retained 254
+Existing work/save ID retained 255
+Existing work/save ID retained 256
+Existing work/save ID retained 257
+Existing work/save ID retained 258
+Existing work/save ID retained 259
+Existing work/save ID retained 260
+Existing work/save ID retained 261
+Existing work/save ID retained 262
+Existing work/save ID retained 263
+Existing work/save ID retained 264
+Existing work/save ID retained 265
+Existing work/save ID retained 266
+Existing work/save ID retained 267
+Existing work/save ID retained 268
+Existing work/save ID retained 269
+Existing work/save ID retained 270
+Existing work/save ID retained 271
+New crop save writes: 
+New crop save restores: 
+New crop inventory and harvest completion survive save/load
+Legacy nine-item checkpoint restores against the reorganized farm: 
+Legacy crop inventory survives migration
+Village farm entrance and outside-village route toward mine remain clear

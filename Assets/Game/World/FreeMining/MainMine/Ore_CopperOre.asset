@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ForestVoxelOreDefinition
   oreId: CopperOre
   displayName: "\uAD6C\uB9AC\uAD11\uC11D"
-  prefab: {fileID: 4364149486144330414, guid: 903d1e80490895f4f89113a2eb09e61a, type: 3}
-  probability: 0.08
-  depthRange: {x: 1, y: 30}
+  prefab: {fileID: 919132149155446097, guid: d4d99699fa0c54d4b864b825402f06f2, type: 3}
+  probability: 0.1456
+  depthRange: {x: 1, y: 60}
   scaleRange: {x: 0.35, y: 0.6}
   yawRange: {x: 0, y: 360}
   durability: 3

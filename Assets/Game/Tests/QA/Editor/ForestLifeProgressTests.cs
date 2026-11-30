@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Reflection;
 using NUnit.Framework;
 using UnityEditor.SceneManagement;
@@ -7,7 +7,7 @@ using UnityEngine.SceneManagement;
 
 public class ForestLifeProgressTests
 {
-    private Scene scene;private Component game,wallet,clock,plant,quests;
+    private Scene scene;private bool discoverable;private Component game,wallet,clock,plant,quests;
     private static Type T(string n)=>Type.GetType(n+", Assembly-CSharp",true);
     private static object Get(object o,string n)=>o.GetType().GetField(n).GetValue(o);
     private static void Set(object o,string n,object v)=>o.GetType().GetField(n).SetValue(o,v);
@@ -19,7 +19,8 @@ public class ForestLifeProgressTests
         var crop=new GameObject("crop");SceneManager.MoveGameObjectToScene(crop,scene);var work=crop.AddComponent(T("ForestWorkTree"));Set(work,"game",game);plant=crop.AddComponent(T("ForestCropPlant"));
         quests=root.AddComponent(T("ForestQuestProgress"));Set(quests,"game",game);Set(game,"quests",quests);
     }
-    [TearDown]public void Cleanup()=>EditorSceneManager.ClosePreviewScene(scene);
+    [TearDown]public void Cleanup(){if(discoverable&&plant!=null)UnityEngine.Object.DestroyImmediate(plant.gameObject);discoverable=false;EditorSceneManager.ClosePreviewScene(scene);}
+    private void MakeDiscoverable(){SceneManager.MoveGameObjectToScene(plant.gameObject,SceneManager.GetActiveScene());discoverable=true;}
     [Test]public void AWateringAdvancesOnlyOneGrowthDayEvenAfterSeveralDays()
     {
         var state=Activator.CreateInstance(T("ForestFarmProgress+PlotState"));Set(state,"phase",2);Set(state,"wateredDay",1);Set(state,"lastDay",1);Call(plant,"RestoreGrowth",state);
@@ -72,5 +73,37 @@ public class ForestLifeProgressTests
         Call(clock,"Restore",100,8f);Call(tree,"MarkCut");Assert.That(tree.GetType().GetProperty("RegrowOnDay").GetValue(tree),Is.EqualTo(103));
         var state=Activator.CreateInstance(T("ForestCheckpoint+WorkState"));Set(state,"completed",true);Set(state,"renewRemaining",35f);Call(work,"RestoreState",state);
         Assert.That(tree.GetType().GetProperty("RegrowOnDay").GetValue(tree),Is.EqualTo(101),"Legacy remaining seconds migrate relative to loaded day, never day 1");
+    }
+
+    [Test]public void NestedInactiveCropUsesParentWorkAndSurvivesSave()
+    {
+        MakeDiscoverable();
+        var child=new GameObject("Nested seasonal crop");child.transform.SetParent(plant.transform);
+        var nested=child.AddComponent(T("ForestCropPlant"));child.SetActive(false);
+        Assert.That(nested.GetType().GetProperty("Work").GetValue(nested),Is.SameAs(plant.GetComponent(T("ForestWorkTree"))));
+        var farm=game.gameObject.AddComponent(T("ForestFarmProgress"));Set(farm,"game",game);
+        var growth=Call(nested,"CaptureGrowth");Set(growth,"phase",2);Set(growth,"growth",1);Set(growth,"wateredDay",1);Call(nested,"RestoreGrowth",growth);
+        var saved=Call(farm,"Capture");Assert.That(((Array)Get(saved,"plots")).Length,Is.EqualTo(2));
+        string json=JsonUtility.ToJson(saved);Call(farm,"Restore",new object[]{null});Call(farm,"Restore",JsonUtility.FromJson(json,saved.GetType()));
+        Assert.That(JsonUtility.ToJson(Call(farm,"Capture")),Is.EqualTo(json),"Hidden growth must not vanish from saves");
+    }
+    [Test]public void LegacyEmptyFarmSavePreservesSeedsAndInitializesCurrentPlots()
+    {
+        MakeDiscoverable();
+        var farm=game.gameObject.AddComponent(T("ForestFarmProgress"));Set(farm,"game",game);
+        var legacy=Call(farm,"Capture");Set(legacy,"plots",Array.CreateInstance(T("ForestFarmProgress+PlotState"),0));
+        ((int[])Get(legacy,"seeds"))[2]=5;
+        Assert.That(Call(farm,"Matches",legacy),Is.True);Call(farm,"Restore",legacy);
+        Assert.That(((int[])Get(Call(farm,"Capture"),"seeds"))[2],Is.EqualTo(5));
+        Assert.That(((Array)Get(Call(farm,"Capture"),"plots")).Length,Is.EqualTo(1));
+    }
+    [Test]public void GrowingChildCropKeepsParentColliderAvailableForInteraction()
+    {
+        var child=new GameObject("Seasonal visual");child.transform.SetParent(plant.transform);
+        var nested=child.AddComponent(T("ForestCropPlant"));var growth=Call(nested,"CaptureGrowth");Set(growth,"phase",2);Call(nested,"RestoreGrowth",growth);
+        var seasons=game.gameObject.AddComponent(T("ForestSeasons"));Set(seasons,"clock",clock);Set(clock,"seasons",seasons);
+        var work=plant.GetComponent(T("ForestWorkTree"));var collider=plant.gameObject.AddComponent<BoxCollider>();Set(work,"workCollider",collider);Set(work,"visual",child);
+        var rules=plant.gameObject.AddComponent(T("ForestCropWork"));Set(rules,"plant",nested);Call(rules,"RefreshSeason");
+        Assert.That(child.activeSelf,Is.False);Assert.That(collider.enabled,Is.True,"Growing and empty plots need an E target");
     }
 }

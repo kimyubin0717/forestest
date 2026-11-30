@@ -7,7 +7,7 @@ public sealed class ForestNpcQuestMarker : MonoBehaviour
     public ForestNpc npc;
     public ForestGameUI ui;
     private GameObject available,ready;
-    private float height;
+    private float height,nextMark;private string mark="";
     public void Initialize(ForestNpc owner,ForestGameUI view)
     {
         npc=owner;ui=view;height=2;
@@ -19,9 +19,11 @@ public sealed class ForestNpcQuestMarker : MonoBehaviour
     public void Refresh()
     {
         if(npc==null||ui==null||ui.game==null)return;
-        bool visible=npc.isActiveAndEnabled&&(ui.game.IsPlaying||ui.game.State==ForestGameSession.ScreenState.Dialogue);
-        var mark=visible?ForestVillageStory.Marker(ui.game,npc):"";
-        available.SetActive(mark=="!");ready.SetActive(mark=="?");
+        bool visible=npc.isActiveAndEnabled&&ui.game.IsPlaying;
+        // The quest lookup allocates (LINQ); 14 residents every frame fed GC stalls of 18-34 ms (check 2026-11-26).
+        // The mark only changes with quest state, so it is re-read 4 times a second; the bob and facing stay per frame.
+        if(!visible)mark="";else if(Time.unscaledTime>=nextMark){nextMark=Time.unscaledTime+.25f;mark=ForestVillageStory.Marker(ui.game,npc);}
+        if(available.activeSelf!=(mark=="!"))available.SetActive(mark=="!");if(ready.activeSelf!=(mark=="?"))ready.SetActive(mark=="?");
         transform.position=npc.transform.position+Vector3.up*(height+(ui.reduceMotion?0:Mathf.Sin(Time.unscaledTime*2)*.045f));
         if(ui.game.tool!=null&&ui.game.tool.viewCamera!=null)
         {var direction=ui.game.tool.viewCamera.transform.position-transform.position;direction.y=0;if(direction.sqrMagnitude>.01f)transform.rotation=Quaternion.LookRotation(direction);}

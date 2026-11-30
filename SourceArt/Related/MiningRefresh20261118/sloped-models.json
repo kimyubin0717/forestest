@@ -1,0 +1,32 @@
+[
+  {
+    "name": "SM14_SlopeEntry_12m",
+    "objects": 8,
+    "base_triangles": 2324,
+    "dimensions": [
+      10.035,
+      12.67,
+      8.651
+    ]
+  },
+  {
+    "name": "SM14_SlopeDarkRock_12m",
+    "objects": 8,
+    "base_triangles": 2324,
+    "dimensions": [
+      10.035,
+      12.67,
+      8.651
+    ]
+  },
+  {
+    "name": "SM14_SlopeDeep_12m",
+    "objects": 8,
+    "base_triangles": 2324,
+    "dimensions": [
+      10.035,
+      12.67,
+      8.651
+    ]
+  }
+]

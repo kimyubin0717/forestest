@@ -1,0 +1,114 @@
+{
+  "date": "2026-11-14",
+  "revision": "gentle-sloped-mine",
+  "blender": "5.2.3 LTS",
+  "units": "metres",
+  "slope_degrees": 12,
+  "horizontal_run_m": 36,
+  "walking_distance_m": 36.804261,
+  "actual_vertical_depth_m": 7.652036,
+  "interior_width_target_m": 4.1,
+  "headroom_target_m": 3.2,
+  "floor_join_error_m": "< 0.000001",
+  "palette_luminance": "strictly decreases at 36 sample bands for soil and rock",
+  "models": [
+    {
+      "collection": "SM14_SlopeEntry_12m",
+      "mesh_objects": 44,
+      "dimensions_m": [
+        6.02,
+        12.0,
+        7.4307
+      ],
+      "base_triangles_before_bevel": 1400,
+      "non_manifold_edges": 0,
+      "uv": true,
+      "font_objects": 0
+    },
+    {
+      "collection": "SM14_SlopeDarkRock_12m",
+      "mesh_objects": 44,
+      "dimensions_m": [
+        6.02,
+        12.0,
+        7.4307
+      ],
+      "base_triangles_before_bevel": 1400,
+      "non_manifold_edges": 0,
+      "uv": true,
+      "font_objects": 0
+    },
+    {
+      "collection": "SM14_SlopeDeep_12m",
+      "mesh_objects": 44,
+      "dimensions_m": [
+        6.02,
+        12.0,
+        7.4307
+      ],
+      "base_triangles_before_bevel": 1400,
+      "non_manifold_edges": 0,
+      "uv": true,
+      "font_objects": 0
+    },
+    {
+      "collection": "SM14_BuriedWhiteMasonry",
+      "mesh_objects": 99,
+      "dimensions_m": [
+        0.425,
+        5.0625,
+        3.04
+      ],
+      "base_triangles_before_bevel": 1188,
+      "non_manifold_edges": 0,
+      "uv": true,
+      "font_objects": 0
+    },
+    {
+      "collection": "SM14_WhiteBrickRubble",
+      "mesh_objects": 13,
+      "dimensions_m": [
+        1.4597,
+        1.9539,
+        0.4852
+      ],
+      "base_triangles_before_bevel": 156,
+      "non_manifold_edges": 0,
+      "uv": true,
+      "font_objects": 0
+    },
+    {
+      "collection": "SM14_FoundWorkRecord",
+      "mesh_objects": 3,
+      "dimensions_m": [
+        0.23,
+        0.32,
+        0.0012
+      ],
+      "base_triangles_before_bevel": 48,
+      "non_manifold_edges": 0,
+      "uv": true,
+      "font_objects": 2
+    },
+    {
+      "collection": "SM14_DiggingFace",
+      "mesh_objects": 1,
+      "dimensions_m": [
+        5.42,
+        0.53,
+        4.2
+      ],
+      "base_triangles_before_bevel": 34,
+      "non_manifold_edges": 0,
+      "uv": true,
+      "font_objects": 0
+    }
+  ],
+  "notes": [
+    "Only new SM14 collections checked; previous VDM model source preserved.",
+    "Cutaway hides the nearest wall and roof only in its presentation scene. Full modules retain both walls and roof.",
+    "The earth wedge and render lights/cameras are presentation assets, not export jobs.",
+    "Font curves are preview lettering; authoritative readable text is in mine-notes.json and awaits game UI.",
+    "No Unity export, scene modification, runtime digging, drop, read, or save implementation."
+  ]
+}

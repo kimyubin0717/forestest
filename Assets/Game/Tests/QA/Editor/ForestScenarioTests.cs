@@ -81,7 +81,7 @@ public class ForestScenarioTests
             var text=Static("ForestScenario","QuestText",id);var choices=(Array)Get(text,"choices");
             for(int index=0;index<2;index++)
             {
-                Call(narrative,"Show",id,new[]{"선택 전"},choices,false);Call(narrative,"Choose",index);Assert.That(((string[])Prop(narrative,"Lines"))[0],Is.EqualTo(((string[])Get(choices.GetValue(index),"lines"))[0]));Call(narrative,"Next");
+                Call(narrative,"Show",id,new[]{"선택 전"},choices,false);Call(narrative,"Choose",index);Assert.That(((string[])Prop(narrative,"Lines"))[0],Is.EqualTo(((string[])Get(choices.GetValue(index),"lines"))[0]));foreach(string page in (string[])Prop(narrative,"Lines"))Call(narrative,"Next");
                 Assert.That(Prop(game,"State").ToString(),Is.EqualTo("Playing"));Assert.That(Prop(expedition,"EndingASeen"),Is.False);Assert.That(Prop(expedition,"EndingBSeen"),Is.False);
             }
         }
@@ -90,7 +90,7 @@ public class ForestScenarioTests
     {
         Dialogue("사서 루비");Set(expedition,"<EndingBSeen>k__BackingField",true);
         var normal=(string[])Prop(game,"DialogueLines");Assert.That(string.Join(" ",normal),Does.Not.Contain("이곳에서 우리의 생활"));Call(game,"DiscussRecord");
-        var secret=(string[])Prop(game,"DialogueLines");Assert.That(secret.Length,Is.EqualTo(4));Assert.That(secret[0],Does.Contain("이곳에서 우리의 생활"));Call(game,"NextDialogue");Assert.That(Prop(game,"DialogueLine"),Is.EqualTo(1));
+        var secret=(string[])Prop(game,"DialogueLines");Assert.That(secret.Length,Is.GreaterThanOrEqualTo(5));Assert.That(secret.Any(l=>l.Contains("빠진 부분")),Is.True,"Keep Ruby final reply");Assert.That(secret.Any(l=>l.StartsWith("하늘:")),Is.False);Assert.That(secret[0],Does.Contain("이곳에서 우리의 생활"));Call(game,"NextDialogue");Assert.That(Prop(game,"DialogueLine"),Is.EqualTo(1));
     }
     [Test]public void FestivalAndOptionalDeliveriesConsumeSeparateExactAmountsOnlyOnce()
     {
@@ -118,5 +118,29 @@ public class ForestScenarioTests
         foreach(var g in ((Array)Get(q,"groups")).Cast<object>())foreach(var line in (string[])Get(g,"lines"))
             Assert.That(style.CalcHeight(new GUIContent(line),864),Is.LessThanOrEqualTo(64),line);
         style.fontSize=23;foreach(string key in new[]{"prologue","feast","endingB"})foreach(string line in (string[])Get(script,key))Assert.That(style.CalcHeight(new GUIContent(line),630),Is.LessThanOrEqualTo(164),line);
+    }
+    [Test]public void HaneulDrillGreetingRequiresTheActualDrillNotOnlyBlastDrill()
+    {
+        foreach(string id in (string[])T("ForestQuestProgress").GetField("Ids").GetValue(null))Done(id);
+        Dialogue("하늘");Call(inventory,"GrantTool",7);
+        Assert.That(string.Join(" ",(string[])Static("ForestVillageStory","Dialogue",quests,npc)),Does.Not.Contain("드릴을 챙겼구나"));
+        Call(inventory,"GrantTool",6);
+        Assert.That(string.Join(" ",(string[])Static("ForestVillageStory","Dialogue",quests,npc)),Does.Contain("드릴을 챙겼구나"));
+    }
+    [Test]public void RubyDailyRecordComparisonRequiresBothRelevantRecordsRead()
+    {
+        foreach(string id in (string[])T("ForestQuestProgress").GetField("Ids").GetValue(null))Done(id);
+        Depth(12);Dialogue("루비");
+        Assert.That(string.Join(" ",(string[])Static("ForestVillageStory","Dialogue",quests,npc)),Does.Not.Contain("같은 봄을 적은"));
+        var found=(bool[])Prop(expedition,"Found");found[0]=found[1]=true;
+        Assert.That(string.Join(" ",(string[])Static("ForestVillageStory","Dialogue",quests,npc)),Does.Not.Contain("같은 봄을 적은"));
+        var read=(bool[])Prop(expedition,"Read");read[0]=read[1]=true;
+        Assert.That(string.Join(" ",(string[])Static("ForestVillageStory","Dialogue",quests,npc)),Does.Contain("같은 봄을 적은"));
+    }
+    [Test]public void ImprovedAxeCountsForDorisNewToolConversation()
+    {
+        foreach(string id in (string[])T("ForestQuestProgress").GetField("Ids").GetValue(null))Done(id);
+        Dialogue("도리");Call(inventory,"GrantTool",5);
+        Assert.That(string.Join(" ",(string[])Static("ForestVillageStory","Dialogue",quests,npc)),Does.Contain("도구가 좋아졌네"));
     }
 }

@@ -1,0 +1,13 @@
+if(Application.isPlaying)throw new System.Exception("Finish tests in edit mode");
+string folder="C:/Users/pkt10/Documents/Codex3D/Models/WhiteBigWalkPlayer/";
+var paths=new[]{"Assets/Generated/Blender/WhiteBigWalkBody.fbx","Assets/Generated/Blender/WhiteBigWalkFirstPerson.fbx","Assets/Game/WhiteBigWalk/WhiteBigWalkCharacter.prefab","Assets/Game/WhiteBigWalk/WhiteBigWalkFirstPerson.prefab"};
+var hashes=new System.Collections.Generic.Dictionary<string,string>();
+foreach(string path in paths){var asset=UnityEditor.AssetDatabase.LoadMainAssetAtPath(path);if(asset==null)throw new System.Exception("Missing integration asset "+path);UnityEditor.AssetDatabase.SetLabels(asset,new[]{"ApprovedWhitePlayer","PreserveModelGeometry"});using(var sha=System.Security.Cryptography.SHA256.Create())hashes[path]=System.BitConverter.ToString(sha.ComputeHash(System.IO.File.ReadAllBytes(path))).Replace("-","").ToLowerInvariant();}
+UnityEditor.AssetDatabase.SaveAssets();
+using(var sha=System.Security.Cryptography.SHA256.Create()){
+string sourceHash=System.BitConverter.ToString(sha.ComputeHash(System.IO.File.ReadAllBytes(folder+"WhiteBigWalkPlayer.blend"))).Replace("-","").ToLowerInvariant();
+if(sourceHash!="c211cac850a26400f7bd6fc0083be6548eef89fea3884a8d4c06b25d33864b25")throw new System.Exception("Approved source file changed");hashes["Approved Blender source"]=sourceHash;}
+System.IO.File.WriteAllText(folder+"integration-asset-hashes.json",Newtonsoft.Json.JsonConvert.SerializeObject(hashes,Newtonsoft.Json.Formatting.Indented));
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.isDirty||UnityEngine.SceneManagement.SceneManager.sceneCount!=1)throw new System.Exception("Unexpected unsaved scene state");
+return "Approved source hash unchanged; rig assets labelled and recorded. Live scene saved; edit mode, one loaded scene.";

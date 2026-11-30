@@ -14,8 +14,11 @@ public static class ForestVoxelMining
         // A bucket contacting ore works that ore; it must not delete its surrounding terrain.
         if(targets.Count>0){foreach(var ore in targets)for(int i=0;i<3;i++)worked|=ore.world.HitOre(ore.id,5);}
         else foreach(var world in worlds)worked|=world.Dig(point,1.1f,5);
+        if(worked)ForestWorkEffects.Play(targets.Count>0?ForestWorkEffects.Effect.Ore:ForestWorkEffects.Effect.Soil,point,Vector3.up,1.6f);
         return worked;
     }
+    /// <summary>도구 등급별 굴착 반경(m): 곡괭이 T2 0.85, 드릴 T3 1.0, 폭발 드릴 T4 2.0(넓은 범위).</summary>
+    public static float DigRadius(int tier)=>tier==1?.65f:tier==2?.85f:tier==3?1f:tier==4?2f:1.1f;
     private static readonly Dictionary<int,float> NextHit=new Dictionary<int,float>();
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]private static void Reset(){NextHit.Clear();}
     public static bool TryHit(ForestGameSession game,Collider collider,Vector3 point)
@@ -30,8 +33,13 @@ public static class ForestVoxelMining
         if(delta.magnitude>2.7f||!Physics.Raycast(camera.position,delta.normalized,out var first,delta.magnitude+.03f,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore)||first.collider!=collider)return true;
         int key=game.GetInstanceID();if(NextHit.TryGetValue(key,out float next)&&Time.time<next)return true;
         NextHit[key]=Time.time+(tier>=3?(tier==4?.45f:.18f):.3f);
-        if(ore!=null){if(!world.HitOre(ore.id,tier))game.Notify("노출된 광석과 도구 등급을 확인하세요");}
-        else world.Dig(first.point,Mathf.Max(world.spacing,tier==1?.65f:tier==2?.85f:tier==3?.95f:1.1f),tier);
+        // With the arms fixed on screen, the ground's dust and a hard-attack strike sound carry the hit.
+        if(ore!=null){bool hit=false;for(int n=0;n<game.Efficiency;n++)hit|=world.HitOre(ore.id,tier);if(!hit)game.Notify(world.OreStatus(ore.id,tier));ForestWorkEffects.Play(ForestWorkEffects.Effect.Ore,first.point,first.normal,hit?1f:.4f);game.tool.feedback?.EmitDig(first.point,true,hit,game.SelectedSlot>=6);}
+        else if(world.Dig(first.point,Mathf.Max(world.spacing,DigRadius(tier)),tier))
+        {
+            ForestWorkEffects.Play(ForestWorkEffects.Effect.Soil,first.point,first.normal,tier>=3?1.4f:1f);game.tool.feedback?.EmitDig(first.point,false,true,game.SelectedSlot>=6);
+            if(game.SelectedSlot==7)ForestSounds.Play(ForestSoundId.BlastDrill,first.point);
+        }
         game.tool.contactLimiter?.ResetContact();return true;
     }
 }

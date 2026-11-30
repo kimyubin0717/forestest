@@ -67,8 +67,12 @@ public sealed class ForestWorldClock : MonoBehaviour
             sun.color = Color.Lerp(new Color(1f, .55f, .32f), originalSunColor, daylight);
         }
         if (moon != null) moon.intensity = .3f * (1f - daylight);
-        RenderSettings.ambientMode = AmbientMode.Flat;
-        RenderSettings.ambientLight = Color.Lerp(new Color(.09f, .13f, .24f), new Color(.65f, .70f, .68f), daylight);
+        // 부드러운 조명: 하늘·지평선·땅 3색 주변광으로 그림자 쪽을 따뜻하게 채워 손그림 텍스처가 평평하게 보이지 않게 한다.
+        RenderSettings.ambientMode = AmbientMode.Trilight;
+        RenderSettings.ambientSkyColor = Color.Lerp(new Color(.10f, .14f, .26f), new Color(.80f, .86f, .90f), daylight);
+        RenderSettings.ambientEquatorColor = Color.Lerp(new Color(.08f, .10f, .18f), new Color(.70f, .68f, .60f), daylight);
+        RenderSettings.ambientGroundColor = Color.Lerp(new Color(.05f, .06f, .10f), new Color(.50f, .44f, .36f), daylight);
+        RenderSettings.ambientLight = RenderSettings.ambientEquatorColor;
         RenderSettings.fogColor = Color.Lerp(new Color(.025f, .045f, .10f), originalFog, daylight);
         if (seasons != null) seasons.Apply();
     }

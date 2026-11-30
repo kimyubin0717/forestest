@@ -1,0 +1,18 @@
+{
+  "success": true,
+  "model": "ForestTownBicycle",
+  "mesh_parts": 10,
+  "triangles": 23184,
+  "dimensions_m": [
+    0.6929913759231567,
+    1.975976824760437,
+    1.2849501073360443
+  ],
+  "materials": 10,
+  "wheel_axis": "local X",
+  "front_direction_blender": "+Y",
+  "source": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\Bicycle\\Source\\TownBicycle.blend",
+  "export": "C:\\Users\\pkt10\\Documents\\Codex3D\\Models\\Bicycle\\Exports\\ForestTownBicycle.fbx",
+  "unity_export": "C:\\work\\forest\\Assets\\Generated\\Blender\\ForestTownBicycle.fbx",
+  "model_only": true
+}

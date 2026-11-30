@@ -1,0 +1,4065 @@
+{
+    "checks": [
+        "Saved forest gameplay scene is in edit mode",
+        "Quality pass not already applied",
+        "258 existing targets and resident story connected",
+        "21 asset-derived model prefabs imported",
+        "Natural tree position 0",
+        "Natural tree position 1",
+        "Natural tree position 2",
+        "Natural tree position 3",
+        "Natural tree position 4",
+        "Natural tree position 5",
+        "Natural tree position 6",
+        "Natural tree position 7",
+        "Natural tree position 8",
+        "Natural tree position 9",
+        "Natural tree position 10",
+        "Natural tree position 11",
+        "Natural tree position 12",
+        "Natural tree position 13",
+        "Natural tree position 14",
+        "Natural tree position 15",
+        "Natural tree position 16",
+        "Natural tree position 17",
+        "Natural tree position 18",
+        "Natural tree position 19",
+        "Natural tree position 20",
+        "Natural tree position 21",
+        "Natural tree position 22",
+        "Natural tree position 23",
+        "Natural tree position 24",
+        "Natural tree position 25",
+        "Natural tree position 26",
+        "Natural tree position 27",
+        "Natural tree position 28",
+        "Natural tree position 29",
+        "Natural tree position 30",
+        "Natural tree position 31",
+        "Natural tree position 32",
+        "Natural tree position 33",
+        "Natural tree position 34",
+        "Natural tree position 35",
+        "Natural tree position 36",
+        "Natural tree position 37",
+        "Natural tree position 38",
+        "Natural tree position 39",
+        "Natural tree position 40",
+        "Natural tree position 41",
+        "Natural tree position 42",
+        "Natural tree position 43",
+        "Natural tree position 44",
+        "Natural tree position 45",
+        "Natural tree position 46",
+        "Natural tree position 47",
+        "Natural tree position 48",
+        "Natural tree position 49",
+        "Natural tree position 50",
+        "Natural tree position 51",
+        "Natural tree position 52",
+        "Natural tree position 53",
+        "Natural tree position 54",
+        "Natural tree position 55",
+        "Natural tree position 56",
+        "Natural tree position 57",
+        "Natural tree position 58",
+        "Natural tree position 59",
+        "Natural tree position 60",
+        "Natural tree position 61",
+        "Natural tree position 62",
+        "Natural tree position 63",
+        "Natural tree position 64",
+        "Natural tree position 65",
+        "Natural tree position 66",
+        "Natural tree position 67",
+        "Natural tree position 68",
+        "Natural tree position 69",
+        "Natural tree position 70",
+        "Natural tree position 71",
+        "Natural tree position 72",
+        "Natural tree position 73",
+        "Natural tree position 74",
+        "Natural tree position 75",
+        "Natural tree position 76",
+        "Natural tree position 77",
+        "Natural tree position 78",
+        "Natural tree position 79",
+        "Natural tree position 80",
+        "Natural tree position 81",
+        "Natural tree position 82",
+        "Natural tree position 83",
+        "Natural tree position 84",
+        "Natural tree position 85",
+        "Natural tree position 86",
+        "Natural tree position 87",
+        "Natural tree position 88",
+        "Natural tree position 89",
+        "Natural tree position 90",
+        "Natural tree position 91",
+        "Natural tree position 92",
+        "Natural tree position 93",
+        "Natural tree position 94",
+        "Natural tree position 95",
+        "Natural tree position 96",
+        "Natural tree position 97",
+        "Natural tree position 98",
+        "Natural tree position 99",
+        "Natural tree position 100",
+        "Natural tree position 101",
+        "Natural tree position 102",
+        "Natural tree position 103",
+        "Natural tree position 104",
+        "Natural tree position 105",
+        "Natural tree position 106",
+        "Natural tree position 107",
+        "Natural tree position 108",
+        "Natural tree position 109",
+        "Natural tree position 110",
+        "Natural tree position 111",
+        "Natural tree position 112",
+        "Natural tree position 113",
+        "Natural tree position 114",
+        "Natural tree position 115",
+        "Natural tree position 116",
+        "Natural tree position 117",
+        "Natural tree position 118",
+        "Natural tree position 119",
+        "Natural tree position 120",
+        "Natural tree position 121",
+        "Natural tree position 122",
+        "Natural tree position 123",
+        "Natural tree position 124",
+        "Natural tree position 125",
+        "Natural tree position 126",
+        "Natural tree position 127",
+        "Natural tree position 128",
+        "Natural tree position 129",
+        "Natural tree position 130",
+        "Natural tree position 131",
+        "Natural tree position 132",
+        "Natural tree position 133",
+        "Natural tree position 134",
+        "Natural tree position 135",
+        "Natural tree position 136",
+        "Natural tree position 137",
+        "Natural tree position 138",
+        "Natural tree position 139",
+        "Natural tree position 140",
+        "Natural tree position 141",
+        "Natural tree position 142",
+        "Natural tree position 143",
+        "Natural tree position 144",
+        "Natural tree position 145",
+        "Natural tree position 146",
+        "Natural tree position 147",
+        "Natural tree position 148",
+        "Natural tree position 149",
+        "Natural tree position 150",
+        "Natural tree position 151",
+        "Natural tree position 152",
+        "Natural tree position 153",
+        "Natural tree position 154",
+        "Natural tree position 155",
+        "Natural tree position 156",
+        "Natural tree position 157",
+        "Natural tree position 158",
+        "Natural tree position 159",
+        "Natural tree position 160",
+        "Natural tree position 161",
+        "Natural tree position 162",
+        "Natural tree position 163",
+        "Natural tree position 164",
+        "Natural tree position 165",
+        "Natural tree position 166",
+        "Natural tree position 167",
+        "Natural tree position 168",
+        "Natural tree position 169",
+        "Natural tree position 170",
+        "Natural tree position 171",
+        "Natural tree position 172",
+        "Natural tree position 173",
+        "Natural tree position 174",
+        "Natural tree position 175",
+        "Natural tree position 176",
+        "Natural tree position 177",
+        "Natural tree position 178",
+        "Natural tree position 179",
+        "All existing work IDs and save connections preserved",
+        "258 independent visuals, colliders and asset drop prefabs connected",
+        "Main west road remains clear of trees",
+        "Tree coordinates do not form straight repeated columns",
+        "Tree coordinates do not form straight repeated rows"
+    ],
+    "work": [
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 55[0]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -218.4899444580078,
+                "y": 4.099196434020996,
+                "z": -93.29716491699219
+            },
+            "scale": {
+                "x": 1.1400763988494874,
+                "y": 1.1400763988494874,
+                "z": 1.1400763988494874
+            },
+            "yaw": 241.90985107421876
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 53[1]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -145.24526977539063,
+                "y": 0.892142117023468,
+                "z": -68.11717224121094
+            },
+            "scale": {
+                "x": 1.152414083480835,
+                "y": 1.152414083480835,
+                "z": 1.152414083480835
+            },
+            "yaw": 217.64962768554688
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 8[2]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -230.9923095703125,
+                "y": 1.8491613864898682,
+                "z": 29.286998748779298
+            },
+            "scale": {
+                "x": 1.0971934795379639,
+                "y": 1.0971934795379639,
+                "z": 1.0971934795379639
+            },
+            "yaw": 349.66644287109377
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 12[3]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -105.30143737792969,
+                "y": 0.9649945497512817,
+                "z": -29.527687072753908
+            },
+            "scale": {
+                "x": 1.1000367403030396,
+                "y": 1.1000367403030396,
+                "z": 1.1000367403030396
+            },
+            "yaw": 194.88150024414063
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 16[4]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -161.3475341796875,
+                "y": 2.434384346008301,
+                "z": 87.38575744628906
+            },
+            "scale": {
+                "x": 1.1638884544372559,
+                "y": 1.1638884544372559,
+                "z": 1.1638884544372559
+            },
+            "yaw": 203.42526245117188
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 14[5]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -248.07460021972657,
+                "y": 2.185178756713867,
+                "z": -66.80220031738281
+            },
+            "scale": {
+                "x": 0.9727149605751038,
+                "y": 0.9727149605751038,
+                "z": 0.9727149605751038
+            },
+            "yaw": 179.7219696044922
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 35[6]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -117.97947692871094,
+                "y": 1.3336971998214722,
+                "z": -83.50289154052735
+            },
+            "scale": {
+                "x": 1.177790641784668,
+                "y": 1.177790641784668,
+                "z": 1.177790641784668
+            },
+            "yaw": 258.2313537597656
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 54[7]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -127.9146728515625,
+                "y": 0.9650086760520935,
+                "z": 49.15395736694336
+            },
+            "scale": {
+                "x": 1.0019742250442505,
+                "y": 1.0019742250442505,
+                "z": 1.0019742250442505
+            },
+            "yaw": 220.92141723632813
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 90[8]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -265.69537353515627,
+                "y": 2.466165065765381,
+                "z": 91.35015869140625
+            },
+            "scale": {
+                "x": 1.0440983772277833,
+                "y": 1.0440983772277833,
+                "z": 1.0440983772277833
+            },
+            "yaw": 121.46919250488281
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 59[9]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -166.03997802734376,
+                "y": 2.9076883792877199,
+                "z": 100.79289245605469
+            },
+            "scale": {
+                "x": 1.023262619972229,
+                "y": 1.023262619972229,
+                "z": 1.023262619972229
+            },
+            "yaw": 201.85043334960938
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 6[10]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -205.56581115722657,
+                "y": 0.9650052189826965,
+                "z": 29.789716720581056
+            },
+            "scale": {
+                "x": 1.0419777631759644,
+                "y": 1.0419777631759644,
+                "z": 1.0419777631759644
+            },
+            "yaw": 280.3130187988281
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 94[11]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -236.326416015625,
+                "y": 2.5382823944091799,
+                "z": 89.26578521728516
+            },
+            "scale": {
+                "x": 0.9541324973106384,
+                "y": 0.9541324973106384,
+                "z": 0.9541324973106384
+            },
+            "yaw": 213.19371032714845
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 46[12]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -127.32164001464844,
+                "y": 0.965034544467926,
+                "z": -64.18106842041016
+            },
+            "scale": {
+                "x": 0.9519710540771484,
+                "y": 0.9519710540771484,
+                "z": 0.9519710540771484
+            },
+            "yaw": 323.95391845703127
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 50[13]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -183.16110229492188,
+                "y": 0.9649898409843445,
+                "z": -56.01467514038086
+            },
+            "scale": {
+                "x": 1.0949339866638184,
+                "y": 1.0949339866638184,
+                "z": 1.0949339866638184
+            },
+            "yaw": 184.29498291015626
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 19[14]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -244.6071014404297,
+                "y": 1.3517053127288819,
+                "z": -30.652339935302736
+            },
+            "scale": {
+                "x": 1.028673529624939,
+                "y": 1.028673529624939,
+                "z": 1.028673529624939
+            },
+            "yaw": 220.56573486328126
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 19[15]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -221.2079315185547,
+                "y": 1.1667500734329224,
+                "z": 22.632625579833986
+            },
+            "scale": {
+                "x": 1.143372893333435,
+                "y": 1.143372893333435,
+                "z": 1.143372893333435
+            },
+            "yaw": 166.10494995117188
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 57[16]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -113.3255844116211,
+                "y": 0.9649898409843445,
+                "z": -55.922489166259769
+            },
+            "scale": {
+                "x": 1.1574686765670777,
+                "y": 1.1574686765670777,
+                "z": 1.1574686765670777
+            },
+            "yaw": 319.9963684082031
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 43[17]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -225.89837646484376,
+                "y": 1.2260817289352418,
+                "z": -8.575716018676758
+            },
+            "scale": {
+                "x": 0.9437269568443298,
+                "y": 0.9437269568443298,
+                "z": 0.9437269568443298
+            },
+            "yaw": 89.96585845947266
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 36[18]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -246.76744079589845,
+                "y": 2.427689790725708,
+                "z": 66.76737213134766
+            },
+            "scale": {
+                "x": 0.9989229440689087,
+                "y": 0.9989229440689087,
+                "z": 0.9989229440689087
+            },
+            "yaw": 71.29154205322266
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 93[19]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -96.2332763671875,
+                "y": 0.965006411075592,
+                "z": 36.821372985839847
+            },
+            "scale": {
+                "x": 0.963839590549469,
+                "y": 0.963839590549469,
+                "z": 0.963839590549469
+            },
+            "yaw": 253.04879760742188
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 8[20]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -242.0940704345703,
+                "y": 4.0134148597717289,
+                "z": -86.0788345336914
+            },
+            "scale": {
+                "x": 0.9327707290649414,
+                "y": 0.9327707290649414,
+                "z": 0.9327707290649414
+            },
+            "yaw": 267.9775695800781
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 99[21]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -214.2671356201172,
+                "y": 3.039524793624878,
+                "z": -85.89031982421875
+            },
+            "scale": {
+                "x": 0.91555255651474,
+                "y": 0.91555255651474,
+                "z": 0.91555255651474
+            },
+            "yaw": 0.2925577461719513
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 104[22]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -121.29879760742188,
+                "y": 0.9650104641914368,
+                "z": 59.241981506347659
+            },
+            "scale": {
+                "x": 1.1166913509368897,
+                "y": 1.1166913509368897,
+                "z": 1.1166913509368897
+            },
+            "yaw": 275.6448059082031
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 42[23]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -134.1226348876953,
+                "y": 0.9644290208816528,
+                "z": -61.249168395996097
+            },
+            "scale": {
+                "x": 1.1704776287078858,
+                "y": 1.1704776287078858,
+                "z": 1.1704776287078858
+            },
+            "yaw": 118.5069808959961
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 47[24]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -247.9237060546875,
+                "y": 2.657560110092163,
+                "z": 94.66656494140625
+            },
+            "scale": {
+                "x": 0.9841098785400391,
+                "y": 0.9841098785400391,
+                "z": 0.9841098785400391
+            },
+            "yaw": 314.14385986328127
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 56[25]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -218.02963256835938,
+                "y": 2.0972445011138918,
+                "z": -78.27806091308594
+            },
+            "scale": {
+                "x": 0.9787142276763916,
+                "y": 0.9787142276763916,
+                "z": 0.9787142276763916
+            },
+            "yaw": 238.34446716308595
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 60[26]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -89.68650817871094,
+                "y": 0.9649950861930847,
+                "z": -26.813552856445314
+            },
+            "scale": {
+                "x": 1.1385842561721802,
+                "y": 1.1385842561721802,
+                "z": 1.1385842561721802
+            },
+            "yaw": 354.1675109863281
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 62[27]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -203.77796936035157,
+                "y": 0.9650062918663025,
+                "z": 35.73160934448242
+            },
+            "scale": {
+                "x": 1.036454200744629,
+                "y": 1.036454200744629,
+                "z": 1.036454200744629
+            },
+            "yaw": 152.8365020751953
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 91[28]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -230.0764617919922,
+                "y": 1.9171326160430909,
+                "z": 55.279258728027347
+            },
+            "scale": {
+                "x": 1.1673227548599244,
+                "y": 1.1673227548599244,
+                "z": 1.1673227548599244
+            },
+            "yaw": 105.02864074707031
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 98[29]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -251.2438507080078,
+                "y": 2.4464356899261476,
+                "z": 70.91342163085938
+            },
+            "scale": {
+                "x": 1.1685980558395386,
+                "y": 1.1685980558395386,
+                "z": 1.1685980558395386
+            },
+            "yaw": 277.63812255859377
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 24[30]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -196.32742309570313,
+                "y": 0.9649941325187683,
+                "z": -31.942922592163087
+            },
+            "scale": {
+                "x": 1.156172275543213,
+                "y": 1.156172275543213,
+                "z": 1.156172275543213
+            },
+            "yaw": 197.4163360595703
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 106[31]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -224.1744384765625,
+                "y": 1.3701744079589844,
+                "z": 32.0460205078125
+            },
+            "scale": {
+                "x": 1.0018301010131837,
+                "y": 1.0018301010131837,
+                "z": 1.0018301010131837
+            },
+            "yaw": 205.31275939941407
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 108[32]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -213.02667236328126,
+                "y": 0.9732118248939514,
+                "z": -61.92690658569336
+            },
+            "scale": {
+                "x": 0.9217461943626404,
+                "y": 0.9217461943626404,
+                "z": 0.9217461943626404
+            },
+            "yaw": 90.76268005371094
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 52[33]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -179.36764526367188,
+                "y": 0.9638916850090027,
+                "z": -61.77869415283203
+            },
+            "scale": {
+                "x": 0.9494471549987793,
+                "y": 0.9494471549987793,
+                "z": 0.9494471549987793
+            },
+            "yaw": 44.11721420288086
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 20[34]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -90.22037506103516,
+                "y": 0.9650083184242249,
+                "z": 47.329505920410159
+            },
+            "scale": {
+                "x": 1.1004416942596436,
+                "y": 1.1004416942596436,
+                "z": 1.1004416942596436
+            },
+            "yaw": 146.2543182373047
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 37[35]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -235.93820190429688,
+                "y": 1.8915711641311646,
+                "z": 10.05499267578125
+            },
+            "scale": {
+                "x": 0.999585747718811,
+                "y": 0.999585747718811,
+                "z": 0.999585747718811
+            },
+            "yaw": 20.877721786499025
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 31[36]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -156.46932983398438,
+                "y": 0.9650068879127502,
+                "z": 39.49258041381836
+            },
+            "scale": {
+                "x": 1.1216042041778565,
+                "y": 1.1216042041778565,
+                "z": 1.1216042041778565
+            },
+            "yaw": 11.141504287719727
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 3[37]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -107.09772491455078,
+                "y": 0.9650091528892517,
+                "z": 51.68654251098633
+            },
+            "scale": {
+                "x": 1.071595311164856,
+                "y": 1.071595311164856,
+                "z": 1.071595311164856
+            },
+            "yaw": 210.0511474609375
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 28[38]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -255.36398315429688,
+                "y": 2.4423022270202638,
+                "z": 59.77552795410156
+            },
+            "scale": {
+                "x": 0.8359788656234741,
+                "y": 0.8359788656234741,
+                "z": 0.8359788656234741
+            },
+            "yaw": 163.85169982910157
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 48[39]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -244.53512573242188,
+                "y": 2.4099810123443605,
+                "z": 60.21521759033203
+            },
+            "scale": {
+                "x": 0.9343572854995728,
+                "y": 0.9343572854995728,
+                "z": 0.9343572854995728
+            },
+            "yaw": 101.17552947998047
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 118[40]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -243.5313720703125,
+                "y": 1.6167871952056885,
+                "z": -10.200563430786133
+            },
+            "scale": {
+                "x": 0.8822157979011536,
+                "y": 0.8822157979011536,
+                "z": 0.8822157979011536
+            },
+            "yaw": 25.69310760498047
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 25[41]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -147.0440216064453,
+                "y": 1.9136052131652833,
+                "z": 86.7025146484375
+            },
+            "scale": {
+                "x": 1.1162031888961793,
+                "y": 1.1162031888961793,
+                "z": 1.1162031888961793
+            },
+            "yaw": 27.58937644958496
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 25[42]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -160.74725341796876,
+                "y": 1.5024083852767945,
+                "z": 74.21614074707031
+            },
+            "scale": {
+                "x": 1.0370259284973145,
+                "y": 1.0370259284973145,
+                "z": 1.0370259284973145
+            },
+            "yaw": 282.3687744140625
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 4[43]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -124.22883605957031,
+                "y": 1.0503973960876465,
+                "z": -78.50761413574219
+            },
+            "scale": {
+                "x": 1.1320830583572388,
+                "y": 1.1320830583572388,
+                "z": 1.1320830583572388
+            },
+            "yaw": 118.37139129638672
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 10[44]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -218.65670776367188,
+                "y": 1.0941112041473389,
+                "z": 39.924129486083987
+            },
+            "scale": {
+                "x": 0.9250330924987793,
+                "y": 0.9250330924987793,
+                "z": 0.9250330924987793
+            },
+            "yaw": 275.6117248535156
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 57[45]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -135.63685607910157,
+                "y": 1.095461368560791,
+                "z": 71.99231719970703
+            },
+            "scale": {
+                "x": 0.9104253649711609,
+                "y": 0.9104253649711609,
+                "z": 0.9104253649711609
+            },
+            "yaw": 72.51811981201172
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 21[46]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -260.7099304199219,
+                "y": 2.4062256813049318,
+                "z": 63.208251953125
+            },
+            "scale": {
+                "x": 1.0154500007629395,
+                "y": 1.0154500007629395,
+                "z": 1.0154500007629395
+            },
+            "yaw": 91.08331298828125
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 70[47]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -121.27591705322266,
+                "y": 0.9650054574012756,
+                "z": 31.228071212768556
+            },
+            "scale": {
+                "x": 1.0525418519973755,
+                "y": 1.0525418519973755,
+                "z": 1.0525418519973755
+            },
+            "yaw": 122.85525512695313
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 39[48]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -182.89988708496095,
+                "y": 1.6534504890441895,
+                "z": 75.46023559570313
+            },
+            "scale": {
+                "x": 0.8741075992584229,
+                "y": 0.8741075992584229,
+                "z": 0.8741075992584229
+            },
+            "yaw": 73.6799545288086
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 7[49]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -149.6605987548828,
+                "y": 1.1860122680664063,
+                "z": 70.64552307128906
+            },
+            "scale": {
+                "x": 1.158808708190918,
+                "y": 1.158808708190918,
+                "z": 1.158808708190918
+            },
+            "yaw": 65.42041015625
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 44[50]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -158.6548614501953,
+                "y": 2.1147584915161135,
+                "z": 82.23426055908203
+            },
+            "scale": {
+                "x": 0.8716232776641846,
+                "y": 0.8716232776641846,
+                "z": 0.8716232776641846
+            },
+            "yaw": 215.56338500976563
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 77[51]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -128.50704956054688,
+                "y": 0.7795665860176086,
+                "z": 100.11985778808594
+            },
+            "scale": {
+                "x": 0.8218516111373901,
+                "y": 0.8218516111373901,
+                "z": 0.8218516111373901
+            },
+            "yaw": 50.35776138305664
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 18[52]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -138.67633056640626,
+                "y": 1.4977108240127564,
+                "z": 104.4499282836914
+            },
+            "scale": {
+                "x": 1.1616824865341187,
+                "y": 1.1616824865341187,
+                "z": 1.1616824865341187
+            },
+            "yaw": 248.80361938476563
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 73[53]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -148.86158752441407,
+                "y": 2.1665658950805666,
+                "z": 103.7618637084961
+            },
+            "scale": {
+                "x": 1.0567854642868043,
+                "y": 1.0567854642868043,
+                "z": 1.0567854642868043
+            },
+            "yaw": 68.727294921875
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 61[54]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -109.65493774414063,
+                "y": 0.9650071263313294,
+                "z": 40.49504089355469
+            },
+            "scale": {
+                "x": 0.8831161856651306,
+                "y": 0.8831161856651306,
+                "z": 0.8831161856651306
+            },
+            "yaw": 311.9755554199219
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 113[55]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -141.14801025390626,
+                "y": 1.641086220741272,
+                "z": 94.0622787475586
+            },
+            "scale": {
+                "x": 1.0599209070205689,
+                "y": 1.0599209070205689,
+                "z": 1.0599209070205689
+            },
+            "yaw": 213.8437042236328
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 80[56]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -133.08120727539063,
+                "y": 0.9664997458457947,
+                "z": 63.64373016357422
+            },
+            "scale": {
+                "x": 0.933867871761322,
+                "y": 0.933867871761322,
+                "z": 0.933867871761322
+            },
+            "yaw": 216.6978759765625
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 65[57]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -239.15379333496095,
+                "y": 1.70533287525177,
+                "z": -56.996952056884769
+            },
+            "scale": {
+                "x": 0.9459778070449829,
+                "y": 0.9459778070449829,
+                "z": 0.9459778070449829
+            },
+            "yaw": 157.0919952392578
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 82[58]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -137.56869506835938,
+                "y": 0.9649913311004639,
+                "z": -47.730857849121097
+            },
+            "scale": {
+                "x": 0.8860710859298706,
+                "y": 0.8860710859298706,
+                "z": 0.8860710859298706
+            },
+            "yaw": 270.0814208984375
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 17[59]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -100.41252136230469,
+                "y": 0.9612303376197815,
+                "z": 62.211708068847659
+            },
+            "scale": {
+                "x": 0.9752032160758972,
+                "y": 0.9752032160758972,
+                "z": 0.9752032160758972
+            },
+            "yaw": 138.60382080078126
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 74[60]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -171.93399047851563,
+                "y": 1.273828148841858,
+                "z": 70.8601303100586
+            },
+            "scale": {
+                "x": 1.0109456777572632,
+                "y": 1.0109456777572632,
+                "z": 1.0109456777572632
+            },
+            "yaw": 298.7353820800781
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 115[61]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -116.53221130371094,
+                "y": 1.078359842300415,
+                "z": -69.93253326416016
+            },
+            "scale": {
+                "x": 0.8994439244270325,
+                "y": 0.8994439244270325,
+                "z": 0.8994439244270325
+            },
+            "yaw": 101.76155853271485
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 5[62]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -233.07037353515626,
+                "y": 1.3821083307266236,
+                "z": -46.555091857910159
+            },
+            "scale": {
+                "x": 0.8912569880485535,
+                "y": 0.8912569880485535,
+                "z": 0.8912569880485535
+            },
+            "yaw": 122.9176254272461
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 29[63]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -175.1669921875,
+                "y": 0.965070903301239,
+                "z": 60.04787063598633
+            },
+            "scale": {
+                "x": 1.1654897928237916,
+                "y": 1.1654897928237916,
+                "z": 1.1654897928237916
+            },
+            "yaw": 63.24999237060547
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 62[64]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -85.70230102539063,
+                "y": 1.0004059076309205,
+                "z": -37.45022964477539
+            },
+            "scale": {
+                "x": 0.9688516855239868,
+                "y": 0.9688516855239868,
+                "z": 0.9688516855239868
+            },
+            "yaw": 307.3616638183594
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 92[65]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -217.56787109375,
+                "y": 0.9849417805671692,
+                "z": -20.271825790405275
+            },
+            "scale": {
+                "x": 0.9104393124580383,
+                "y": 0.9104393124580383,
+                "z": 0.9104393124580383
+            },
+            "yaw": 163.60902404785157
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 10[66]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -153.28912353515626,
+                "y": 2.314713716506958,
+                "z": 96.7593002319336
+            },
+            "scale": {
+                "x": 0.9734237194061279,
+                "y": 0.9734237194061279,
+                "z": 0.9734237194061279
+            },
+            "yaw": 193.7369384765625
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 33[67]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -83.69854736328125,
+                "y": 1.051995038986206,
+                "z": -50.450809478759769
+            },
+            "scale": {
+                "x": 0.9503440856933594,
+                "y": 0.9503440856933594,
+                "z": 0.9503440856933594
+            },
+            "yaw": 337.2095642089844
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 41[68]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -221.4473419189453,
+                "y": 1.145755410194397,
+                "z": 12.266788482666016
+            },
+            "scale": {
+                "x": 0.8780519962310791,
+                "y": 0.8780519962310791,
+                "z": 0.8780519962310791
+            },
+            "yaw": 42.05410385131836
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 49[69]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -190.50537109375,
+                "y": 0.9648465514183044,
+                "z": -61.130592346191409
+            },
+            "scale": {
+                "x": 0.8426763415336609,
+                "y": 0.8426763415336609,
+                "z": 0.8426763415336609
+            },
+            "yaw": 182.44825744628907
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 4[70]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -124.35089111328125,
+                "y": 1.0538251399993897,
+                "z": -91.32315826416016
+            },
+            "scale": {
+                "x": 1.1730707883834839,
+                "y": 1.1730707883834839,
+                "z": 1.1730707883834839
+            },
+            "yaw": 121.77613830566406
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 30[71]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -173.27435302734376,
+                "y": 0.9621739387512207,
+                "z": -63.434043884277347
+            },
+            "scale": {
+                "x": 1.0898592472076417,
+                "y": 1.0898592472076417,
+                "z": 1.0898592472076417
+            },
+            "yaw": 74.40185546875
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 88[72]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -207.9095916748047,
+                "y": 2.5209267139434816,
+                "z": -84.00985717773438
+            },
+            "scale": {
+                "x": 0.9239651560783386,
+                "y": 0.9239651560783386,
+                "z": 0.9239651560783386
+            },
+            "yaw": 58.60565185546875
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 28[73]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -224.38888549804688,
+                "y": 2.36368989944458,
+                "z": 84.9036636352539
+            },
+            "scale": {
+                "x": 0.9675552248954773,
+                "y": 0.9675552248954773,
+                "z": 0.9675552248954773
+            },
+            "yaw": 72.4935302734375
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 65[74]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -203.35989379882813,
+                "y": 0.9650099873542786,
+                "z": 56.576847076416019
+            },
+            "scale": {
+                "x": 1.154421329498291,
+                "y": 1.154421329498291,
+                "z": 1.154421329498291
+            },
+            "yaw": 330.00091552734377
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 35[75]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -251.4288787841797,
+                "y": 1.2820831537246705,
+                "z": -31.686256408691408
+            },
+            "scale": {
+                "x": 1.0235239267349244,
+                "y": 1.0235239267349244,
+                "z": 1.0235239267349244
+            },
+            "yaw": 322.02587890625
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 22[76]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -196.38919067382813,
+                "y": 0.9649918675422669,
+                "z": -44.610374450683597
+            },
+            "scale": {
+                "x": 1.029396891593933,
+                "y": 1.029396891593933,
+                "z": 1.029396891593933
+            },
+            "yaw": 55.942222595214847
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 38[77]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -263.4938659667969,
+                "y": 1.2235106229782105,
+                "z": -17.961009979248048
+            },
+            "scale": {
+                "x": 1.0191882848739625,
+                "y": 1.0191882848739625,
+                "z": 1.0191882848739625
+            },
+            "yaw": 359.44635009765627
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 48[78]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -192.3476104736328,
+                "y": 0.9649908542633057,
+                "z": -50.440982818603519
+            },
+            "scale": {
+                "x": 0.9742727875709534,
+                "y": 0.9742727875709534,
+                "z": 0.9742727875709534
+            },
+            "yaw": 16.101699829101564
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 23[79]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -113.68671417236328,
+                "y": 0.9649936556816101,
+                "z": -34.8004035949707
+            },
+            "scale": {
+                "x": 1.0934319496154786,
+                "y": 1.0934319496154786,
+                "z": 1.0934319496154786
+            },
+            "yaw": 205.51553344726563
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 26[80]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -187.08724975585938,
+                "y": 0.9649953842163086,
+                "z": -25.054012298583986
+            },
+            "scale": {
+                "x": 0.9742799401283264,
+                "y": 0.9742799401283264,
+                "z": 0.9742799401283264
+            },
+            "yaw": 116.72764587402344
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 60[81]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -202.53280639648438,
+                "y": 0.9649891257286072,
+                "z": -59.87947082519531
+            },
+            "scale": {
+                "x": 1.1288068294525147,
+                "y": 1.1288068294525147,
+                "z": 1.1288068294525147
+            },
+            "yaw": 158.6459197998047
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 40[82]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -211.06170654296876,
+                "y": 0.9649908542633057,
+                "z": -50.44102096557617
+            },
+            "scale": {
+                "x": 0.8320212364196777,
+                "y": 0.8320212364196777,
+                "z": 0.8320212364196777
+            },
+            "yaw": 311.6904296875
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 55[83]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -156.2095489501953,
+                "y": 0.9650081992149353,
+                "z": 46.83131408691406
+            },
+            "scale": {
+                "x": 0.9537119269371033,
+                "y": 0.9537119269371033,
+                "z": 0.9537119269371033
+            },
+            "yaw": 343.0866394042969
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 32[84]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -167.38290405273438,
+                "y": 0.9649911522865295,
+                "z": -48.786460876464847
+            },
+            "scale": {
+                "x": 1.1527936458587647,
+                "y": 1.1527936458587647,
+                "z": 1.1527936458587647
+            },
+            "yaw": 227.14036560058595
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 20[85]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -115.37376403808594,
+                "y": 0.9650095105171204,
+                "z": 54.01703643798828
+            },
+            "scale": {
+                "x": 1.1148021221160889,
+                "y": 1.1148021221160889,
+                "z": 1.1148021221160889
+            },
+            "yaw": 208.04171752929688
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 46[86]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -176.03506469726563,
+                "y": 0.964993417263031,
+                "z": -36.05495071411133
+            },
+            "scale": {
+                "x": 0.8409972786903381,
+                "y": 0.8409972786903381,
+                "z": 0.8409972786903381
+            },
+            "yaw": 256.98773193359377
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 63[87]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -254.8509063720703,
+                "y": 2.4311299324035646,
+                "z": 53.38039779663086
+            },
+            "scale": {
+                "x": 1.1147092580795289,
+                "y": 1.1147092580795289,
+                "z": 1.1147092580795289
+            },
+            "yaw": 251.9716339111328
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 45[88]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -150.72091674804688,
+                "y": 0.6823713779449463,
+                "z": -74.23143768310547
+            },
+            "scale": {
+                "x": 1.0018515586853028,
+                "y": 1.0018515586853028,
+                "z": 1.0018515586853028
+            },
+            "yaw": 29.503402709960939
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 52[89]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -108.5806655883789,
+                "y": 0.9674010872840881,
+                "z": -61.90165710449219
+            },
+            "scale": {
+                "x": 1.1787309646606446,
+                "y": 1.1787309646606446,
+                "z": 1.1787309646606446
+            },
+            "yaw": 331.1209411621094
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 15[90]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -226.29977416992188,
+                "y": 4.810174942016602,
+                "z": -95.53849792480469
+            },
+            "scale": {
+                "x": 0.9798599481582642,
+                "y": 0.9798599481582642,
+                "z": 0.9798599481582642
+            },
+            "yaw": 319.959716796875
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 7[91]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -168.11697387695313,
+                "y": 0.9649935364723206,
+                "z": -35.3521614074707
+            },
+            "scale": {
+                "x": 1.1093254089355469,
+                "y": 1.1093254089355469,
+                "z": 1.1093254089355469
+            },
+            "yaw": 156.73973083496095
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 100[92]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -97.91792297363281,
+                "y": 0.9649972319602966,
+                "z": -14.584005355834961
+            },
+            "scale": {
+                "x": 0.8580843806266785,
+                "y": 0.8580843806266785,
+                "z": 0.8580843806266785
+            },
+            "yaw": 335.1687316894531
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 107[93]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -219.8057861328125,
+                "y": 1.335976481437683,
+                "z": -71.85547637939453
+            },
+            "scale": {
+                "x": 1.10586678981781,
+                "y": 1.10586678981781,
+                "z": 1.10586678981781
+            },
+            "yaw": 39.527503967285159
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 89[94]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -123.17121887207031,
+                "y": 0.9650065302848816,
+                "z": 37.25655746459961
+            },
+            "scale": {
+                "x": 1.0512430667877198,
+                "y": 1.0512430667877198,
+                "z": 1.0512430667877198
+            },
+            "yaw": 12.212636947631836
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 15[95]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -144.18345642089845,
+                "y": 1.5872681140899659,
+                "z": 79.86548614501953
+            },
+            "scale": {
+                "x": 0.9119055271148682,
+                "y": 0.9119055271148682,
+                "z": 0.9119055271148682
+            },
+            "yaw": 229.77444458007813
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 103[96]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -229.82669067382813,
+                "y": 1.9595000743865967,
+                "z": 71.28431701660156
+            },
+            "scale": {
+                "x": 1.0357149839401246,
+                "y": 1.0357149839401246,
+                "z": 1.0357149839401246
+            },
+            "yaw": 44.650840759277347
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 40[97]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -233.0358428955078,
+                "y": 1.408430814743042,
+                "z": -17.174560546875
+            },
+            "scale": {
+                "x": 1.0308890342712403,
+                "y": 1.0308890342712403,
+                "z": 1.0308890342712403
+            },
+            "yaw": 296.29595947265627
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 63[98]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -100.72093200683594,
+                "y": 0.9650045037269592,
+                "z": 26.183109283447267
+            },
+            "scale": {
+                "x": 0.8254081010818481,
+                "y": 0.8254081010818481,
+                "z": 0.8254081010818481
+            },
+            "yaw": 196.54408264160157
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 26[99]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -140.65269470214845,
+                "y": 0.9649898409843445,
+                "z": -55.919334411621097
+            },
+            "scale": {
+                "x": 1.045065999031067,
+                "y": 1.045065999031067,
+                "z": 1.045065999031067
+            },
+            "yaw": 157.251708984375
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 33[100]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -132.48452758789063,
+                "y": 0.9297231435775757,
+                "z": -68.7510757446289
+            },
+            "scale": {
+                "x": 0.8755262494087219,
+                "y": 0.8755262494087219,
+                "z": 0.8755262494087219
+            },
+            "yaw": 54.097312927246097
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 79[101]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -153.5937957763672,
+                "y": 1.7381715774536133,
+                "z": 78.44343566894531
+            },
+            "scale": {
+                "x": 0.9744852185249329,
+                "y": 0.9744852185249329,
+                "z": 0.9744852185249329
+            },
+            "yaw": 102.12950897216797
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 61[102]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -220.459228515625,
+                "y": 1.0395267009735108,
+                "z": -47.9140625
+            },
+            "scale": {
+                "x": 1.1337335109710694,
+                "y": 1.1337335109710694,
+                "z": 1.1337335109710694
+            },
+            "yaw": 164.40673828125
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 64[103]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -109.96353149414063,
+                "y": 1.458009123802185,
+                "z": -76.0482406616211
+            },
+            "scale": {
+                "x": 0.9064974188804627,
+                "y": 0.9064974188804627,
+                "z": 0.9064974188804627
+            },
+            "yaw": 33.23035430908203
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 120[104]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -92.34019470214844,
+                "y": 0.9649907350540161,
+                "z": -51.08164978027344
+            },
+            "scale": {
+                "x": 0.9089409708976746,
+                "y": 0.9089409708976746,
+                "z": 0.9089409708976746
+            },
+            "yaw": 241.99488830566407
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 32[105]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -99.22767639160156,
+                "y": 0.9649947881698608,
+                "z": -28.477073669433595
+            },
+            "scale": {
+                "x": 0.8677436709403992,
+                "y": 0.8677436709403992,
+                "z": 0.8677436709403992
+            },
+            "yaw": 10.441899299621582
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 27[106]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -172.6561737060547,
+                "y": 2.2317616939544679,
+                "z": 81.45252227783203
+            },
+            "scale": {
+                "x": 0.9659985899925232,
+                "y": 0.9659985899925232,
+                "z": 0.9659985899925232
+            },
+            "yaw": 286.23565673828127
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 59[107]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -90.22693634033203,
+                "y": 0.9649976491928101,
+                "z": -12.195537567138672
+            },
+            "scale": {
+                "x": 0.9682815074920654,
+                "y": 0.9682815074920654,
+                "z": 0.9682815074920654
+            },
+            "yaw": 331.7337646484375
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 2[108]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -92.50909423828125,
+                "y": 0.964992880821228,
+                "z": -39.129112243652347
+            },
+            "scale": {
+                "x": 0.8287923336029053,
+                "y": 0.8287923336029053,
+                "z": 0.8287923336029053
+            },
+            "yaw": 135.86798095703126
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 17[109]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -211.86322021484376,
+                "y": 0.9650097489356995,
+                "z": 55.25950622558594
+            },
+            "scale": {
+                "x": 0.8607853055000305,
+                "y": 0.8607853055000305,
+                "z": 0.8607853055000305
+            },
+            "yaw": 193.61915588378907
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 30[110]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -188.02052307128907,
+                "y": 0.9650103449821472,
+                "z": 58.81290817260742
+            },
+            "scale": {
+                "x": 1.0847547054290772,
+                "y": 1.0847547054290772,
+                "z": 1.0847547054290772
+            },
+            "yaw": 308.7190246582031
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 45[111]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -172.18907165527345,
+                "y": 0.9650076031684876,
+                "z": 43.0383415222168
+            },
+            "scale": {
+                "x": 1.0294443368911744,
+                "y": 1.0294443368911744,
+                "z": 1.0294443368911744
+            },
+            "yaw": 283.7836608886719
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 2[112]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -177.82733154296876,
+                "y": 0.9650083184242249,
+                "z": 47.59245300292969
+            },
+            "scale": {
+                "x": 1.1713296175003052,
+                "y": 1.1713296175003052,
+                "z": 1.1713296175003052
+            },
+            "yaw": 275.8871154785156
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 41[113]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -137.11570739746095,
+                "y": 1.3243629932403565,
+                "z": 79.82211303710938
+            },
+            "scale": {
+                "x": 1.080795407295227,
+                "y": 1.080795407295227,
+                "z": 1.080795407295227
+            },
+            "yaw": 65.43692779541016
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 5[114]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -130.476806640625,
+                "y": 0.8531073927879334,
+                "z": -89.1510009765625
+            },
+            "scale": {
+                "x": 1.1607787609100342,
+                "y": 1.1607787609100342,
+                "z": 1.1607787609100342
+            },
+            "yaw": 273.8498229980469
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 51[115]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -202.00067138671876,
+                "y": 0.9650035500526428,
+                "z": 20.362491607666017
+            },
+            "scale": {
+                "x": 1.0485416650772095,
+                "y": 1.0485416650772095,
+                "z": 1.0485416650772095
+            },
+            "yaw": 220.19813537597657
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 13[116]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -88.11309051513672,
+                "y": 0.9649917483329773,
+                "z": -45.34141540527344
+            },
+            "scale": {
+                "x": 0.8854371309280396,
+                "y": 0.8854371309280396,
+                "z": 0.8854371309280396
+            },
+            "yaw": 38.0203857421875
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 23[117]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -237.51095581054688,
+                "y": 2.3123362064361574,
+                "z": 56.61085510253906
+            },
+            "scale": {
+                "x": 1.0172207355499268,
+                "y": 1.0172207355499268,
+                "z": 1.0172207355499268
+            },
+            "yaw": 317.1355895996094
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 68[118]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -199.8738555908203,
+                "y": 0.9844279885292053,
+                "z": -66.00826263427735
+            },
+            "scale": {
+                "x": 1.153589129447937,
+                "y": 1.153589129447937,
+                "z": 1.153589129447937
+            },
+            "yaw": 154.27748107910157
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 56[119]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -235.3233642578125,
+                "y": 1.557412028312683,
+                "z": -10.305079460144043
+            },
+            "scale": {
+                "x": 0.9147706031799316,
+                "y": 0.9147706031799316,
+                "z": 0.9147706031799316
+            },
+            "yaw": 3.952798366546631
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 53[120]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -189.1690216064453,
+                "y": 1.0127427577972413,
+                "z": 65.51605224609375
+            },
+            "scale": {
+                "x": 1.1221565008163453,
+                "y": 1.1221565008163453,
+                "z": 1.1221565008163453
+            },
+            "yaw": 311.920166015625
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 72[121]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -216.8074188232422,
+                "y": 1.017881989479065,
+                "z": 28.915054321289064
+            },
+            "scale": {
+                "x": 1.1506664752960206,
+                "y": 1.1506664752960206,
+                "z": 1.1506664752960206
+            },
+            "yaw": 34.067588806152347
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 78[122]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -235.08583068847657,
+                "y": 2.2189674377441408,
+                "z": 50.908870697021487
+            },
+            "scale": {
+                "x": 0.8893768787384033,
+                "y": 0.8893768787384033,
+                "z": 0.8893768787384033
+            },
+            "yaw": 161.43685913085938
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 3[123]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -98.63420104980469,
+                "y": 0.964993417263031,
+                "z": -35.942283630371097
+            },
+            "scale": {
+                "x": 1.1726572513580323,
+                "y": 1.1726572513580323,
+                "z": 1.1726572513580323
+            },
+            "yaw": 195.72607421875
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 83[124]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -134.59835815429688,
+                "y": 0.7600669264793396,
+                "z": -78.94058227539063
+            },
+            "scale": {
+                "x": 1.0617154836654664,
+                "y": 1.0617154836654664,
+                "z": 1.0617154836654664
+            },
+            "yaw": 168.1304168701172
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 34[125]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -107.22067260742188,
+                "y": 0.9649906754493713,
+                "z": -51.319129943847659
+            },
+            "scale": {
+                "x": 0.8628897070884705,
+                "y": 0.8628897070884705,
+                "z": 0.8628897070884705
+            },
+            "yaw": 141.49435424804688
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 110[126]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -112.76673126220703,
+                "y": 0.965004026889801,
+                "z": 23.06167984008789
+            },
+            "scale": {
+                "x": 1.156398057937622,
+                "y": 1.156398057937622,
+                "z": 1.156398057937622
+            },
+            "yaw": 209.51002502441407
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 75[127]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -137.0293426513672,
+                "y": 0.9650091528892517,
+                "z": 52.14516830444336
+            },
+            "scale": {
+                "x": 0.9878661632537842,
+                "y": 0.9878661632537842,
+                "z": 0.9878661632537842
+            },
+            "yaw": 12.64728832244873
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 51[128]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -97.90923309326172,
+                "y": 0.9650079607963562,
+                "z": 45.338531494140628
+            },
+            "scale": {
+                "x": 1.1377767324447632,
+                "y": 1.1377767324447632,
+                "z": 1.1377767324447632
+            },
+            "yaw": 120.36473083496094
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 9[129]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -123.51270294189453,
+                "y": 0.9502290487289429,
+                "z": 67.29840087890625
+            },
+            "scale": {
+                "x": 0.9996674060821533,
+                "y": 0.9996674060821533,
+                "z": 0.9996674060821533
+            },
+            "yaw": 249.71975708007813
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 43[130]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -112.35820007324219,
+                "y": 0.9650080800056458,
+                "z": 45.973140716552737
+            },
+            "scale": {
+                "x": 1.1256160736083985,
+                "y": 1.1256160736083985,
+                "z": 1.1256160736083985
+            },
+            "yaw": 208.9828338623047
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 47[131]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -235.47145080566407,
+                "y": 4.093453407287598,
+                "z": -87.79963684082031
+            },
+            "scale": {
+                "x": 1.0056487321853638,
+                "y": 1.0056487321853638,
+                "z": 1.0056487321853638
+            },
+            "yaw": 162.31338500976563
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 49[132]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -128.430908203125,
+                "y": 0.965009868144989,
+                "z": 55.913230895996097
+            },
+            "scale": {
+                "x": 1.0369642972946168,
+                "y": 1.0369642972946168,
+                "z": 1.0369642972946168
+            },
+            "yaw": 120.54568481445313
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 84[133]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -185.20889282226563,
+                "y": 0.9563433527946472,
+                "z": -65.78185272216797
+            },
+            "scale": {
+                "x": 1.0717332363128663,
+                "y": 1.0717332363128663,
+                "z": 1.0717332363128663
+            },
+            "yaw": 121.93329620361328
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 16[134]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -270.6318664550781,
+                "y": 2.267740488052368,
+                "z": 75.91191864013672
+            },
+            "scale": {
+                "x": 0.8684684634208679,
+                "y": 0.8684684634208679,
+                "z": 0.8684684634208679
+            },
+            "yaw": 278.22998046875
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 112[135]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -120.33240509033203,
+                "y": 0.9649910926818848,
+                "z": -49.053062438964847
+            },
+            "scale": {
+                "x": 1.1589138507843018,
+                "y": 1.1589138507843018,
+                "z": 1.1589138507843018
+            },
+            "yaw": 271.3427734375
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 58[136]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -181.3184051513672,
+                "y": 2.234604597091675,
+                "z": 81.34307861328125
+            },
+            "scale": {
+                "x": 0.952127993106842,
+                "y": 0.952127993106842,
+                "z": 0.952127993106842
+            },
+            "yaw": 318.05133056640627
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 11[137]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -207.77102661132813,
+                "y": 0.965002715587616,
+                "z": 16.326547622680665
+            },
+            "scale": {
+                "x": 0.8866087794303894,
+                "y": 0.8866087794303894,
+                "z": 0.8866087794303894
+            },
+            "yaw": 111.12895202636719
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 27[138]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -125.16539764404297,
+                "y": 0.5150179266929627,
+                "z": 105.75296020507813
+            },
+            "scale": {
+                "x": 1.040618658065796,
+                "y": 1.040618658065796,
+                "z": 1.040618658065796
+            },
+            "yaw": 254.58792114257813
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 50[139]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -170.06979370117188,
+                "y": 0.9649900197982788,
+                "z": -54.98062515258789
+            },
+            "scale": {
+                "x": 0.9536021947860718,
+                "y": 0.9536021947860718,
+                "z": 0.9536021947860718
+            },
+            "yaw": 195.7606964111328
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 81[140]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -226.59918212890626,
+                "y": 1.682679295539856,
+                "z": 66.10909271240235
+            },
+            "scale": {
+                "x": 1.0072238445281983,
+                "y": 1.0072238445281983,
+                "z": 1.0072238445281983
+            },
+            "yaw": 285.2764892578125
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 44[141]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -195.70941162109376,
+                "y": 0.9650081992149353,
+                "z": 46.524810791015628
+            },
+            "scale": {
+                "x": 1.0037841796875,
+                "y": 1.0037841796875,
+                "z": 1.0037841796875
+            },
+            "yaw": 57.79599380493164
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 9[142]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -114.49302673339844,
+                "y": 0.96499103307724,
+                "z": -49.3874397277832
+            },
+            "scale": {
+                "x": 1.153799295425415,
+                "y": 1.153799295425415,
+                "z": 1.153799295425415
+            },
+            "yaw": 119.20665740966797
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 109[143]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -210.42120361328126,
+                "y": 1.145652413368225,
+                "z": -69.85182189941406
+            },
+            "scale": {
+                "x": 1.0927536487579346,
+                "y": 1.0927536487579346,
+                "z": 1.0927536487579346
+            },
+            "yaw": 185.3914794921875
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 31[144]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -118.92121887207031,
+                "y": 0.965872585773468,
+                "z": -61.71917724609375
+            },
+            "scale": {
+                "x": 0.8885705471038818,
+                "y": 0.8885705471038818,
+                "z": 0.8885705471038818
+            },
+            "yaw": 21.337976455688478
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 12[145]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -252.5918731689453,
+                "y": 2.4835689067840578,
+                "z": 83.8661117553711
+            },
+            "scale": {
+                "x": 0.9375315308570862,
+                "y": 0.9375315308570862,
+                "z": 0.9375315308570862
+            },
+            "yaw": 112.8643798828125
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 117[146]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -237.23194885253907,
+                "y": 2.188232183456421,
+                "z": 32.64004898071289
+            },
+            "scale": {
+                "x": 0.9125775098800659,
+                "y": 0.9125775098800659,
+                "z": 0.9125775098800659
+            },
+            "yaw": 44.82008743286133
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 116[147]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -180.30340576171876,
+                "y": 0.8983733057975769,
+                "z": -71.09082794189453
+            },
+            "scale": {
+                "x": 0.9047650694847107,
+                "y": 0.9047650694847107,
+                "z": 0.9047650694847107
+            },
+            "yaw": 58.5245246887207
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 105[148]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -168.45455932617188,
+                "y": 3.2617340087890627,
+                "z": 108.06668090820313
+            },
+            "scale": {
+                "x": 0.9185737371444702,
+                "y": 0.9185737371444702,
+                "z": 0.9185737371444702
+            },
+            "yaw": 87.56441497802735
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 64[149]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -255.0166778564453,
+                "y": 1.5658817291259766,
+                "z": -7.6902241706848148
+            },
+            "scale": {
+                "x": 0.9275598526000977,
+                "y": 0.9275598526000977,
+                "z": 0.9275598526000977
+            },
+            "yaw": 104.12101745605469
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 87[150]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -149.83909606933595,
+                "y": 2.3276634216308595,
+                "z": 110.4118423461914
+            },
+            "scale": {
+                "x": 1.135096549987793,
+                "y": 1.135096549987793,
+                "z": 1.135096549987793
+            },
+            "yaw": 146.62322998046876
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 11[151]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -244.03614807128907,
+                "y": 1.941968321800232,
+                "z": 7.775234222412109
+            },
+            "scale": {
+                "x": 1.1502782106399537,
+                "y": 1.1502782106399537,
+                "z": 1.1502782106399537
+            },
+            "yaw": 50.54849624633789
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 71[152]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -231.8137969970703,
+                "y": 1.6270396709442139,
+                "z": -58.43840026855469
+            },
+            "scale": {
+                "x": 1.1638054847717286,
+                "y": 1.1638054847717286,
+                "z": 1.1638054847717286
+            },
+            "yaw": 322.8134460449219
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 1[153]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -243.54937744140626,
+                "y": 1.4968531131744385,
+                "z": -17.634944915771486
+            },
+            "scale": {
+                "x": 0.9628423452377319,
+                "y": 0.9628423452377319,
+                "z": 0.9628423452377319
+            },
+            "yaw": 15.619377136230469
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 86[154]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -99.25289154052735,
+                "y": 0.9649910926818848,
+                "z": -48.95612716674805
+            },
+            "scale": {
+                "x": 0.8835263848304749,
+                "y": 0.8835263848304749,
+                "z": 0.8835263848304749
+            },
+            "yaw": 189.2747802734375
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 39[155]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -144.06295776367188,
+                "y": 0.6877816915512085,
+                "z": -75.31118774414063
+            },
+            "scale": {
+                "x": 0.9496684670448303,
+                "y": 0.9496684670448303,
+                "z": 0.9496684670448303
+            },
+            "yaw": 271.90130615234377
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 14[156]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -122.95702362060547,
+                "y": 0.4426858425140381,
+                "z": 93.29119110107422
+            },
+            "scale": {
+                "x": 1.0255109071731568,
+                "y": 1.0255109071731568,
+                "z": 1.0255109071731568
+            },
+            "yaw": 195.37789916992188
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 97[157]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -108.35530853271485,
+                "y": 0.9604904055595398,
+                "z": 63.9198112487793
+            },
+            "scale": {
+                "x": 0.9007744789123535,
+                "y": 0.9007744789123535,
+                "z": 0.9007744789123535
+            },
+            "yaw": 184.45664978027345
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 66[158]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -265.5104064941406,
+                "y": 2.391649007797241,
+                "z": 83.21195220947266
+            },
+            "scale": {
+                "x": 1.048519492149353,
+                "y": 1.048519492149353,
+                "z": 1.048519492149353
+            },
+            "yaw": 109.29460906982422
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 119[159]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -266.213134765625,
+                "y": 2.3154196739196779,
+                "z": 61.01417922973633
+            },
+            "scale": {
+                "x": 1.1003103256225587,
+                "y": 1.1003103256225587,
+                "z": 1.1003103256225587
+            },
+            "yaw": 260.40966796875
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 42[160]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -228.9710235595703,
+                "y": 2.583141565322876,
+                "z": -79.41301727294922
+            },
+            "scale": {
+                "x": 0.9222177267074585,
+                "y": 0.9222177267074585,
+                "z": 0.9222177267074585
+            },
+            "yaw": 248.0062713623047
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 22[161]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -94.14083099365235,
+                "y": 0.9649961590766907,
+                "z": -20.784875869750978
+            },
+            "scale": {
+                "x": 0.8509846925735474,
+                "y": 0.8509846925735474,
+                "z": 0.8509846925735474
+            },
+            "yaw": 256.56121826171877
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 37[162]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -253.88021850585938,
+                "y": 1.4594314098358155,
+                "z": -14.29842472076416
+            },
+            "scale": {
+                "x": 1.1390072107315064,
+                "y": 1.1390072107315064,
+                "z": 1.1390072107315064
+            },
+            "yaw": 104.8897705078125
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 1[163]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -104.5774154663086,
+                "y": 0.9650076031684876,
+                "z": 43.35801315307617
+            },
+            "scale": {
+                "x": 0.9179690480232239,
+                "y": 0.9179690480232239,
+                "z": 0.9179690480232239
+            },
+            "yaw": 120.11613464355469
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 36[164]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -245.05795288085938,
+                "y": 2.9112887382507326,
+                "z": -76.02169036865235
+            },
+            "scale": {
+                "x": 0.895222544670105,
+                "y": 0.895222544670105,
+                "z": 0.895222544670105
+            },
+            "yaw": 101.65406799316406
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 58[165]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -211.1517333984375,
+                "y": 0.9649922847747803,
+                "z": -42.21337890625
+            },
+            "scale": {
+                "x": 1.1560364961624146,
+                "y": 1.1560364961624146,
+                "z": 1.1560364961624146
+            },
+            "yaw": 88.48123931884766
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 69[166]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -181.31814575195313,
+                "y": 0.9649912714958191,
+                "z": -48.133399963378909
+            },
+            "scale": {
+                "x": 1.05638587474823,
+                "y": 1.05638587474823,
+                "z": 1.05638587474823
+            },
+            "yaw": 177.95811462402345
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 54[167]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -187.424072265625,
+                "y": 0.9649927020072937,
+                "z": -39.90635299682617
+            },
+            "scale": {
+                "x": 0.9351782202720642,
+                "y": 0.9351782202720642,
+                "z": 0.9351782202720642
+            },
+            "yaw": 215.27365112304688
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Landscape Tree 6[168]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -89.92180633544922,
+                "y": 0.9649891257286072,
+                "z": -59.86371612548828
+            },
+            "scale": {
+                "x": 1.021878719329834,
+                "y": 1.021878719329834,
+                "z": 1.021878719329834
+            },
+            "yaw": 144.07960510253907
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 102[169]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -155.50608825683595,
+                "y": 1.1817846298217774,
+                "z": 69.9239730834961
+            },
+            "scale": {
+                "x": 0.9612780213356018,
+                "y": 0.9612780213356018,
+                "z": 0.9612780213356018
+            },
+            "yaw": 104.66917419433594
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 101[170]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -221.9183807373047,
+                "y": 1.288080096244812,
+                "z": 51.045196533203128
+            },
+            "scale": {
+                "x": 1.1535038948059083,
+                "y": 1.1535038948059083,
+                "z": 1.1535038948059083
+            },
+            "yaw": 187.20166015625
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 29[171]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -250.9105682373047,
+                "y": 2.9061248302459719,
+                "z": 102.35237884521485
+            },
+            "scale": {
+                "x": 0.9715543389320374,
+                "y": 0.9715543389320374,
+                "z": 0.9715543389320374
+            },
+            "yaw": 157.24090576171876
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 76[172]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -231.07354736328126,
+                "y": 1.9417603015899659,
+                "z": -67.1171646118164
+            },
+            "scale": {
+                "x": 1.0264620780944825,
+                "y": 1.0264620780944825,
+                "z": 1.0264620780944825
+            },
+            "yaw": 92.81462097167969
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 38[173]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -239.66622924804688,
+                "y": 1.4210954904556275,
+                "z": -23.789852142333986
+            },
+            "scale": {
+                "x": 0.9708806872367859,
+                "y": 0.9708806872367859,
+                "z": 0.9708806872367859
+            },
+            "yaw": 77.42760467529297
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 24[174]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -176.74761962890626,
+                "y": 1.6986751556396485,
+                "z": 75.8797607421875
+            },
+            "scale": {
+                "x": 1.0168209075927735,
+                "y": 1.0168209075927735,
+                "z": 1.0168209075927735
+            },
+            "yaw": 288.7234802246094
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 18[175]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -124.75757598876953,
+                "y": 0.9944666028022766,
+                "z": -70.79657745361328
+            },
+            "scale": {
+                "x": 0.9591068625450134,
+                "y": 0.9591068625450134,
+                "z": 0.9591068625450134
+            },
+            "yaw": 49.607975006103519
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 13[176]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -129.91065979003907,
+                "y": 0.9649915099143982,
+                "z": -46.52079772949219
+            },
+            "scale": {
+                "x": 0.9433581829071045,
+                "y": 0.9433581829071045,
+                "z": 0.9433581829071045
+            },
+            "yaw": 31.453149795532228
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 34[177]",
+            "model": "NQ_Tree_0",
+            "position": {
+                "x": -195.63978576660157,
+                "y": 1.0442451238632203,
+                "z": -70.60942077636719
+            },
+            "scale": {
+                "x": 0.8599237203598023,
+                "y": 0.8599237203598023,
+                "z": 0.8599237203598023
+            },
+            "yaw": 133.93153381347657
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 21[178]",
+            "model": "NQ_Tree_1",
+            "position": {
+                "x": -148.3985137939453,
+                "y": 0.9650092720985413,
+                "z": 52.43866729736328
+            },
+            "scale": {
+                "x": 0.829205334186554,
+                "y": 0.829205334186554,
+                "z": 0.829205334186554
+            },
+            "yaw": 283.31134033203127
+        },
+        {
+            "id": "Spring Story Gameplay[4]/서쪽 숲[0]/Interactive Tree 67[179]",
+            "model": "NQ_Tree_2",
+            "position": {
+                "x": -165.87612915039063,
+                "y": 2.6967508792877199,
+                "z": 93.5444107055664
+            },
+            "scale": {
+                "x": 1.0817978382110596,
+                "y": 1.0817978382110596,
+                "z": 1.0817978382110596
+            },
+            "yaw": 349.42669677734377
+        },
+        {
+            "id": "Spring Story Gameplay[4]/북쪽 광산[1]/Mining Rock 1[0]",
+            "model": "NQ_Ore_0",
+            "position": {
+                "x": -13.0,
+                "y": 0.9700263738632202,
+                "z": 148.0
+            },
+            "scale": {
+                "x": 1.0171619653701783,
+                "y": 1.0171619653701783,
+                "z": 1.0171619653701783
+            },
+            "yaw": 322.1022033691406
+        },
+        {
+            "id": "Spring Story Gameplay[4]/북쪽 광산[1]/Mining Rock 4[1]",
+            "model": "NQ_Ore_1",
+            "position": {
+                "x": 11.0,
+                "y": 0.9700272083282471,
+                "z": 153.0
+            },
+            "scale": {
+                "x": 0.9800642132759094,
+                "y": 0.9800642132759094,
+                "z": 0.9800642132759094
+            },
+            "yaw": 206.9570770263672
+        },
+        {
+            "id": "Spring Story Gameplay[4]/북쪽 광산[1]/Mining Rock 5[2]",
+            "model": "NQ_Ore_2",
+            "position": {
+                "x": -4.400000095367432,
+                "y": 0.9700292348861694,
+                "z": 164.0
+            },
+            "scale": {
+                "x": 0.8769789338111877,
+                "y": 0.8769789338111877,
+                "z": 0.8769789338111877
+            },
+            "yaw": 99.88755798339844
+        },
+        {
+            "id": "Spring Story Gameplay[4]/북쪽 광산[1]/Mining Rock 3[3]",
+            "model": "NQ_Ore_3",
+            "position": {
+                "x": 4.099999904632568,
+                "y": 0.9700313806533814,
+                "z": 176.0
+            },
+            "scale": {
+                "x": 0.9190828800201416,
+                "y": 0.9190828800201416,
+                "z": 0.9190828800201416
+            },
+            "yaw": 187.34912109375
+        },
+        {
+            "id": "Spring Story Gameplay[4]/북쪽 광산[1]/Mining Rock 2[4]",
+            "model": "NQ_Ore_0",
+            "position": {
+                "x": -3.9000000953674318,
+                "y": 0.9700335264205933,
+                "z": 188.0
+            },
+            "scale": {
+                "x": 0.8839322924613953,
+                "y": 0.8839322924613953,
+                "z": 0.8839322924613953
+            },
+            "yaw": 60.41568374633789
+        },
+        {
+            "id": "Spring Story Gameplay[4]/북쪽 광산[1]/Mining Rock 6[5]",
+            "model": "NQ_Ore_1",
+            "position": {
+                "x": 4.400000095367432,
+                "y": 0.9700281620025635,
+                "z": 158.0
+            },
+            "scale": {
+                "x": 0.8164536356925964,
+                "y": 0.8164536356925964,
+                "z": 0.8164536356925964
+            },
+            "yaw": 16.09966468811035
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Carrot_Plant[10]",
+            "model": "NQ_Carrot_Plant",
+            "position": {
+                "x": 116.82982635498047,
+                "y": 1.059999942779541,
+                "z": -27.18937873840332
+            },
+            "scale": {
+                "x": 0.9024326205253601,
+                "y": 0.9024326205253601,
+                "z": 0.9024326205253601
+            },
+            "yaw": 174.80648803710938
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Carrot_Plant[14]",
+            "model": "NQ_Carrot_Plant",
+            "position": {
+                "x": 121.21382141113281,
+                "y": 1.059999942779541,
+                "z": -27.27840805053711
+            },
+            "scale": {
+                "x": 0.9644230604171753,
+                "y": 0.9644230604171753,
+                "z": 0.9644230604171753
+            },
+            "yaw": 100.40267181396485
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Carrot_Plant[16]",
+            "model": "NQ_Carrot_Plant",
+            "position": {
+                "x": 125.22756958007813,
+                "y": 1.059999942779541,
+                "z": -27.480684280395509
+            },
+            "scale": {
+                "x": 1.0472290515899659,
+                "y": 1.0472290515899659,
+                "z": 1.0472290515899659
+            },
+            "yaw": 222.03041076660157
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Carrot_Plant[21]",
+            "model": "NQ_Carrot_Plant",
+            "position": {
+                "x": 129.2241668701172,
+                "y": 1.059999942779541,
+                "z": -27.6679744720459
+            },
+            "scale": {
+                "x": 1.0171900987625123,
+                "y": 1.0171900987625123,
+                "z": 1.0171900987625123
+            },
+            "yaw": 105.5324478149414
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Carrot_Plant[22]",
+            "model": "NQ_Carrot_Plant",
+            "position": {
+                "x": 116.83674621582031,
+                "y": 1.059999942779541,
+                "z": -24.06769561767578
+            },
+            "scale": {
+                "x": 0.9310879707336426,
+                "y": 0.9310879707336426,
+                "z": 0.9310879707336426
+            },
+            "yaw": 227.833251953125
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Carrot_Plant[26]",
+            "model": "NQ_Carrot_Plant",
+            "position": {
+                "x": 121.02806091308594,
+                "y": 1.059999942779541,
+                "z": -24.315580368041993
+            },
+            "scale": {
+                "x": 1.0294699668884278,
+                "y": 1.0294699668884278,
+                "z": 1.0294699668884278
+            },
+            "yaw": 208.75164794921876
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Carrot_Plant[45]",
+            "model": "NQ_Carrot_Plant",
+            "position": {
+                "x": 124.96566009521485,
+                "y": 1.059999942779541,
+                "z": -24.343910217285158
+            },
+            "scale": {
+                "x": 1.0671333074569703,
+                "y": 1.0671333074569703,
+                "z": 1.0671333074569703
+            },
+            "yaw": 20.6501522064209
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Carrot_Plant[49]",
+            "model": "NQ_Carrot_Plant",
+            "position": {
+                "x": 128.9759063720703,
+                "y": 1.059999942779541,
+                "z": -24.18071746826172
+            },
+            "scale": {
+                "x": 0.8706796169281006,
+                "y": 0.8706796169281006,
+                "z": 0.8706796169281006
+            },
+            "yaw": 120.76251220703125
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Carrot_Plant[52]",
+            "model": "NQ_Carrot_Plant",
+            "position": {
+                "x": 116.36895751953125,
+                "y": 1.059999942779541,
+                "z": -20.391910552978517
+            },
+            "scale": {
+                "x": 0.991092324256897,
+                "y": 0.991092324256897,
+                "z": 0.991092324256897
+            },
+            "yaw": 208.14633178710938
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Carrot_Plant[54]",
+            "model": "NQ_Carrot_Plant",
+            "position": {
+                "x": 120.67830657958985,
+                "y": 1.059999942779541,
+                "z": -20.274160385131837
+            },
+            "scale": {
+                "x": 1.1378687620162964,
+                "y": 1.1378687620162964,
+                "z": 1.1378687620162964
+            },
+            "yaw": 109.4813003540039
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Carrot_Plant[57]",
+            "model": "NQ_Carrot_Plant",
+            "position": {
+                "x": 124.91443634033203,
+                "y": 1.059999942779541,
+                "z": -20.442779541015626
+            },
+            "scale": {
+                "x": 1.0469352006912232,
+                "y": 1.0469352006912232,
+                "z": 1.0469352006912232
+            },
+            "yaw": 328.9303894042969
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Carrot_Plant[59]",
+            "model": "NQ_Carrot_Plant",
+            "position": {
+                "x": 129.1342010498047,
+                "y": 1.059999942779541,
+                "z": -20.169727325439454
+            },
+            "scale": {
+                "x": 1.1368407011032105,
+                "y": 1.1368407011032105,
+                "z": 1.1368407011032105
+            },
+            "yaw": 355.92779541015627
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Carrot_Plant[61]",
+            "model": "NQ_Carrot_Plant",
+            "position": {
+                "x": 116.35567474365235,
+                "y": 1.059999942779541,
+                "z": -16.783557891845704
+            },
+            "scale": {
+                "x": 1.0912096500396729,
+                "y": 1.0912096500396729,
+                "z": 1.0912096500396729
+            },
+            "yaw": 206.22625732421876
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Carrot_Plant[63]",
+            "model": "NQ_Carrot_Plant",
+            "position": {
+                "x": 121.20311737060547,
+                "y": 1.059999942779541,
+                "z": -16.676401138305665
+            },
+            "scale": {
+                "x": 1.089747428894043,
+                "y": 1.089747428894043,
+                "z": 1.089747428894043
+            },
+            "yaw": 120.63282012939453
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Carrot_Plant[69]",
+            "model": "NQ_Carrot_Plant",
+            "position": {
+                "x": 125.19013977050781,
+                "y": 1.059999942779541,
+                "z": -17.233091354370118
+            },
+            "scale": {
+                "x": 0.8726534843444824,
+                "y": 0.8726534843444824,
+                "z": 0.8726534843444824
+            },
+            "yaw": 326.05609130859377
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Corn_Plant[1]",
+            "model": "NQ_Corn_Plant",
+            "position": {
+                "x": 142.529296875,
+                "y": 1.059999942779541,
+                "z": -27.329404830932618
+            },
+            "scale": {
+                "x": 0.8875383734703064,
+                "y": 0.8875383734703064,
+                "z": 0.8875383734703064
+            },
+            "yaw": 67.10367584228516
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Corn_Plant[3]",
+            "model": "NQ_Corn_Plant",
+            "position": {
+                "x": 146.90237426757813,
+                "y": 1.059999942779541,
+                "z": -27.63518524169922
+            },
+            "scale": {
+                "x": 1.0746607780456544,
+                "y": 1.0746607780456544,
+                "z": 1.0746607780456544
+            },
+            "yaw": 277.7640380859375
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Corn_Plant[8]",
+            "model": "NQ_Corn_Plant",
+            "position": {
+                "x": 151.38906860351563,
+                "y": 1.059999942779541,
+                "z": -27.508676528930665
+            },
+            "scale": {
+                "x": 0.9221555590629578,
+                "y": 0.9221555590629578,
+                "z": 0.9221555590629578
+            },
+            "yaw": 331.74139404296877
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Corn_Plant[19]",
+            "model": "NQ_Corn_Plant",
+            "position": {
+                "x": 155.21630859375,
+                "y": 1.059999942779541,
+                "z": -27.458772659301759
+            },
+            "scale": {
+                "x": 0.8717436194419861,
+                "y": 0.8717436194419861,
+                "z": 0.8717436194419861
+            },
+            "yaw": 110.06504821777344
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Corn_Plant[20]",
+            "model": "NQ_Corn_Plant",
+            "position": {
+                "x": 142.655517578125,
+                "y": 1.059999942779541,
+                "z": -23.926416397094728
+            },
+            "scale": {
+                "x": 0.8874133229255676,
+                "y": 0.8874133229255676,
+                "z": 0.8874133229255676
+            },
+            "yaw": 244.7466583251953
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Corn_Plant[27]",
+            "model": "NQ_Corn_Plant",
+            "position": {
+                "x": 146.95233154296876,
+                "y": 1.059999942779541,
+                "z": -23.916959762573243
+            },
+            "scale": {
+                "x": 1.0728727579116822,
+                "y": 1.0728727579116822,
+                "z": 1.0728727579116822
+            },
+            "yaw": 166.09800720214845
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Corn_Plant[28]",
+            "model": "NQ_Corn_Plant",
+            "position": {
+                "x": 151.1155548095703,
+                "y": 1.059999942779541,
+                "z": -23.993616104125978
+            },
+            "scale": {
+                "x": 0.8817194104194641,
+                "y": 0.8817194104194641,
+                "z": 0.8817194104194641
+            },
+            "yaw": 111.93145751953125
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Corn_Plant[29]",
+            "model": "NQ_Corn_Plant",
+            "position": {
+                "x": 155.31748962402345,
+                "y": 1.059999942779541,
+                "z": -24.054092407226564
+            },
+            "scale": {
+                "x": 0.9539393782615662,
+                "y": 0.9539393782615662,
+                "z": 0.9539393782615662
+            },
+            "yaw": 187.5986785888672
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Corn_Plant[31]",
+            "model": "NQ_Corn_Plant",
+            "position": {
+                "x": 142.66195678710938,
+                "y": 1.059999942779541,
+                "z": -20.344255447387697
+            },
+            "scale": {
+                "x": 0.9033597707748413,
+                "y": 0.9033597707748413,
+                "z": 0.9033597707748413
+            },
+            "yaw": 211.4371795654297
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Corn_Plant[33]",
+            "model": "NQ_Corn_Plant",
+            "position": {
+                "x": 146.80697631835938,
+                "y": 1.059999942779541,
+                "z": -20.27442741394043
+            },
+            "scale": {
+                "x": 0.9913970232009888,
+                "y": 0.9913970232009888,
+                "z": 0.9913970232009888
+            },
+            "yaw": 130.72665405273438
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Corn_Plant[39]",
+            "model": "NQ_Corn_Plant",
+            "position": {
+                "x": 150.9745330810547,
+                "y": 1.059999942779541,
+                "z": -20.364185333251954
+            },
+            "scale": {
+                "x": 1.14175283908844,
+                "y": 1.14175283908844,
+                "z": 1.14175283908844
+            },
+            "yaw": 102.21782684326172
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Corn_Plant[44]",
+            "model": "NQ_Corn_Plant",
+            "position": {
+                "x": 155.62254333496095,
+                "y": 1.059999942779541,
+                "z": -20.83502960205078
+            },
+            "scale": {
+                "x": 1.1297886371612549,
+                "y": 1.1297886371612549,
+                "z": 1.1297886371612549
+            },
+            "yaw": 263.07757568359377
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Corn_Plant[47]",
+            "model": "NQ_Corn_Plant",
+            "position": {
+                "x": 142.94288635253907,
+                "y": 1.059999942779541,
+                "z": -17.059955596923829
+            },
+            "scale": {
+                "x": 1.1097605228424073,
+                "y": 1.1097605228424073,
+                "z": 1.1097605228424073
+            },
+            "yaw": 140.32301330566407
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Corn_Plant[60]",
+            "model": "NQ_Corn_Plant",
+            "position": {
+                "x": 146.55953979492188,
+                "y": 1.059999942779541,
+                "z": -17.188844680786134
+            },
+            "scale": {
+                "x": 0.8988156318664551,
+                "y": 0.8988156318664551,
+                "z": 0.8988156318664551
+            },
+            "yaw": 309.4987487792969
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Corn_Plant[62]",
+            "model": "NQ_Corn_Plant",
+            "position": {
+                "x": 151.21499633789063,
+                "y": 1.059999942779541,
+                "z": -16.670007705688478
+            },
+            "scale": {
+                "x": 1.1169006824493409,
+                "y": 1.1169006824493409,
+                "z": 1.1169006824493409
+            },
+            "yaw": 292.8818664550781
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Pumpkin_Plant[2]",
+            "model": "NQ_Pumpkin_Plant",
+            "position": {
+                "x": 168.3538818359375,
+                "y": 1.059999942779541,
+                "z": -27.7412166595459
+            },
+            "scale": {
+                "x": 1.0122286081314088,
+                "y": 1.0122286081314088,
+                "z": 1.0122286081314088
+            },
+            "yaw": 22.029346466064454
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Pumpkin_Plant[7]",
+            "model": "NQ_Pumpkin_Plant",
+            "position": {
+                "x": 172.6147003173828,
+                "y": 1.059999942779541,
+                "z": -27.827226638793947
+            },
+            "scale": {
+                "x": 1.0840024948120118,
+                "y": 1.0840024948120118,
+                "z": 1.0840024948120118
+            },
+            "yaw": 306.26824951171877
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Pumpkin_Plant[9]",
+            "model": "NQ_Pumpkin_Plant",
+            "position": {
+                "x": 177.0028076171875,
+                "y": 1.059999942779541,
+                "z": -27.657075881958009
+            },
+            "scale": {
+                "x": 0.8755394816398621,
+                "y": 0.8755394816398621,
+                "z": 0.8755394816398621
+            },
+            "yaw": 33.92464828491211
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Pumpkin_Plant[11]",
+            "model": "NQ_Pumpkin_Plant",
+            "position": {
+                "x": 181.3778839111328,
+                "y": 1.059999942779541,
+                "z": -27.430692672729493
+            },
+            "scale": {
+                "x": 0.8546903729438782,
+                "y": 0.8546903729438782,
+                "z": 0.8546903729438782
+            },
+            "yaw": 144.46922302246095
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Pumpkin_Plant[12]",
+            "model": "NQ_Pumpkin_Plant",
+            "position": {
+                "x": 168.66317749023438,
+                "y": 1.059999942779541,
+                "z": -23.65521240234375
+            },
+            "scale": {
+                "x": 1.0421133041381837,
+                "y": 1.0421133041381837,
+                "z": 1.0421133041381837
+            },
+            "yaw": 111.32929992675781
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Pumpkin_Plant[15]",
+            "model": "NQ_Pumpkin_Plant",
+            "position": {
+                "x": 172.6788330078125,
+                "y": 1.059999942779541,
+                "z": -23.98727798461914
+            },
+            "scale": {
+                "x": 1.043092131614685,
+                "y": 1.043092131614685,
+                "z": 1.043092131614685
+            },
+            "yaw": 66.82140350341797
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Pumpkin_Plant[17]",
+            "model": "NQ_Pumpkin_Plant",
+            "position": {
+                "x": 176.96392822265626,
+                "y": 1.059999942779541,
+                "z": -23.807207107543947
+            },
+            "scale": {
+                "x": 0.8743244409561157,
+                "y": 0.8743244409561157,
+                "z": 0.8743244409561157
+            },
+            "yaw": 254.3087921142578
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Pumpkin_Plant[24]",
+            "model": "NQ_Pumpkin_Plant",
+            "position": {
+                "x": 181.3430633544922,
+                "y": 1.059999942779541,
+                "z": -23.77231216430664
+            },
+            "scale": {
+                "x": 1.0216779708862305,
+                "y": 1.0216779708862305,
+                "z": 1.0216779708862305
+            },
+            "yaw": 228.32997131347657
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Pumpkin_Plant[34]",
+            "model": "NQ_Pumpkin_Plant",
+            "position": {
+                "x": 168.87841796875,
+                "y": 1.059999942779541,
+                "z": -20.47054672241211
+            },
+            "scale": {
+                "x": 0.9652550220489502,
+                "y": 0.9652550220489502,
+                "z": 0.9652550220489502
+            },
+            "yaw": 37.75832748413086
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Pumpkin_Plant[42]",
+            "model": "NQ_Pumpkin_Plant",
+            "position": {
+                "x": 173.10794067382813,
+                "y": 1.059999942779541,
+                "z": -20.71684455871582
+            },
+            "scale": {
+                "x": 1.0348206758499146,
+                "y": 1.0348206758499146,
+                "z": 1.0348206758499146
+            },
+            "yaw": 203.96572875976563
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Pumpkin_Plant[43]",
+            "model": "NQ_Pumpkin_Plant",
+            "position": {
+                "x": 176.7503662109375,
+                "y": 1.059999942779541,
+                "z": -20.65045928955078
+            },
+            "scale": {
+                "x": 1.1119874715805054,
+                "y": 1.1119874715805054,
+                "z": 1.1119874715805054
+            },
+            "yaw": 114.01720428466797
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Pumpkin_Plant[53]",
+            "model": "NQ_Pumpkin_Plant",
+            "position": {
+                "x": 181.4844970703125,
+                "y": 1.059999942779541,
+                "z": -20.439340591430665
+            },
+            "scale": {
+                "x": 1.0509092807769776,
+                "y": 1.0509092807769776,
+                "z": 1.0509092807769776
+            },
+            "yaw": 85.65940856933594
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Pumpkin_Plant[66]",
+            "model": "NQ_Pumpkin_Plant",
+            "position": {
+                "x": 168.40602111816407,
+                "y": 1.059999942779541,
+                "z": -16.753036499023439
+            },
+            "scale": {
+                "x": 0.9923156499862671,
+                "y": 0.9923156499862671,
+                "z": 0.9923156499862671
+            },
+            "yaw": 259.0346374511719
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Pumpkin_Plant[67]",
+            "model": "NQ_Pumpkin_Plant",
+            "position": {
+                "x": 172.60772705078126,
+                "y": 1.059999942779541,
+                "z": -16.83509635925293
+            },
+            "scale": {
+                "x": 1.126757264137268,
+                "y": 1.126757264137268,
+                "z": 1.126757264137268
+            },
+            "yaw": 240.61436462402345
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Pumpkin_Plant[68]",
+            "model": "NQ_Pumpkin_Plant",
+            "position": {
+                "x": 176.8964080810547,
+                "y": 1.059999942779541,
+                "z": -16.802892684936525
+            },
+            "scale": {
+                "x": 1.0315449237823487,
+                "y": 1.0315449237823487,
+                "z": 1.0315449237823487
+            },
+            "yaw": 269.6258544921875
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Tomato_Plant[5]",
+            "model": "NQ_Tomato_Plant",
+            "position": {
+                "x": 116.35101318359375,
+                "y": 1.059999942779541,
+                "z": 20.816062927246095
+            },
+            "scale": {
+                "x": 0.876550555229187,
+                "y": 0.876550555229187,
+                "z": 0.876550555229187
+            },
+            "yaw": 81.6235122680664
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Tomato_Plant[6]",
+            "model": "NQ_Tomato_Plant",
+            "position": {
+                "x": 120.62006378173828,
+                "y": 1.059999942779541,
+                "z": 20.742109298706056
+            },
+            "scale": {
+                "x": 0.8834888935089111,
+                "y": 0.8834888935089111,
+                "z": 0.8834888935089111
+            },
+            "yaw": 177.686279296875
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Tomato_Plant[13]",
+            "model": "NQ_Tomato_Plant",
+            "position": {
+                "x": 125.12672424316406,
+                "y": 1.059999942779541,
+                "z": 20.437538146972658
+            },
+            "scale": {
+                "x": 0.9394116997718811,
+                "y": 0.9394116997718811,
+                "z": 0.9394116997718811
+            },
+            "yaw": 276.87933349609377
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Tomato_Plant[18]",
+            "model": "NQ_Tomato_Plant",
+            "position": {
+                "x": 129.24331665039063,
+                "y": 1.059999942779541,
+                "z": 20.388153076171876
+            },
+            "scale": {
+                "x": 1.000728726387024,
+                "y": 1.000728726387024,
+                "z": 1.000728726387024
+            },
+            "yaw": 10.736912727355957
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Tomato_Plant[23]",
+            "model": "NQ_Tomato_Plant",
+            "position": {
+                "x": 116.98301696777344,
+                "y": 1.059999942779541,
+                "z": 23.907411575317384
+            },
+            "scale": {
+                "x": 0.8904658555984497,
+                "y": 0.8904658555984497,
+                "z": 0.8904658555984497
+            },
+            "yaw": 70.7031021118164
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Tomato_Plant[25]",
+            "model": "NQ_Tomato_Plant",
+            "position": {
+                "x": 120.75448608398438,
+                "y": 1.059999942779541,
+                "z": 24.07497215270996
+            },
+            "scale": {
+                "x": 1.125929594039917,
+                "y": 1.125929594039917,
+                "z": 1.125929594039917
+            },
+            "yaw": 140.9738006591797
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Tomato_Plant[37]",
+            "model": "NQ_Tomato_Plant",
+            "position": {
+                "x": 124.78070831298828,
+                "y": 1.059999942779541,
+                "z": 23.952123641967775
+            },
+            "scale": {
+                "x": 1.0025235414505005,
+                "y": 1.0025235414505005,
+                "z": 1.0025235414505005
+            },
+            "yaw": 330.4411926269531
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Tomato_Plant[41]",
+            "model": "NQ_Tomato_Plant",
+            "position": {
+                "x": 129.3134002685547,
+                "y": 1.059999942779541,
+                "z": 23.884889602661134
+            },
+            "scale": {
+                "x": 1.0215508937835694,
+                "y": 1.0215508937835694,
+                "z": 1.0215508937835694
+            },
+            "yaw": 79.37480163574219
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Tomato_Plant[46]",
+            "model": "NQ_Tomato_Plant",
+            "position": {
+                "x": 116.35730743408203,
+                "y": 1.059999942779541,
+                "z": 27.47403907775879
+            },
+            "scale": {
+                "x": 0.9890021681785584,
+                "y": 0.9890021681785584,
+                "z": 0.9890021681785584
+            },
+            "yaw": 358.65289306640627
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Tomato_Plant[48]",
+            "model": "NQ_Tomato_Plant",
+            "position": {
+                "x": 121.21398162841797,
+                "y": 1.059999942779541,
+                "z": 27.549375534057618
+            },
+            "scale": {
+                "x": 1.0530697107315064,
+                "y": 1.0530697107315064,
+                "z": 1.0530697107315064
+            },
+            "yaw": 3.0290775299072267
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Tomato_Plant[51]",
+            "model": "NQ_Tomato_Plant",
+            "position": {
+                "x": 125.13307189941406,
+                "y": 1.059999942779541,
+                "z": 27.346460342407228
+            },
+            "scale": {
+                "x": 1.1043957471847535,
+                "y": 1.1043957471847535,
+                "z": 1.1043957471847535
+            },
+            "yaw": 163.0426483154297
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Tomato_Plant[55]",
+            "model": "NQ_Tomato_Plant",
+            "position": {
+                "x": 129.21340942382813,
+                "y": 1.059999942779541,
+                "z": 27.530683517456056
+            },
+            "scale": {
+                "x": 0.9821431040763855,
+                "y": 0.9821431040763855,
+                "z": 0.9821431040763855
+            },
+            "yaw": 95.54896545410156
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Tomato_Plant[64]",
+            "model": "NQ_Tomato_Plant",
+            "position": {
+                "x": 116.91787719726563,
+                "y": 1.059999942779541,
+                "z": 31.12342071533203
+            },
+            "scale": {
+                "x": 1.1162019968032838,
+                "y": 1.1162019968032838,
+                "z": 1.1162019968032838
+            },
+            "yaw": 228.59068298339845
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Tomato_Plant[65]",
+            "model": "NQ_Tomato_Plant",
+            "position": {
+                "x": 121.05442810058594,
+                "y": 1.059999942779541,
+                "z": 31.006990432739259
+            },
+            "scale": {
+                "x": 1.1033436059951783,
+                "y": 1.1033436059951783,
+                "z": 1.1033436059951783
+            },
+            "yaw": 188.6400146484375
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Tomato_Plant[70]",
+            "model": "NQ_Tomato_Plant",
+            "position": {
+                "x": 125.0477066040039,
+                "y": 1.059999942779541,
+                "z": 30.727294921875
+            },
+            "scale": {
+                "x": 0.9829834699630737,
+                "y": 0.9829834699630737,
+                "z": 0.9829834699630737
+            },
+            "yaw": 166.84312438964845
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Turnip_Plant[0]",
+            "model": "NQ_Turnip_Plant",
+            "position": {
+                "x": 142.37615966796876,
+                "y": 1.059999942779541,
+                "z": 20.83623695373535
+            },
+            "scale": {
+                "x": 1.1322637796401978,
+                "y": 1.1322637796401978,
+                "z": 1.1322637796401978
+            },
+            "yaw": 176.9799346923828
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Turnip_Plant[4]",
+            "model": "NQ_Turnip_Plant",
+            "position": {
+                "x": 146.9906005859375,
+                "y": 1.059999942779541,
+                "z": 20.724836349487306
+            },
+            "scale": {
+                "x": 1.1399016380310059,
+                "y": 1.1399016380310059,
+                "z": 1.1399016380310059
+            },
+            "yaw": 77.19654083251953
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Turnip_Plant[38]",
+            "model": "NQ_Turnip_Plant",
+            "position": {
+                "x": 151.149658203125,
+                "y": 1.059999942779541,
+                "z": 20.331804275512697
+            },
+            "scale": {
+                "x": 1.1259312629699708,
+                "y": 1.1259312629699708,
+                "z": 1.1259312629699708
+            },
+            "yaw": 357.5861511230469
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Turnip_Plant[40]",
+            "model": "NQ_Turnip_Plant",
+            "position": {
+                "x": 155.40045166015626,
+                "y": 1.059999942779541,
+                "z": 20.671497344970704
+            },
+            "scale": {
+                "x": 0.9352836608886719,
+                "y": 0.9352836608886719,
+                "z": 0.9352836608886719
+            },
+            "yaw": 133.0374755859375
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Turnip_Plant[50]",
+            "model": "NQ_Turnip_Plant",
+            "position": {
+                "x": 142.40887451171876,
+                "y": 1.059999942779541,
+                "z": 23.941085815429689
+            },
+            "scale": {
+                "x": 0.9903154969215393,
+                "y": 0.9903154969215393,
+                "z": 0.9903154969215393
+            },
+            "yaw": 260.4498291015625
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Turnip_Plant[71]",
+            "model": "NQ_Turnip_Plant",
+            "position": {
+                "x": 146.8194122314453,
+                "y": 1.059999942779541,
+                "z": 24.249862670898439
+            },
+            "scale": {
+                "x": 0.9946037530899048,
+                "y": 0.9946037530899048,
+                "z": 0.9946037530899048
+            },
+            "yaw": 272.4036560058594
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Eggplant_Plant[30]",
+            "model": "NQ_Eggplant_Plant",
+            "position": {
+                "x": 168.81065368652345,
+                "y": 1.059999942779541,
+                "z": 20.457780838012697
+            },
+            "scale": {
+                "x": 1.0014005899429322,
+                "y": 1.0014005899429322,
+                "z": 1.0014005899429322
+            },
+            "yaw": 247.85374450683595
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Eggplant_Plant[32]",
+            "model": "NQ_Eggplant_Plant",
+            "position": {
+                "x": 173.1435546875,
+                "y": 1.059999942779541,
+                "z": 20.4344539642334
+            },
+            "scale": {
+                "x": 0.8796359896659851,
+                "y": 0.8796359896659851,
+                "z": 0.8796359896659851
+            },
+            "yaw": 243.12391662597657
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Eggplant_Plant[35]",
+            "model": "NQ_Eggplant_Plant",
+            "position": {
+                "x": 177.31338500976563,
+                "y": 1.059999942779541,
+                "z": 20.62920379638672
+            },
+            "scale": {
+                "x": 1.103887915611267,
+                "y": 1.103887915611267,
+                "z": 1.103887915611267
+            },
+            "yaw": 359.929931640625
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Eggplant_Plant[36]",
+            "model": "NQ_Eggplant_Plant",
+            "position": {
+                "x": 181.47726440429688,
+                "y": 1.059999942779541,
+                "z": 20.441804885864259
+            },
+            "scale": {
+                "x": 0.9830693006515503,
+                "y": 0.9830693006515503,
+                "z": 0.9830693006515503
+            },
+            "yaw": 173.40902709960938
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Eggplant_Plant[56]",
+            "model": "NQ_Eggplant_Plant",
+            "position": {
+                "x": 168.45672607421876,
+                "y": 1.059999942779541,
+                "z": 24.31966209411621
+            },
+            "scale": {
+                "x": 1.0743377208709717,
+                "y": 1.0743377208709717,
+                "z": 1.0743377208709717
+            },
+            "yaw": 106.87227630615235
+        },
+        {
+            "id": "Spring Story Gameplay[4]/동쪽 농장[2]/Eggplant_Plant[58]",
+            "model": "NQ_Eggplant_Plant",
+            "position": {
+                "x": 172.71897888183595,
+                "y": 1.059999942779541,
+                "z": 23.962465286254884
+            },
+            "scale": {
+                "x": 1.1467115879058838,
+                "y": 1.1467115879058838,
+                "z": 1.1467115879058838
+            },
+            "yaw": 145.67893981933595
+        }
+    ]
+}

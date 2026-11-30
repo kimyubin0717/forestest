@@ -1,0 +1,42 @@
+[
+  {
+    "name": "MG14_BendLeft_90",
+    "objects": 8,
+    "base_triangles": 2664,
+    "dimensions": [
+      10.451,
+      10.451,
+      7.937
+    ]
+  },
+  {
+    "name": "MG14_BendRight_90",
+    "objects": 8,
+    "base_triangles": 2664,
+    "dimensions": [
+      10.451,
+      10.571,
+      7.937
+    ]
+  },
+  {
+    "name": "MG14_PassingBay_12m",
+    "objects": 8,
+    "base_triangles": 2324,
+    "dimensions": [
+      10.035,
+      12.67,
+      8.651
+    ]
+  },
+  {
+    "name": "MG14_TruthRoom_Open",
+    "objects": 9,
+    "base_triangles": 2068,
+    "dimensions": [
+      10.035,
+      9.1,
+      6.393
+    ]
+  }
+]

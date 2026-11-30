@@ -1,0 +1,15 @@
+{
+  "texture": "Assets/Game/World/NatureQuality/Textures/SoftSpringGrass_20261105.png",
+  "resolution": 1024,
+  "grassRenderers": 37,
+  "mipmaps": 11,
+  "filter": "Trilinear",
+  "anisotropy": 16,
+  "normalDisabled": true,
+  "unrelatedMaterialsUnchanged": 85,
+  "protectedPlayerFilesUnchanged": 74,
+  "harvestIdsUnchanged": 258,
+  "residents": 14,
+  "sceneSavedBefore": "2026-11-04T23:45:46",
+  "playing": false
+}

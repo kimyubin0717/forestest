@@ -1,0 +1,8 @@
+if(Application.isPlaying)throw new System.Exception("Run in edit mode");
+var results=new System.Collections.Generic.List<string>();
+foreach(var item in new[]{typeof(ForestComponentVerification),typeof(ForestResourceVerification),typeof(ForestTradingVerification)}){
+var value=(string)item.GetMethod("Run").Invoke(null,null);
+System.IO.File.WriteAllText("C:/Users/pkt10/Documents/Codex3D/ForwardGrip20261102/"+item.Name+".json",value);
+results.Add(item.Name+": "+value);
+}
+return string.Join("\n",results);

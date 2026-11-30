@@ -54,7 +54,7 @@ public sealed class ForestStoryQuests : MonoBehaviour
     {
         if (Complete) return "당신이 가져온 목재와 돌, 싱싱한 채소로 봄 축제 준비가 끝났어요. 이제 이 마을은 당신의 집이기도 해요!";
         if (Current.resident == npc)
-            return Accepted ? (Ready ? "모두 모아 왔군요! 아래 ‘아이템 전달’을 눌러 주세요." : ((ForestScenario.Text.festival[Step].Waiting.Length>0)?string.Join("\n",ForestScenario.Text.festival[Step].Waiting):Current.request) + "\n가방: " + game.resources.Count(Current.item) + " / " + Current.amount + "개") : Current.request;
+            return Accepted ? (Ready ? "모두 모아 왔군요! 아래 ‘아이템 전달’을 눌러 주세요." : ((ForestScenario.Text.festival[Step].Waiting.Length>0)?(ForestScenario.FirstSpeech(ForestScenario.Text.festival[Step].Waiting)??Current.request):Current.request) + "\n가방: " + game.resources.Count(Current.item) + " / " + Current.amount + "개") : Current.request;
         for (int i=0;i<Step;i++) if (chapters[i].resident == npc) return chapters[i].thanks;
         return "봄 축제를 함께 준비해 주실래요? 먼저 " + Current.resident.displayName + "에게 가 보세요.";
     }

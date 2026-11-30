@@ -1,4 +1,4 @@
-#if UNITY_EDITOR
+﻿#if UNITY_EDITOR
 using System;
 using System.Collections;
 using System.Linq;
@@ -163,7 +163,7 @@ public class ForestToolInteractionTests
     {
         Call(view,"CaptureCursor");try{InputSystem.QueueStateEvent(keyboard,new KeyboardState(Key.E));InputSystem.Update();Call(Get(tool,"interaction"),"Tick");InputSystem.QueueStateEvent(keyboard,new KeyboardState());InputSystem.Update();}finally{Call(view,"ReleaseCursor");}
     }
-    [UnityTest] public IEnumerator ExcavatorMountsWithEAndMouseBucketDigsOncePerCooldown()
+    [UnityTest] public IEnumerator ExcavatorMountsWithEAndRightMouseBucketDigsOncePerCooldown()
     {
         var go=Obj("bucket world");go.transform.position=new Vector3(2600,0,2000);var world=go.AddComponent(T("ForestVoxelWorld"));Set(world,"game",game);Call(world,"Initialize");
         RaycastHit ground;Assert.That(Physics.Raycast(go.transform.position+new Vector3(8,20,8),Vector3.down,out ground,30),Is.True);
@@ -174,7 +174,7 @@ public class ForestToolInteractionTests
         var saved=Activator.CreateInstance(T("ForestVehicle+State"));Set(saved,"id",Get(vehicle,"vehicleId"));Set(saved,"owned",true);Set(saved,"position",ground.point-offset+Vector3.up*.2f);Set(saved,"rotation",Quaternion.identity);Call(vehicle,"Restore",saved);
         Pose(vehicleObject.transform.position+Vector3.left*2.5f,0);var camera=((Camera)Get(tool,"viewCamera")).transform;camera.LookAt(vehicleObject.transform.position+Vector3.up);Physics.SyncTransforms();
         E();Assert.That(Get(player,"vehicle"),Is.SameAs(vehicle),"E did not mount actual excavator");Assert.That(Call(game,"SelectSlot",0),Is.False,"Mounted rider equipped hand tool");
-        int before=((System.Collections.IDictionary)Get(Prop(world,"Field"),"Changes")).Count;Input(Vector2.zero,true);Call(view,"CaptureCursor");try{Call(vehicle,"Update");}finally{Call(view,"ReleaseCursor");}
+        int before=((System.Collections.IDictionary)Get(Prop(world,"Field"),"Changes")).Count;Input(Vector2.zero);InputSystem.QueueStateEvent(mouse,new MouseState().WithButton(MouseButton.Right));InputSystem.Update();Call(view,"CaptureCursor");try{Call(vehicle,"Update");}finally{Call(view,"ReleaseCursor");}
         int after=((System.Collections.IDictionary)Get(Prop(world,"Field"),"Changes")).Count;Assert.That(after,Is.GreaterThan(before),"Mouse bucket contact did not dig actual voxel terrain");
         Call(view,"CaptureCursor");try{Call(vehicle,"Update");}finally{Call(view,"ReleaseCursor");}Assert.That(((System.Collections.IDictionary)Get(Prop(world,"Field"),"Changes")).Count,Is.EqualTo(after),"Bucket cooldown failed");
         E();Assert.That(Get(player,"vehicle"),Is.Null,"E did not dismount on clear ground");Assert.That(player.GetComponent<CharacterController>().enabled,Is.True);
@@ -215,8 +215,8 @@ public class ForestToolInteractionTests
     }
     [UnityTest] public IEnumerator ScenarioNewGameIntroAndSaveReloadKeepNpcHudAndIdsLinked()
     {
-        Call(authoredGame,"BeginNewStory");var narrative=Get(authoredGame,"narrative");Assert.That(Prop(authoredGame,"State").ToString(),Is.EqualTo("Narrative"));Assert.That(((string[])Prop(narrative,"Lines")).Length,Is.EqualTo(7));
-        for(int i=0;i<7;i++)Call(narrative,"Next");Assert.That(Prop(authoredGame,"State").ToString(),Is.EqualTo("Playing"));
+        Call(authoredGame,"BeginNewStory");var narrative=Get(authoredGame,"narrative");Assert.That(Prop(authoredGame,"State").ToString(),Is.EqualTo("Narrative"));var expected=(string[])Get(T("ForestScenario").GetProperty("Text").GetValue(null),"prologue");Assert.That(((string[])Prop(narrative,"Lines")),Is.EqualTo(expected));
+        for(int i=0;i<expected.Length;i++)Call(narrative,"Next");Assert.That(Prop(authoredGame,"State").ToString(),Is.EqualTo("Playing"));
         var progress=Get(authoredGame,"quests");var actor=(Component)Get(authoredGame,"player");((Behaviour)actor).enabled=false;
         var naru=source.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren(T("ForestNpc"),true)).Cast<Component>().Single(n=>((string)Get(n,"displayName")).Contains("나루"));
         Call(actor,"ResetPosition",naru.transform.position+Vector3.right,Quaternion.identity);Call(Get(authoredGame,"view"),"CaptureCursor");Call(authoredGame,"OpenDialogue",naru);Assert.That(Call(progress,"Act","Q001"),Is.True);Call(narrative,"Finish");

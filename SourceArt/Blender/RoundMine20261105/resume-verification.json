@@ -1,0 +1,11 @@
+{
+  "success": true,
+  "scene": "Assets/Scenes/Gameplay/ForestPlayground.unity",
+  "sceneDirty": false,
+  "harvestTargets": 258,
+  "ores": 6,
+  "residents": 14,
+  "mineChecks": 142,
+  "storyChecks": 110,
+  "temporaryScenesRemoved": true
+}

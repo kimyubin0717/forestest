@@ -1,0 +1,253 @@
+{
+  "date": "2026-11-14",
+  "units": "metres",
+  "axes": "Blender +Y forward / +Z up; future FBX -Z forward / Y up",
+  "models": [
+    {
+      "collection": "MT14_HandDrill_T3",
+      "dimensions_m": [
+        0.3295,
+        0.8535,
+        0.467
+      ],
+      "bounds_min_m": [
+        -0.22,
+        -0.1435,
+        -0.212
+      ],
+      "bounds_max_m": [
+        0.1095,
+        0.71,
+        0.255
+      ],
+      "mesh_objects": 19,
+      "base_triangles_before_bevel": 2140,
+      "non_manifold_edges": 0,
+      "uv": true,
+      "anchors": {
+        "MT14_HandDrill_Root": {
+          "world_position_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": null
+        },
+        "MT14_T3_Grip_Right": {
+          "world_position_m": [
+            0.0,
+            -0.035,
+            -0.02
+          ],
+          "parent": "MT14_HandDrill_Root"
+        },
+        "MT14_T3_Grip_Left": {
+          "world_position_m": [
+            -0.19,
+            0.22,
+            0.14
+          ],
+          "parent": "MT14_HandDrill_Root"
+        },
+        "MT14_T3_ContactTip": {
+          "world_position_m": [
+            0.0,
+            0.71,
+            0.14
+          ],
+          "parent": "MT14_HandDrill_Root"
+        }
+      }
+    },
+    {
+      "collection": "MT14_BlastDrill_T4",
+      "dimensions_m": [
+        0.554,
+        1.357,
+        0.53
+      ],
+      "bounds_min_m": [
+        -0.277,
+        -0.307,
+        -0.18
+      ],
+      "bounds_max_m": [
+        0.277,
+        1.05,
+        0.35
+      ],
+      "mesh_objects": 27,
+      "base_triangles_before_bevel": 2524,
+      "non_manifold_edges": 0,
+      "uv": true,
+      "anchors": {
+        "MT14_BlastDrill_Root": {
+          "world_position_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": null
+        },
+        "MT14_T4_Grip_Right": {
+          "world_position_m": [
+            0.0,
+            -0.03,
+            -0.04
+          ],
+          "parent": "MT14_BlastDrill_Root"
+        },
+        "MT14_T4_Grip_Left": {
+          "world_position_m": [
+            -0.24,
+            0.22,
+            0.14
+          ],
+          "parent": "MT14_BlastDrill_Root"
+        },
+        "MT14_T4_ContactTip": {
+          "world_position_m": [
+            0.0,
+            1.05,
+            0.17
+          ],
+          "parent": "MT14_BlastDrill_Root"
+        }
+      }
+    },
+    {
+      "collection": "MT14_RideableMiniExcavator_T5",
+      "dimensions_m": [
+        1.63,
+        3.29988,
+        2.93589
+      ],
+      "bounds_min_m": [
+        -0.815,
+        -0.89589,
+        0.01722
+      ],
+      "bounds_max_m": [
+        0.815,
+        2.404,
+        2.95311
+      ],
+      "mesh_objects": 224,
+      "base_triangles_before_bevel": 4528,
+      "non_manifold_edges": 0,
+      "uv": true,
+      "anchors": {
+        "MT14_MiniExcavator_Root": {
+          "world_position_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": null
+        },
+        "MT14_Track_L": {
+          "world_position_m": [
+            -0.59,
+            0.0,
+            0.27311
+          ],
+          "parent": "MT14_MiniExcavator_Root"
+        },
+        "MT14_Track_R": {
+          "world_position_m": [
+            0.59,
+            0.0,
+            0.27311
+          ],
+          "parent": "MT14_MiniExcavator_Root"
+        },
+        "MT14_Pivot_Slew": {
+          "world_position_m": [
+            0.0,
+            0.0,
+            0.74311
+          ],
+          "parent": "MT14_MiniExcavator_Root"
+        },
+        "MT14_SeatAnchor": {
+          "world_position_m": [
+            0.0,
+            -0.12,
+            0.94311
+          ],
+          "parent": "MT14_Pivot_Slew"
+        },
+        "MT14_ViewPoint": {
+          "world_position_m": [
+            0.0,
+            -0.12,
+            2.35311
+          ],
+          "parent": "MT14_Pivot_Slew"
+        },
+        "MT14_Dismount_L": {
+          "world_position_m": [
+            -1.13,
+            0.0,
+            0.00311
+          ],
+          "parent": "MT14_MiniExcavator_Root"
+        },
+        "MT14_Dismount_R": {
+          "world_position_m": [
+            1.13,
+            0.0,
+            0.00311
+          ],
+          "parent": "MT14_MiniExcavator_Root"
+        },
+        "MT14_Pivot_Boom": {
+          "world_position_m": [
+            -0.34,
+            0.58,
+            1.07311
+          ],
+          "parent": "MT14_Pivot_Slew"
+        },
+        "MT14_Pivot_Stick": {
+          "world_position_m": [
+            -0.34,
+            1.12,
+            1.85311
+          ],
+          "parent": "MT14_Pivot_Boom"
+        },
+        "MT14_Pivot_Bucket": {
+          "world_position_m": [
+            -0.34,
+            1.8,
+            0.74311
+          ],
+          "parent": "MT14_Pivot_Stick"
+        },
+        "MT14_BucketContact": {
+          "world_position_m": [
+            -0.34,
+            2.4,
+            0.60311
+          ],
+          "parent": "MT14_Pivot_Bucket"
+        }
+      }
+    }
+  ],
+  "mine_fit": {
+    "target_width_m": 4.1,
+    "target_vertical_headroom_m": 3.2,
+    "vehicle_width_m": 1.63,
+    "roof_height_over_12deg_floor_m": 3.01908,
+    "seat_width_m": 0.9,
+    "static_clearance_only": true
+  },
+  "notes": [
+    "No player mesh, Unity code, prefab, scene or previous mine source changed.",
+    "Art/anchor setup only. Mounting, driving, hydraulic constraints, animation, collision and mining remain unimplemented.",
+    "The top-level CodexExport also contains earlier preserved assets; export only the three MT14 collections.",
+    "Triangle counts are raw mesh totals before bevel modifiers. No full asset export or paid generator used."
+  ]
+}

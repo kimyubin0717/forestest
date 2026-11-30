@@ -1,0 +1,5 @@
+PASS: village south road passes through the existing fence gate to the front path
+PASS: house entrance aligns with the south road and its closed door blocks entry
+PASS: open door allows a real player-sized controller into the house
+PASS: bedroom wake point is reachable from the southern entrance
+PASS: house, door and bed remain inside the existing invisible boundary

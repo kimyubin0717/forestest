@@ -1,0 +1,6 @@
+Mailbox: 13
+SmallFlowerbed: 13
+StreetLamp: 24
+SmallGarden: 8
+WoodFenceStraight: 284
+WoodFenceCorner: 4

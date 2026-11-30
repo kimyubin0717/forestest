@@ -1,0 +1,8 @@
+Plot 0: Potato / 봄 / 9 patches / 28 x 24m / center 86,-45
+Plot 1: Strawberry / 봄 / 9 patches / 28 x 24m / center 124,-45
+Plot 2: Corn / 여름·가을 / 9 patches / 28 x 24m / center 86,-15
+Plot 3: Tomato / 여름 / 9 patches / 28 x 24m / center 124,-15
+Plot 4: Wheat / 여름·가을 / 9 patches / 28 x 24m / center 86,15
+Plot 5: Carrot / 봄·가을 / 9 patches / 28 x 24m / center 124,15
+Plot 6: Cabbage / 가을·겨울 / 9 patches / 28 x 24m / center 86,45
+Plot 7: Cabbage / 가을·겨울 / 9 patches / 28 x 24m / center 124,45

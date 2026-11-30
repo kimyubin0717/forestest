@@ -186,7 +186,8 @@ public class ForestVoxelPlayTests
             var item=Get(definition,"item");int collected=(int)Call(bag,"Count",item);Assert.That(collected+totalAfter,Is.EqualTo(totalBefore),"Ore quantity lost or duplicated during recovery");
             world.GetType().GetMethod("Update",BindingFlags.NonPublic|BindingFlags.Instance).Invoke(world,null);Assert.That(Call(bag,"Count",item),Is.EqualTo(collected),"Recovered ore rewarded twice");
             var invalid=JsonUtility.FromJson(json,broken.GetType());Set(invalid,"worldId","other-world");Assert.That(Call(world,"CanRestore",invalid),Is.False);
-            foreach(var collider in root.GetComponentsInChildren<MeshCollider>())if(collider.GetComponent<MeshFilter>().sharedMesh.vertexCount>0)Assert.That(collider.sharedMesh,Is.SameAs(collider.GetComponent<MeshFilter>().sharedMesh));
+            // Cubes are drawn, a smooth surface collides (by design): every visible chunk must still have a collider.
+            foreach(var collider in root.GetComponentsInChildren<MeshCollider>())if(collider.GetComponent<MeshFilter>().sharedMesh.vertexCount>0)Assert.That(collider.sharedMesh!=null&&collider.sharedMesh.vertexCount>0,Is.True,"Visible chunk without collision");
             Assert.That(scene.GetPhysicsScene().Raycast(new Vector3(6,14,6),Vector3.down,out var hit,20),Is.True,"Cooked collider is live in isolated physics scene");
         }
         finally{UnityEngine.Object.Destroy(definition);unload=SceneManager.UnloadSceneAsync(scene);}
@@ -221,7 +222,7 @@ public class ForestVoxelPlayTests
             Assert.That(JsonUtility.ToJson(Call(world,"Capture")),Is.EqualTo(json));
             foreach(var collider in root.GetComponentsInChildren<MeshCollider>())
                 if(collider.GetComponent<MeshFilter>().sharedMesh.vertexCount>0)
-                    Assert.That(collider.sharedMesh,Is.SameAs(collider.GetComponent<MeshFilter>().sharedMesh));
+                    Assert.That(collider.sharedMesh!=null&&collider.sharedMesh.vertexCount>0,Is.True,"Visible chunk without collision after restore");
             yield return null;
             Debug.Log("MINING_STRESS platform="+Application.platform+" editor="+Application.isEditor+" attempts="+costs.Count+" changed="+changed+
                 " editMedianMs="+costs[costs.Count/2]+" editP95Ms="+costs[Mathf.CeilToInt(costs.Count*.95f)-1]+" editMaxMs="+costs.Last()+

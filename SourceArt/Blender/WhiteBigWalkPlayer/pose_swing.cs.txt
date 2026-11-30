@@ -1,0 +1,1 @@
+var g=GameObject.Find("__ForwardGripPlaySession").GetComponent<ForestGameSession>();g.tool.presentation.ResetPose();g.tool.ApplyGesture(new Vector2(65,0));g.tool.GetComponent<ForestWhitePlayerAnimation>().UpdateGrip();UnityEditor.SessionState.SetString("WBWCapture","Unity_Tool_0_Swing");return "Swing pose set for next-frame capture.";

@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ForestVoxelOreDefinition
   oreId: SilverOre
   displayName: "\uC740\uAD11\uC11D"
-  prefab: {fileID: 5726736157950912262, guid: 57f07252df4844e40a246a0274a39953, type: 3}
-  probability: 0.08
-  depthRange: {x: 8, y: 30}
+  prefab: {fileID: 919132149155446097, guid: 0be539340d94afe4fafd08640d436eb1, type: 3}
+  probability: 0.1456
+  depthRange: {x: 8, y: 60}
   scaleRange: {x: 0.35, y: 0.6}
   yawRange: {x: 0, y: 360}
   durability: 3

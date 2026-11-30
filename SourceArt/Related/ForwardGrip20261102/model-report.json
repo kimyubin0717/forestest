@@ -1,0 +1,14 @@
+{
+  "FPG_RightMitten": {
+    "vertices": 928,
+    "faces": 918
+  },
+  "FPG_LeftMitten": {
+    "vertices": 928,
+    "faces": 918
+  },
+  "FPG_SimpleSleeve": {
+    "vertices": 580,
+    "faces": 602
+  }
+}

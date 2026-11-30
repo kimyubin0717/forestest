@@ -1,0 +1,21 @@
+{
+  "verifiedUtc": "2026-11-04T15:25:56.1428373Z",
+  "errors": 0,
+  "warnings": 0,
+  "noSubscriptionMessages": 0,
+  "invalidFontMessages": 0,
+  "reimportWarnings": 0,
+  "checks": {
+    "story": 110,
+    "residents": 151,
+    "nature": 840
+  },
+  "totalChecks": 1101,
+  "fbxRepairs": 9,
+  "importCacheSurvivesReload": 103,
+  "protectedPlayerFiles": 74,
+  "harvestIdsRetained": 258,
+  "temporaryPreviewCleanupPassed": true,
+  "editorFullyRestarted": false,
+  "exeRebuilt": false
+}

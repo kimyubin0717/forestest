@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -69,7 +69,9 @@ public sealed class ForestCheckpoint : MonoBehaviour
         occupied=TryRead(path,out var saved,out _);
         if(!occupied)return "월드 "+(slot+1)+" · 새로 시작";
         float depth=saved.quests!=null?saved.quests.maxDepth:saved.expedition!=null?saved.expedition.maxDepth:0;
-        return "월드 "+(slot+1)+" · "+saved.day+"일째 · 최대 깊이 "+depth.ToString("F1")+"m · "+(saved.savedAt??"");
+        // savedAt is a round-trip ISO string; show it as "2026-11-24 10:56" (raw ticks read as a bug).
+        string when=DateTime.TryParse(saved.savedAt,System.Globalization.CultureInfo.InvariantCulture,System.Globalization.DateTimeStyles.RoundtripKind,out var at)?at.ToString("yyyy-MM-dd HH:mm"):(saved.savedAt??"");
+        return "월드 "+(slot+1)+" · "+saved.day+"일째 · 최대 깊이 "+depth.ToString("F1")+"m · "+when;
     }
 
     public ForestGameSession game;
@@ -77,13 +79,13 @@ public sealed class ForestCheckpoint : MonoBehaviour
     public bool HasSave => Saved != null;
     public string Summary => Saved == null ? "저장된 체크포인트가 없습니다" : Saved.checkpointName + " · " + Saved.day + "일째 " +
         Mathf.FloorToInt(Saved.hour).ToString("00") + ":" + Mathf.FloorToInt(Saved.hour % 1f * 60).ToString("00");
-#if UNITY_EDITOR
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
     // Scoped checks redirect IO here so they never overwrite the player's checkpoint.
     [NonSerialized] private string verificationPath;
 #endif
     public string SavePath {
         get {
-#if UNITY_EDITOR
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
             if (!string.IsNullOrEmpty(verificationPath)) return verificationPath;
 #endif
             return DefaultSavePath;
@@ -114,7 +116,7 @@ public sealed class ForestCheckpoint : MonoBehaviour
             if (!TryWrite(SavePath, data, out string error))
             { game.Notify("저장하지 못했습니다: " + error); return false; }
             Saved = data; committed = true;
-            game.Notify("저장 완료 · " + Summary); return true;
+            game.Notify("저장 완료 · " + Summary); ForestSounds.Play(ForestSoundId.SaveSleepComplete); return true;
         }
         finally
         {
@@ -185,7 +187,12 @@ public sealed class ForestCheckpoint : MonoBehaviour
         if(data.farming!=null&&(game.farm==null||!game.farm.Matches(data.farming))){error="농장 저장 구성이 다릅니다";return false;}
         // Everything above is checked before touching the current run.
         game.StartGame();
-        if (data.voxelWorlds != null) foreach (var state in data.voxelWorlds) ForestVoxelWorld.For(game).First(w => w.worldId == state.worldId).Restore(state);
+        bool mineReset = false;
+        if (data.voxelWorlds != null) foreach (var state in data.voxelWorlds)
+        {
+            var world = ForestVoxelWorld.For(game).First(w => w.worldId == state.worldId);
+            if (world.CanRestore(state)) world.Restore(state); else mineReset = true;   // resized main mine starts fresh
+        }
         game.wallet.Restore(data.money, data.debt, data.jobs);game.wallet.RestoreHistory(data.economy);
         game.resources.slots = data.bag.Select(s => s == null || s.count == 0 ? null : new ForestResourceInventory.Stack { item = s.item, count = s.count }).ToArray();
         if (data.version == 2) game.expedition.Restore(data.expedition);
@@ -215,6 +222,7 @@ public sealed class ForestCheckpoint : MonoBehaviour
         }
         game.Resume();
         if (data.version == 2) game.expedition.RestoreRider(data.expedition);
+        if (mineReset) game.Notify("광산이 넓어져 본 광산의 흙이 처음 상태로 돌아왔습니다 · 다른 진행은 그대로입니다");
         error = null; return true;
     }
 

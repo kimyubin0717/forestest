@@ -1,0 +1,31 @@
+PASS
+Exactly two save points: fountain and home bed
+House door, bed and wake references connected
+All 272 existing work IDs preserved
+All residents refuse saving
+Door can be focused from the path
+Closed door blocks a real CharacterController
+E interaction starts opening the door
+Open door allows passage into the furnished house
+Door will not close through the player in the doorway
+Fountain is reachable through the interaction ray
+Fountain saves successfully
+Fountain does not skip time
+Distant/unauthorized save requests are rejected
+Bed can be focused from inside the house
+Sleeping blocks movement and input
+Camera lies down at the bed
+Sleep skips night to the next calendar day at 08:00
+Daily market updates exactly once
+Sleep across day seven applies the next season
+Morning checkpoint is written immediately on lying down: 
+Sleep records a safe bedside arrival and all work progress
+Waking restores play and cursor control
+Standing view is restored after sleeping
+Player wakes safely beside the bed
+Saved morning checkpoint can be loaded
+Loading restores next-morning time
+Failed autosave immediately restores play and the original date/time
+Failed autosave rolls back daily prices and random state
+Failed autosave rolls back the season
+Real user checkpoint remains byte-for-byte unchanged

@@ -1,0 +1,356 @@
+{
+  "objects": 140,
+  "buildings": 15,
+  "routes": [
+    [
+      [
+        -75,
+        78
+      ],
+      [
+        0,
+        78
+      ],
+      [
+        90,
+        78
+      ]
+    ],
+    [
+      [
+        -75,
+        78
+      ],
+      [
+        -75,
+        6
+      ],
+      [
+        -75,
+        -50
+      ]
+    ],
+    [
+      [
+        -75,
+        -10
+      ],
+      [
+        -20,
+        -66
+      ],
+      [
+        90,
+        -65
+      ],
+      [
+        165,
+        -45
+      ],
+      [
+        235,
+        -25
+      ]
+    ],
+    [
+      [
+        90,
+        78
+      ],
+      [
+        125,
+        130
+      ],
+      [
+        135,
+        175
+      ],
+      [
+        150,
+        195
+      ],
+      [
+        215,
+        215
+      ],
+      [
+        215,
+        241
+      ]
+    ],
+    [
+      [
+        -75,
+        148
+      ],
+      [
+        -35,
+        180
+      ],
+      [
+        80,
+        190
+      ],
+      [
+        150,
+        195
+      ]
+    ]
+  ],
+  "pads": [
+    [
+      -70,
+      -50,
+      65,
+      47,
+      1
+    ],
+    [
+      90,
+      -65,
+      44,
+      35,
+      1
+    ],
+    [
+      235,
+      -25,
+      43,
+      34,
+      3
+    ],
+    [
+      215,
+      220,
+      52,
+      30,
+      8
+    ]
+  ],
+  "districts": {
+    "village": [
+      -75,
+      1,
+      78
+    ],
+    "forest": [
+      90,
+      1,
+      90
+    ],
+    "mine": [
+      215,
+      8,
+      235
+    ],
+    "farm": [
+      -70,
+      1,
+      -50
+    ],
+    "construction": [
+      90,
+      1,
+      -65
+    ],
+    "excavation": [
+      235,
+      3,
+      -25
+    ]
+  },
+  "material_mapping": {
+    "Grass": {
+      "asset": "leafy_grass",
+      "tint": [
+        1,
+        1,
+        1
+      ]
+    },
+    "GrassLight": {
+      "asset": "leafy_grass",
+      "tint": [
+        1,
+        1,
+        1
+      ]
+    },
+    "GrassDark": {
+      "asset": "leafy_grass",
+      "tint": [
+        1,
+        1,
+        1
+      ]
+    },
+    "Meadow": {
+      "asset": "leafy_grass",
+      "tint": [
+        0.88,
+        0.84,
+        0.62
+      ]
+    },
+    "Road": {
+      "asset": "brown_mud_leaves_01",
+      "tint": [
+        0.92,
+        0.86,
+        0.74
+      ]
+    },
+    "RoadEdge": {
+      "asset": "brown_mud_leaves_01",
+      "tint": [
+        0.7,
+        0.67,
+        0.56
+      ]
+    },
+    "Soil": {
+      "asset": "brown_mud_leaves_01",
+      "tint": [
+        0.72,
+        0.68,
+        0.57
+      ]
+    },
+    "Rock": {
+      "asset": "medieval_blocks_02",
+      "tint": [
+        0.8,
+        0.83,
+        0.81
+      ]
+    },
+    "RockLight": {
+      "asset": "medieval_blocks_02",
+      "tint": [
+        0.93,
+        0.92,
+        0.86
+      ]
+    },
+    "RockDark": {
+      "asset": "medieval_blocks_02",
+      "tint": [
+        0.61,
+        0.65,
+        0.63
+      ]
+    },
+    "Stone": {
+      "asset": "medieval_blocks_02",
+      "tint": [
+        0.85,
+        0.85,
+        0.79
+      ]
+    },
+    "StoneLight": {
+      "asset": "medieval_blocks_02",
+      "tint": [
+        1,
+        1,
+        0.91
+      ]
+    },
+    "WallCream": {
+      "asset": "white_rough_plaster",
+      "tint": [
+        0.96,
+        0.89,
+        0.72
+      ]
+    },
+    "WallSage": {
+      "asset": "white_rough_plaster",
+      "tint": [
+        0.78,
+        0.8,
+        0.67
+      ]
+    },
+    "WallRose": {
+      "asset": "white_rough_plaster",
+      "tint": [
+        0.86,
+        0.72,
+        0.59
+      ]
+    },
+    "WallBlue": {
+      "asset": "white_rough_plaster",
+      "tint": [
+        0.72,
+        0.76,
+        0.72
+      ]
+    },
+    "Timber": {
+      "asset": "medieval_wood",
+      "tint": [
+        0.7,
+        0.64,
+        0.55
+      ]
+    },
+    "TimberLight": {
+      "asset": "medieval_wood",
+      "tint": [
+        0.95,
+        0.85,
+        0.67
+      ]
+    },
+    "RoofTeal": {
+      "asset": "roof_tiles",
+      "tint": [
+        0.64,
+        0.72,
+        0.76
+      ]
+    },
+    "RoofTealLight": {
+      "asset": "roof_tiles",
+      "tint": [
+        0.73,
+        0.79,
+        0.82
+      ]
+    },
+    "RoofClay": {
+      "asset": "roof_tiles",
+      "tint": [
+        0.93,
+        0.72,
+        0.54
+      ]
+    },
+    "RoofClayLight": {
+      "asset": "roof_tiles",
+      "tint": [
+        1,
+        0.82,
+        0.65
+      ]
+    },
+    "RoofMoss": {
+      "asset": "roof_tiles",
+      "tint": [
+        0.72,
+        0.75,
+        0.58
+      ]
+    },
+    "RoofMossLight": {
+      "asset": "roof_tiles",
+      "tint": [
+        0.82,
+        0.84,
+        0.68
+      ]
+    }
+  }
+}

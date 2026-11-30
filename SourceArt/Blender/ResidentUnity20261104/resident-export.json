@@ -1,0 +1,512 @@
+{
+  "residents": [
+    {
+      "number": 1,
+      "name": "이장 나루",
+      "feature": "동그란 안경",
+      "color": "살구",
+      "model": "VR14_01_Naru"
+    },
+    {
+      "number": 2,
+      "name": "석공 단",
+      "feature": "원뿔 코",
+      "color": "하늘색",
+      "model": "VR14_02_Dan"
+    },
+    {
+      "number": 3,
+      "name": "농부 봄",
+      "feature": "고깔모자",
+      "color": "라벤더",
+      "model": "VR14_03_Bom"
+    },
+    {
+      "number": 4,
+      "name": "제빵사 루루",
+      "feature": "요리사 모자",
+      "color": "민트",
+      "model": "VR14_04_Lulu"
+    },
+    {
+      "number": 5,
+      "name": "잡화점 로빈",
+      "feature": "사각 안경",
+      "color": "코랄",
+      "model": "VR14_05_Robin"
+    },
+    {
+      "number": 6,
+      "name": "여관지기 미루",
+      "feature": "늘어진 수면모",
+      "color": "버터색",
+      "model": "VR14_06_Miru"
+    },
+    {
+      "number": 7,
+      "name": "공방장 토토",
+      "feature": "중절모",
+      "color": "청록",
+      "model": "VR14_07_Toto"
+    },
+    {
+      "number": 8,
+      "name": "우체부 피코",
+      "feature": "배달 모자",
+      "color": "분홍",
+      "model": "VR14_08_Pico"
+    },
+    {
+      "number": 9,
+      "name": "어부 모모",
+      "feature": "버킷햇",
+      "color": "아쿠아",
+      "model": "VR14_09_Momo"
+    },
+    {
+      "number": 10,
+      "name": "약초상 새라",
+      "feature": "꽃 머리핀",
+      "color": "피스타치오",
+      "model": "VR14_10_Saera"
+    },
+    {
+      "number": 11,
+      "name": "목수 도리",
+      "feature": "귀 뒤 연필",
+      "color": "데님",
+      "model": "VR14_11_Dori"
+    },
+    {
+      "number": 12,
+      "name": "정원사 초록",
+      "feature": "밀짚모자",
+      "color": "연두",
+      "model": "VR14_12_Chorok"
+    },
+    {
+      "number": 13,
+      "name": "사서 루비",
+      "feature": "반달 안경",
+      "color": "베리",
+      "model": "VR14_13_Ruby"
+    },
+    {
+      "number": 14,
+      "name": "여행자 하늘",
+      "feature": "동그란 코",
+      "color": "크림",
+      "model": "VR14_14_Haneul"
+    }
+  ],
+  "materials": [
+    {
+      "name": "NPC_01_Naru_Body",
+      "color": [
+        0.9399999976158142,
+        0.550000011920929,
+        0.25999999046325684,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6499999761581421
+    },
+    {
+      "name": "RP_WhiteBigWalkEyes",
+      "color": [
+        0.9900000095367432,
+        0.9900000095367432,
+        0.9700000286102295,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.699999988079071
+    },
+    {
+      "name": "RP_WhiteBigWalkPupils",
+      "color": [
+        0.00800000037997961,
+        0.008999999612569809,
+        0.012000000104308128,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7200000286102295
+    },
+    {
+      "name": "NPC_GlassesInk",
+      "color": [
+        0.02500000037252903,
+        0.03500000014901161,
+        0.054999999701976776,
+        1.0
+      ],
+      "metallic": 0.44999998807907104,
+      "roughness": 0.2800000011920929
+    },
+    {
+      "name": "NPC_02_Dan_Body",
+      "color": [
+        0.18000000715255737,
+        0.49000000953674316,
+        0.800000011920929,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6499999761581421
+    },
+    {
+      "name": "NPC_AccessoryGold",
+      "color": [
+        0.9200000166893005,
+        0.5899999737739563,
+        0.11999999731779099,
+        1.0
+      ],
+      "metallic": 0.20000000298023224,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "NPC_03_Bom_Body",
+      "color": [
+        0.4699999988079071,
+        0.28999999165534973,
+        0.7400000095367432,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6499999761581421
+    },
+    {
+      "name": "NPC_AccessoryIvory",
+      "color": [
+        0.9599999785423279,
+        0.8999999761581421,
+        0.6800000071525574,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6499999761581421
+    },
+    {
+      "name": "V14_04_Body",
+      "color": [
+        0.10000000149011612,
+        0.5699999928474426,
+        0.4300000071525574,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6499999761581421
+    },
+    {
+      "name": "RP_WhiteBigWalkEyes.001",
+      "color": [
+        0.9900000095367432,
+        0.9900000095367432,
+        0.9700000286102295,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.699999988079071
+    },
+    {
+      "name": "RP_WhiteBigWalkPupils.001",
+      "color": [
+        0.00800000037997961,
+        0.008999999612569809,
+        0.012000000104308128,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7200000286102295
+    },
+    {
+      "name": "V14_Ivory",
+      "color": [
+        0.9599999785423279,
+        0.9100000262260437,
+        0.7200000286102295,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6499999761581421
+    },
+    {
+      "name": "V14_05_Body",
+      "color": [
+        0.8399999737739563,
+        0.27000001072883606,
+        0.1899999976158142,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6499999761581421
+    },
+    {
+      "name": "V14_DarkFrame",
+      "color": [
+        0.02500000037252903,
+        0.03500000014901161,
+        0.054999999701976776,
+        1.0
+      ],
+      "metallic": 0.4000000059604645,
+      "roughness": 0.2800000011920929
+    },
+    {
+      "name": "V14_06_Body",
+      "color": [
+        0.9100000262260437,
+        0.699999988079071,
+        0.23999999463558197,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6499999761581421
+    },
+    {
+      "name": "V14_NavyCloth",
+      "color": [
+        0.07500000298023224,
+        0.12999999523162842,
+        0.25,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8500000238418579
+    },
+    {
+      "name": "V14_07_Body",
+      "color": [
+        0.054999999701976776,
+        0.36000001430511475,
+        0.38999998569488525,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6499999761581421
+    },
+    {
+      "name": "V14_CocoaFelt",
+      "color": [
+        0.25,
+        0.12999999523162842,
+        0.08500000089406967,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8500000238418579
+    },
+    {
+      "name": "V14_08_Body",
+      "color": [
+        0.8799999952316284,
+        0.3799999952316284,
+        0.5199999809265137,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6499999761581421
+    },
+    {
+      "name": "V14_Gold",
+      "color": [
+        0.8600000143051147,
+        0.550000011920929,
+        0.15000000596046448,
+        1.0
+      ],
+      "metallic": 0.20000000298023224,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "V14_09_Body",
+      "color": [
+        0.1599999964237213,
+        0.6600000262260437,
+        0.6800000071525574,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6499999761581421
+    },
+    {
+      "name": "V14_10_Body",
+      "color": [
+        0.4300000071525574,
+        0.6200000047683716,
+        0.28999999165534973,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6499999761581421
+    },
+    {
+      "name": "V14_FlowerPink",
+      "color": [
+        0.9399999976158142,
+        0.25,
+        0.4099999964237213,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6499999761581421
+    },
+    {
+      "name": "V14_11_Body",
+      "color": [
+        0.12999999523162842,
+        0.28999999165534973,
+        0.5299999713897705,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6499999761581421
+    },
+    {
+      "name": "V14_Red",
+      "color": [
+        0.7200000286102295,
+        0.11999999731779099,
+        0.07000000029802322,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6000000238418579
+    },
+    {
+      "name": "V14_12_Body",
+      "color": [
+        0.6100000143051147,
+        0.7599999904632568,
+        0.23999999463558197,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6499999761581421
+    },
+    {
+      "name": "V14_Straw",
+      "color": [
+        0.75,
+        0.49000000953674316,
+        0.1899999976158142,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8500000238418579
+    },
+    {
+      "name": "V14_13_Body",
+      "color": [
+        0.5899999737739563,
+        0.20000000298023224,
+        0.3799999952316284,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6499999761581421
+    },
+    {
+      "name": "V14_14_Body",
+      "color": [
+        0.8899999856948853,
+        0.8199999928474426,
+        0.6100000143051147,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6499999761581421
+    }
+  ],
+  "checks": [
+    {
+      "model": "VR14_01_Naru",
+      "meshes": 22,
+      "walk_pivots": 4,
+      "head_pivot": true
+    },
+    {
+      "model": "VR14_02_Dan",
+      "meshes": 16,
+      "walk_pivots": 4,
+      "head_pivot": true
+    },
+    {
+      "model": "VR14_03_Bom",
+      "meshes": 20,
+      "walk_pivots": 4,
+      "head_pivot": true
+    },
+    {
+      "model": "VR14_04_Lulu",
+      "meshes": 23,
+      "walk_pivots": 4,
+      "head_pivot": true
+    },
+    {
+      "model": "VR14_05_Robin",
+      "meshes": 22,
+      "walk_pivots": 4,
+      "head_pivot": true
+    },
+    {
+      "model": "VR14_06_Miru",
+      "meshes": 20,
+      "walk_pivots": 4,
+      "head_pivot": true
+    },
+    {
+      "model": "VR14_07_Toto",
+      "meshes": 20,
+      "walk_pivots": 4,
+      "head_pivot": true
+    },
+    {
+      "model": "VR14_08_Pico",
+      "meshes": 20,
+      "walk_pivots": 4,
+      "head_pivot": true
+    },
+    {
+      "model": "VR14_09_Momo",
+      "meshes": 20,
+      "walk_pivots": 4,
+      "head_pivot": true
+    },
+    {
+      "model": "VR14_10_Saera",
+      "meshes": 24,
+      "walk_pivots": 4,
+      "head_pivot": true
+    },
+    {
+      "model": "VR14_11_Dori",
+      "meshes": 20,
+      "walk_pivots": 4,
+      "head_pivot": true
+    },
+    {
+      "model": "VR14_12_Chorok",
+      "meshes": 20,
+      "walk_pivots": 4,
+      "head_pivot": true
+    },
+    {
+      "model": "VR14_13_Ruby",
+      "meshes": 22,
+      "walk_pivots": 4,
+      "head_pivot": true
+    },
+    {
+      "model": "VR14_14_Haneul",
+      "meshes": 16,
+      "walk_pivots": 4,
+      "head_pivot": true
+    }
+  ],
+  "preview_source_hash": "fb9784007e77a9a2bcd50361fde63f4df2888620abaadb87ce05d696b54e897c",
+  "source_preserved": true,
+  "walking": "Independent joint pivots; NPC-only lowered-arm rest pose"
+}

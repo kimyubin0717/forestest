@@ -1,0 +1,23 @@
+{
+  "success": true,
+  "replacedModels": [
+    "RM_CavernShell",
+    "RM_CavernRoof",
+    "RM_MineTimbers",
+    "SM14_SlopeEntry_12m",
+    "SM14_SlopeDarkRock_12m",
+    "SM14_SlopeDeep_12m",
+    "MG14_BendLeft_90",
+    "MG14_BendRight_90",
+    "MG14_PassingBay_12m",
+    "MG14_TruthRoom_Open"
+  ],
+  "replacedSceneVisuals": 14,
+  "oreOwners": 20,
+  "workIds": 272,
+  "cellIds": 52,
+  "routePoints": 54,
+  "guidsPreserved": 20,
+  "voxelConfigurationPreserved": true,
+  "sceneSaved": "Assets/Scenes/Gameplay/ForestPlayground.unity"
+}

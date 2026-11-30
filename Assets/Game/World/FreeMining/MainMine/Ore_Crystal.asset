@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ForestVoxelOreDefinition
   oreId: Crystal
   displayName: "\uC218\uC815"
-  prefab: {fileID: 8761681081596833791, guid: 5a11c284ff968d8479663de74c62798a, type: 3}
-  probability: 0.08
-  depthRange: {x: 8, y: 30}
+  prefab: {fileID: 919132149155446097, guid: 0db3cd7a434375943a08602d2f257899, type: 3}
+  probability: 0.1456
+  depthRange: {x: 8, y: 60}
   scaleRange: {x: 0.35, y: 0.6}
   yawRange: {x: 0, y: 360}
   durability: 3

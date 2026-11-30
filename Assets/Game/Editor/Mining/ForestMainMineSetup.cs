@@ -17,7 +17,7 @@ public static class ForestMainMineSetup
         const string folder="Assets/Game/World/FreeMining/MainMine";Directory.CreateDirectory(folder);
         var material=AssetDatabase.LoadAssetAtPath<Material>(folder+"/DepthSoil.mat");
         if(material==null){material=new Material(world.soil);AssetDatabase.CreateAsset(material,folder+"/DepthSoil.mat");}
-        material.shader=Shader.Find("Forest/Continuous Ground");material.SetColor("_BaseColor",new Color(.52f,.34f,.2f));material.SetColor("_DeepColor",new Color(.11f,.09f,.075f));material.SetFloat("_SurfaceY",mine.entrance.position.y);material.SetFloat("_DepthRange",23);world.soil=world.rock=material;EditorUtility.SetDirty(material);
+        material.shader=Shader.Find("Forest/Continuous Ground");material.SetColor("_BaseColor",new Color(.52f,.34f,.2f));material.SetColor("_DeepColor",new Color(.11f,.09f,.075f));material.SetFloat("_SurfaceY",mine.entrance.position.y);material.SetFloat("_DepthRange",46);world.soil=world.rock=material;EditorUtility.SetDirty(material);
         for(int i=0;i<world.oreTypes.Length;i++)
         {
             var definition=world.oreTypes[i];string path=folder+"/Ore_"+definition.oreId+".asset";var asset=AssetDatabase.LoadAssetAtPath<ForestVoxelOreDefinition>(path);

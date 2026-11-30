@@ -1,0 +1,297 @@
+[
+  {
+    "models": [
+      "RM_CavernShell",
+      "RM_CavernRoof",
+      "RM_MineTimbers"
+    ],
+    "report": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "COL_RM_RoundedWalls: ~98.82% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+        "COL_RM_EntryWalls: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+        "COL_RM_AttachedRockFaces: ~87.24% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+        "COL_RM_AttachedRockFaces: 16 n-gons",
+        "COL_RM_ContinuousFloor: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+        "COL_RM_VaultAndPassageRoof: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+        "RM_TimberFrames: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+        "RM_IronFootings: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+        "RM_Lanterns: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+        "hidden back-to-back faces: COL_RM_RoundedWalls<->COL_RM_EntryWalls (8 pairs) - delete to save tris",
+        "hidden back-to-back faces: COL_RM_EntryWalls<->COL_RM_ContinuousFloor (6 pairs) - delete to save tris",
+        "hidden back-to-back faces: COL_RM_EntryWalls<->COL_RM_VaultAndPassageRoof (5 pairs) - delete to save tris",
+        "hidden back-to-back faces: COL_RM_RoundedWalls<->COL_RM_ContinuousFloor (1 pairs) - delete to save tris",
+        "asset lowest point z=-0.8609 (not resting on ground plane z=0)"
+      ],
+      "ground_z": -0.8609,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [
+        {
+          "where": "COL_RM_RoundedWalls<->COL_RM_EntryWalls",
+          "tri_pairs": 8
+        },
+        {
+          "where": "COL_RM_EntryWalls<->COL_RM_ContinuousFloor",
+          "tri_pairs": 6
+        },
+        {
+          "where": "COL_RM_EntryWalls<->COL_RM_VaultAndPassageRoof",
+          "tri_pairs": 5
+        },
+        {
+          "where": "COL_RM_RoundedWalls<->COL_RM_ContinuousFloor",
+          "tri_pairs": 1
+        }
+      ],
+      "enclosed": [],
+      "objects": {
+        "COL_RM_RoundedWalls": {
+          "verts": 396,
+          "faces": 392,
+          "tris": 784,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 2,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 4,
+          "uv_maps": 1,
+          "uv_oob_pct": 95.66,
+          "uv_zero_area_faces": 0,
+          "uv_overlap_pct": 98.82,
+          "uv_coverage_pct": 100.0
+        },
+        "COL_RM_EntryWalls": {
+          "verts": 8,
+          "faces": 6,
+          "tris": 12,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 1,
+          "uv_maps": 1,
+          "uv_oob_pct": 100.0,
+          "uv_zero_area_faces": 0,
+          "uv_overlap_pct": 100.0,
+          "uv_coverage_pct": 100.0
+        },
+        "COL_RM_AttachedRockFaces": {
+          "verts": 3156,
+          "faces": 3276,
+          "tris": 6192,
+          "ngons": 16,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 30,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 1,
+          "uv_maps": 1,
+          "uv_oob_pct": 97.27,
+          "uv_zero_area_faces": 0,
+          "uv_overlap_pct": 87.24,
+          "uv_coverage_pct": 9.9
+        },
+        "COL_RM_ContinuousFloor": {
+          "verts": 48,
+          "faces": 48,
+          "tris": 96,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 1,
+          "uv_maps": 1,
+          "uv_oob_pct": 96.88,
+          "uv_zero_area_faces": 0,
+          "uv_overlap_pct": 100.0,
+          "uv_coverage_pct": 46.5
+        },
+        "COL_RM_VaultAndPassageRoof": {
+          "verts": 330,
+          "faces": 328,
+          "tris": 656,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 1,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 4,
+          "uv_maps": 1,
+          "uv_oob_pct": 96.8,
+          "uv_zero_area_faces": 0,
+          "uv_overlap_pct": 100.0,
+          "uv_coverage_pct": 100.0
+        },
+        "RM_TimberFrames": {
+          "verts": 1260,
+          "faces": 1314,
+          "tris": 2484,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 9,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 1,
+          "uv_maps": 1,
+          "uv_oob_pct": 97.98,
+          "uv_zero_area_faces": 0,
+          "uv_overlap_pct": 100.0,
+          "uv_coverage_pct": 19.2
+        },
+        "RM_IronFootings": {
+          "verts": 4032,
+          "faces": 3888,
+          "tris": 7776,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 72,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 2,
+          "uv_maps": 1,
+          "uv_oob_pct": 96.99,
+          "uv_zero_area_faces": 0,
+          "uv_overlap_pct": 100.0,
+          "uv_coverage_pct": 1.8
+        },
+        "RM_Lanterns": {
+          "verts": 4824,
+          "faces": 4842,
+          "tris": 9576,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 18,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 2,
+          "uv_maps": 1,
+          "uv_oob_pct": 97.18,
+          "uv_zero_area_faces": 0,
+          "uv_overlap_pct": 100.0,
+          "uv_coverage_pct": 0.6
+        },
+        "RM_LongitudinalRunners": {
+          "verts": 3584,
+          "faces": 3456,
+          "tris": 6912,
+          "ngons": 0,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "wire_edges": 0,
+          "loose_verts": 0,
+          "degenerate_faces": 0,
+          "zero_length_edges": 0,
+          "inconsistent_normals_edges": 0,
+          "duplicate_verts": 0,
+          "islands": 64,
+          "inside_out_islands": 0,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "materials": 1,
+          "uv_maps": 1,
+          "uv_oob_pct": 100.0,
+          "uv_zero_area_faces": 0,
+          "uv_overlap_pct": 0.0,
+          "uv_coverage_pct": 0.0
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "success": true,
+  "missingMeshesOrMaterials": 0,
+  "transitionMeshes": [
+    {
+      "path": "Assets/Game/World/SlopedMine/SurfaceTransition/SM14_SlopeDarkRock_12m_Lanterns.asset",
+      "triangles": 3192,
+      "closed": true
+    },
+    {
+      "path": "Assets/Game/World/SlopedMine/SurfaceTransition/SM14_SlopeDarkRock_12m_LongitudinalRunners.asset",
+      "triangles": 432,
+      "closed": true
+    },
+    {
+      "path": "Assets/Game/World/SlopedMine/SurfaceTransition/SM14_SlopeDarkRock_12m_TimberFrames.asset",
+      "triangles": 276,
+      "closed": true
+    }
+  ],
+  "compiling": false,
+  "scene": "Assets/Scenes/Gameplay/ForestPlayground.unity"
+}
