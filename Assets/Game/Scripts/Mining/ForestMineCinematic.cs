@@ -31,8 +31,15 @@ public static class ForestMineCinematic
         // A warm fill light rides with the camera so the soil walls read in the dark (only during the film).
         var fill = new GameObject("Film fill light").AddComponent<Light>(); fill.transform.SetParent(go.transform, false); fill.transform.localPosition = new Vector3(0, .5f, 0);
         fill.type = LightType.Point; fill.range = 30f; fill.intensity = 9f; fill.color = new Color(1f, .82f, .62f); fill.shadows = LightShadows.None;
-        if (player != null) player.enabled = false;   // one camera renders; the listener stays on the player
+        // Keep the real view visible while the excavation geometry is prepared.
+        film.enabled = false;
         return film;
+    }
+    public static void ShowFilm()
+    {
+        if (film == null) return;
+        if (player != null) player.enabled = false;
+        film.enabled = true;
     }
     /// <summary>Back to the player's camera while the bars and the fade are still on screen.</summary>
     public static void ReturnToPlayer()
@@ -54,8 +61,9 @@ public static class ForestMineCinematic
     public static string DebugCaptureFolder;
     public static void DebugCapture(string name)
     {
-        if (string.IsNullOrEmpty(DebugCaptureFolder) || film == null) return;
-        var rt = new RenderTexture(640, 292, 24); var old = film.targetTexture; film.targetTexture = rt; film.Render();
+        var camera = film != null && film.enabled ? film : player;
+        if (string.IsNullOrEmpty(DebugCaptureFolder) || camera == null) return;
+        var rt = new RenderTexture(640, 292, 24); var old = camera.targetTexture; camera.targetTexture = rt; camera.Render();
         var prev = RenderTexture.active; RenderTexture.active = rt;
         var tex = new Texture2D(640, 292, TextureFormat.RGB24, false); tex.ReadPixels(new Rect(0, 0, 640, 292), 0, 0); tex.Apply();
         // the film bars and caption are drawn by the UI, so add the bars here for an honest frame
@@ -63,7 +71,7 @@ public static class ForestMineCinematic
         if (bar > 0) { tex.SetPixels(0, 0, 640, bar, black); tex.SetPixels(0, 292 - bar, 640, bar, black); tex.Apply(); }
         System.IO.Directory.CreateDirectory(DebugCaptureFolder);
         System.IO.File.WriteAllBytes(System.IO.Path.Combine(DebugCaptureFolder, name + ".png"), tex.EncodeToPNG());
-        RenderTexture.active = prev; film.targetTexture = old; Object.Destroy(tex); Object.Destroy(rt);
+        RenderTexture.active = prev; camera.targetTexture = old; Object.Destroy(tex); Object.Destroy(rt);
     }
 #endif
     /// <summary>Soil above this height is gone; the finished cavern below it is still hidden under the soil plane.</summary>

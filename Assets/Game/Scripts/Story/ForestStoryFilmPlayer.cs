@@ -29,6 +29,12 @@ public sealed partial class ForestOpeningConversation
     private int currentIndex;
     private float entered, endFade = -1;
     private Light fill;
+    private ForestDoor openingDoor;
+    private bool openingDoorEnabled;
+    private Quaternion openingDoorRotation, openingArmRotation;
+    private Transform openingArm;
+    private Vector3 openingDoorCenter, openingDoorOutward;
+    private GameObject openingEmotion;
     private readonly System.Collections.Generic.Dictionary<ForestVoxelWorld, Transform> filmObservers = new System.Collections.Generic.Dictionary<ForestVoxelWorld, Transform>();
     private readonly System.Collections.Generic.Dictionary<ForestStoryShot, Matrix4x4> frames = new System.Collections.Generic.Dictionary<ForestStoryShot, Matrix4x4>();
     private void StartFilm(string id)
@@ -42,6 +48,25 @@ public sealed partial class ForestOpeningConversation
         timeline = Resources.Load<TimelineAsset>("Story/Films/" + id);
         if (timeline == null) return;
         FilmId = id; clock = 0; entered = Time.unscaledTime; endFade = -1;
+        if (id == "Opening" && elder != null && elderMark != null)
+        {
+            openingDoor = FindObjectsByType<ForestDoor>(FindObjectsSortMode.None)
+                .Where(d => d.hinge != null).OrderBy(d => Vector3.Distance(d.hinge.position, elderMark.position)).FirstOrDefault();
+            if (openingDoor != null)
+            {
+                openingDoorEnabled = openingDoor.enabled;
+                openingDoorRotation = openingDoor.hinge.transform.localRotation;
+                var bounds = openingDoor.leaf.bounds;
+                openingDoorCenter = bounds.center;
+                Vector3 side = bounds.center - elderMark.position;
+                openingDoorOutward = bounds.extents.x > bounds.extents.z
+                    ? new Vector3(0, 0, side.z >= 0 ? 1 : -1)
+                    : new Vector3(side.x >= 0 ? 1 : -1, 0, 0);
+                openingDoor.enabled = false;
+            }
+            openingArm = elder.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name.EndsWith("_RightArm"));
+            if (openingArm != null) openingArmRotation = openingArm.localRotation;
+        }
         AutoAdvance = false; CaptureMode = false; FilmPaused = settings = WaitingForReader = false;
         currentShot = null; currentIndex = 0; frames.Clear();
         var camera = game.tool.viewCamera;
@@ -50,7 +75,7 @@ public sealed partial class ForestOpeningConversation
         startEye = parent != null ? parent.TransformPoint(cameraPosition) : cameraPosition;
         startEyeRotation = parent != null ? parent.rotation * cameraRotation : cameraRotation;
         savedViewEnabled = game.view.enabled; game.view.enabled = false;
-        foreach (var r in game.view.worldBody) if (r != null) r.shadowCastingMode = ShadowCastingMode.ShadowsOnly;
+        foreach (var r in game.view.worldBody) if (r != null) r.shadowCastingMode = id == "Opening" ? ShadowCastingMode.On : ShadowCastingMode.ShadowsOnly;
         foreach (var r in camera.GetComponentsInChildren<Renderer>(true)) if (!hidden.ContainsKey(r)) Hide(r);
         foreach (var label in FindObjectsByType<TextMesh>(FindObjectsSortMode.None)) Hide(label.GetComponent<Renderer>());
         foreach (var marker in FindObjectsByType<ForestNpcQuestMarker>(FindObjectsSortMode.None)) foreach (var r in marker.GetComponentsInChildren<Renderer>()) Hide(r);
@@ -93,15 +118,65 @@ public sealed partial class ForestOpeningConversation
     {
         if (!IsFilm || shot == null) return;
         currentShot = shot;
+        if (FilmId == "Opening") StageOpening(shot, progress);
         float p = ForestAccessibility.ReducedMotion ? (shot.anchor == ForestStoryShot.Anchor.StartView ? 1f : .5f) : Mathf.SmoothStep(0, 1, Mathf.Clamp01(progress));
         Vector3 eye, target;
         if (shot.anchor == ForestStoryShot.Anchor.StartView)
-        { if(FilmId=="Opening"&&elder!=null)elder.transform.SetPositionAndRotation(elderPosition,elderRotation);
-            eye = startEye + startEyeRotation * Vector3.Lerp(shot.from, shot.to, p); target = startEye + startEyeRotation * shot.look; }
+        { eye = startEye + startEyeRotation * Vector3.Lerp(shot.from, shot.to, p); target = startEye + startEyeRotation * shot.look; }
         else
         { var frame = frames[shot]; eye = frame.MultiplyPoint3x4(Vector3.Lerp(shot.from, shot.to, p)); target = frame.MultiplyPoint3x4(shot.look); }
         var cam = game.tool.viewCamera;
         cam.transform.SetPositionAndRotation(eye, Quaternion.LookRotation(target - eye)); cam.fieldOfView = shot.fieldOfView;
+    }
+    private void StageOpening(ForestStoryShot shot, float progress)
+    {
+        if (elder == null || elderMark == null || openingDoor == null) return;
+        float p = Mathf.SmoothStep(0, 1, Mathf.Clamp01(progress));
+        Vector3 inside = elderMark.position;
+        Vector3 outward = openingDoorOutward;
+        Vector3 outside = openingDoorCenter + outward * .65f;
+        outside.y = GroundHeight(outside, inside.y);
+        inside.y = GroundHeight(inside, inside.y);
+        float entry = shot.textIndex < 1 ? 0 : shot.textIndex == 1 ? Mathf.Clamp01((p - .55f) / .45f) : 1;
+        elder.transform.position = Vector3.Lerp(outside, inside, entry);
+        Vector3 facing = shot.textIndex < 1 ? -outward : game.player.transform.position - elder.transform.position;
+        facing.y = 0;
+        if (facing.sqrMagnitude > .001f) elder.transform.rotation = Quaternion.LookRotation(facing);
+        if (entry > .5f && game.player != null)
+        {
+            Vector3 towardElder = elder.transform.position - game.player.transform.position;
+            towardElder.y = 0;
+            if (towardElder.sqrMagnitude > .001f) game.player.transform.rotation = Quaternion.LookRotation(towardElder);
+        }
+        if (openingEmotion == null)
+        {
+            openingEmotion = new GameObject("Opening conversation sparkle");
+            openingEmotion.transform.SetParent(elder.transform, false);
+            openingEmotion.transform.localPosition = new Vector3(0, 2.55f, 0);
+            var light = openingEmotion.AddComponent<Light>();
+            light.type = LightType.Point; light.color = new Color(1f, .76f, .36f); light.range = 2f; light.intensity = .35f;
+        }
+        openingEmotion.SetActive(shot.textIndex == 3 || shot.textIndex == 6);
+        float open = shot.textIndex < 1 ? 0 : shot.textIndex == 1 ? Mathf.Clamp01(p / .55f) : 1;
+        Transform doorTransform = openingDoor.hinge.transform;
+        doorTransform.rotation = Quaternion.AngleAxis(-90f * open, Vector3.up) * doorTransform.parent.rotation * openingDoorRotation;
+        if (openingArm != null)
+        {
+            float knock = shot.textIndex == 0 ? Mathf.Sin(p * Mathf.PI) * (35f + 10f * Mathf.Sin(p * Mathf.PI * 6f)) : 0;
+            openingArm.localRotation = openingArmRotation * Quaternion.Euler(-knock, 0, 0);
+        }
+    }
+    private float GroundHeight(Vector3 position, float fallback)
+    {
+        float best = float.NegativeInfinity;
+        foreach (var hit in Physics.RaycastAll(new Vector3(position.x, fallback + 2f, position.z), Vector3.down, 4f))
+        {
+            if (hit.normal.y < .6f || hit.point.y > fallback + .3f || hit.collider.transform.IsChildOf(elder.transform)) continue;
+            if (game.player != null && hit.collider.transform.IsChildOf(game.player.transform)) continue;
+            best = Mathf.Max(best, hit.point.y);
+        }
+        float bottom = elderController != null ? elderController.center.y - elderController.height * .5f : 0;
+        return float.IsNegativeInfinity(best) ? fallback : best - bottom;
     }
     private void LateUpdate()
     {
@@ -144,6 +219,9 @@ public sealed partial class ForestOpeningConversation
         IsFilm = false; FilmPaused = settings = WaitingForReader = false;
         if (director != null) { director.Stop();if(timeline!=null)foreach(var track in timeline.GetOutputTracks())director.ClearGenericBinding(track);director.playableAsset=null;director.time=0; }
         if (fill != null) { Destroy(fill.gameObject); fill = null; }
+        if (openingEmotion != null) { Destroy(openingEmotion); openingEmotion = null; }
+        if (openingArm != null) { openingArm.localRotation = openingArmRotation; openingArm = null; }
+        if (openingDoor != null) { openingDoor.hinge.transform.localRotation = openingDoorRotation; openingDoor.enabled = openingDoorEnabled; openingDoor = null; }
         if (game != null && game.view != null) { game.view.enabled = savedViewEnabled; game.view.pitch = savedPitch; }
         if(game!=null&&game.player!=null)game.player.transform.rotation = playerRotation; frames.Clear(); currentShot = null; timeline = null;
         foreach(var pair in filmObservers)if(pair.Key!=null)pair.Key.observer=pair.Value;filmObservers.Clear();
@@ -168,20 +246,21 @@ public sealed partial class ForestOpeningConversation
             if(ui.Button(305,270,350,36,"설정 · 소리와 화면 움직임"))settings=true;
             if(ui.Button(305,315,350,36,"연출 건너뛰기"))SkipFilm(); return;
         }
+        if (FilmCaption.Length > 0 || !CaptureMode)
+            ui.Card(new Rect(24, ForestMenuUI.DialogueTop, 912, 524 - ForestMenuUI.DialogueTop));
         if (currentShot != null && FilmCaption.Length > 0)
         {
             string speaker; string text = ForestDialogueReader.Content(FilmCaption,out speaker);
-            ui.Panel(new Rect(82,382,796,115),new Color(.035f,.045f,.038f,.9f));
-            if(speaker.Length>0)ui.Text(106,390,740,26,speaker=="나루"?"나루 · 마을 이장":speaker,ui.Label(17,new Color(.87f,.76f,.5f)));
-            var style=new GUIStyle(ui.Label(21,new Color(.98f,.96f,.9f)));style.wordWrap=true;
+            if(speaker.Length>0)ui.Text(48,364,740,26,speaker=="나루"?"나루 · 마을 이장":speaker,ui.Label(21,ui.Gold));
+            var style=new GUIStyle(ui.Label(20,ui.White));style.wordWrap=true;
             if(text.Contains("ENDING ")){style.fontSize=28;style.alignment=TextAnchor.MiddleCenter;style.font=ui.Serif;}
             ui.reader.Begin("film:"+FilmId+":"+currentIndex,text);
-            ui.Text(106,speaker.Length>0?421:401,748,speaker.Length>0?68:88,CaptureMode?text:ui.reader.Visible,style);
+            ui.Text(48,speaker.Length>0?405:383,864,speaker.Length>0?64:86,CaptureMode?text:ui.reader.Visible,style);
         }
         if (!CaptureMode)
         {
-            if(ui.Button(32,510,180,28,"일시정지 · Esc"))ToggleFilmPause();
-            if(ui.Button(734,510,194,28,!ui.reader.Complete?"모두 보기 · Enter":"다음 장면 · Enter")&&ui.reader.Advance())AdvanceFilm();
+            if(ui.Button(48,476,180,34,"일시정지 · Esc"))ToggleFilmPause();
+            if(ui.Button(718,476,194,34,!ui.reader.Complete?"모두 보기 · Enter":"다음 장면 · Enter",true,true)&&ui.reader.Advance())AdvanceFilm();
             if(ui.reader.NextKey()&&ui.reader.Advance())AdvanceFilm();
         }
         float fade = ForestGameUI.Loading ? 0 : Mathf.Clamp01(1-(Time.unscaledTime-entered)/.45f);

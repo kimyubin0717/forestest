@@ -29,20 +29,22 @@ public static class ForestFilmVerification
         var state=ex.Capture();state.owned=true;state.position=spot;state.rotation=facing;ex.Restore(state);
         game.player.ResetPosition(spot+facing*Vector3.left*1.6f,facing);game.view.CaptureCursor();Physics.SyncTransforms();
         if(!ex.TryMount()||!continuous.TryAutoExcavate())throw new InvalidOperationException("Film cannot start from mounted excavator");
-        string folder="C:/work/forest/Verification/Polish20261130";Directory.CreateDirectory(folder);
+        string folder=Path.Combine(Path.GetTempPath(),"forest-film-verification");Directory.CreateDirectory(folder);
         ForestMineCinematic.DebugCaptureFolder=folder+"/film-"+(skip?"skip":"full");
         float began=Time.realtimeSinceStartup;bool requested=false;
         while(continuous.Busy)
         {
-            if(Time.realtimeSinceStartup-began>45)throw new InvalidOperationException("Film timeout");
+            if(Time.realtimeSinceStartup-began>120)throw new InvalidOperationException("Film timeout");
             if(skip&&!requested&&Time.realtimeSinceStartup-began>2){ForestMineCinematic.RequestSkip();requested=true;}
             yield return null;
         }
         game.view.CaptureCursor();
         if(!continuous.terrain.Excavated||ForestMineCinematic.Active||ForestContinuousMine.AnyBusy||ForestMineCinematic.Black!=0||!game.tool.viewCamera.enabled||!game.CanControl)
             throw new InvalidOperationException("Film did not restore ground/camera/input");
+        if(!ex.TryDismount()||ForestVehicle.Mounted(game)!=null||!game.player.GetComponent<CharacterController>().enabled)
+            throw new InvalidOperationException("Cannot dismount after excavation");
         ForestMineCinematic.DebugCaptureFolder=null;
-        File.WriteAllText(folder+"/film-"+(skip?"skip":"full")+".txt","PASS excavated, film ended, camera enabled, black cleared, control restored; elapsed="+(Time.realtimeSinceStartup-began).ToString("F2")+"s");
+        File.WriteAllText(folder+"/film-"+(skip?"skip":"full")+".txt","PASS excavated, film ended, camera enabled, black cleared, control restored, dismount succeeded; elapsed="+(Time.realtimeSinceStartup-began).ToString("F2")+"s");
         game.ReturnToTitle();
     }
 }

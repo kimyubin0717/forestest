@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa9fc265fa19e844ab60751e2220224c, type: 3}
   m_Name: ForestStoryShot
   m_EditorClassIdentifier: Assembly-CSharp::ForestStoryShot
-  anchor: 1
-  from: {x: 0.8, y: 1.68, z: 3.25}
-  to: {x: 0.65, y: 1.68, z: 3.05}
-  look: {x: 0, y: 1.5, z: 0}
-  fieldOfView: 52
+  anchor: 0
+  from: {x: 3.3, y: 3.05, z: -98.55}
+  to: {x: 3.3, y: 3.05, z: -98.55}
+  look: {x: 0.35, y: 2.25, z: -96.8}
+  fieldOfView: 58
   textSource: Opening
   textIndex: 3
   caption: 
@@ -33,11 +33,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa9fc265fa19e844ab60751e2220224c, type: 3}
   m_Name: ForestStoryShot
   m_EditorClassIdentifier: Assembly-CSharp::ForestStoryShot
-  anchor: 1
-  from: {x: 0.65, y: 1.68, z: 3.05}
-  to: {x: 0.59, y: 1.68, z: 2.99}
-  look: {x: 0, y: 1.5, z: 0}
-  fieldOfView: 52
+  anchor: 0
+  from: {x: 3.3, y: 3.05, z: -98.55}
+  to: {x: 3.3, y: 3.05, z: -98.55}
+  look: {x: 0.35, y: 2.25, z: -96.8}
+  fieldOfView: 58
   textSource: Opening
   textIndex: 4
   caption: 
@@ -55,10 +55,10 @@ MonoBehaviour:
   m_Name: ForestStoryShot
   m_EditorClassIdentifier: Assembly-CSharp::ForestStoryShot
   anchor: 0
-  from: {x: 3, y: 3.6, z: -90.8}
-  to: {x: 2.6, y: 3.5, z: -91.4}
-  look: {x: 1, y: 2.6, z: -95.7}
-  fieldOfView: 50
+  from: {x: 3.1, y: 2.65, z: -92.9}
+  to: {x: 3.1, y: 2.65, z: -92.9}
+  look: {x: 0.65, y: 2.15, z: -95.6}
+  fieldOfView: 55
   textSource: Opening
   textIndex: 0
   caption: 
@@ -76,9 +76,9 @@ MonoBehaviour:
   m_Name: ForestStoryShot
   m_EditorClassIdentifier: Assembly-CSharp::ForestStoryShot
   anchor: 0
-  from: {x: 2.8, y: 2.8, z: -97.7}
-  to: {x: 2.6, y: 2.8, z: -97.8}
-  look: {x: -1, y: 2.1, z: -100.4}
+  from: {x: 3.3, y: 3.05, z: -98.55}
+  to: {x: 3.3, y: 3.05, z: -98.55}
+  look: {x: 0.35, y: 2.25, z: -96.8}
   fieldOfView: 58
   textSource: Opening
   textIndex: 2
@@ -96,11 +96,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa9fc265fa19e844ab60751e2220224c, type: 3}
   m_Name: ForestStoryShot
   m_EditorClassIdentifier: Assembly-CSharp::ForestStoryShot
-  anchor: 5
-  from: {x: 0.15, y: 0.04, z: -0.12}
-  to: {x: 0, y: 0, z: 0}
-  look: {x: 0, y: 0, z: 12}
-  fieldOfView: 70
+  anchor: 0
+  from: {x: 3.3, y: 3.05, z: -98.55}
+  to: {x: 3.3, y: 3.05, z: -98.55}
+  look: {x: 0.35, y: 2.25, z: -96.8}
+  fieldOfView: 58
   textSource: Opening
   textIndex: 8
   caption: 
@@ -138,11 +138,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa9fc265fa19e844ab60751e2220224c, type: 3}
   m_Name: ForestStoryShot
   m_EditorClassIdentifier: Assembly-CSharp::ForestStoryShot
-  anchor: 1
-  from: {x: 0.9, y: 1.65, z: 3.1}
-  to: {x: 0.75, y: 1.65, z: 2.9}
-  look: {x: 0, y: 1.45, z: 0}
-  fieldOfView: 52
+  anchor: 0
+  from: {x: 3.3, y: 3.05, z: -98.55}
+  to: {x: 3.3, y: 3.05, z: -98.55}
+  look: {x: 0.35, y: 2.25, z: -96.8}
+  fieldOfView: 58
   textSource: Opening
   textIndex: 1
   caption: 
@@ -161,8 +161,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ForestStoryShot
   anchor: 0
   from: {x: 3.3, y: 3.05, z: -98.55}
-  to: {x: 3.15, y: 3.05, z: -98.55}
-  look: {x: 0.6, y: 2.7, z: -98.6}
+  to: {x: 3.3, y: 3.05, z: -98.55}
+  look: {x: 0.35, y: 2.25, z: -96.8}
   fieldOfView: 58
   textSource: Opening
   textIndex: 5
@@ -755,11 +755,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa9fc265fa19e844ab60751e2220224c, type: 3}
   m_Name: ForestStoryShot
   m_EditorClassIdentifier: Assembly-CSharp::ForestStoryShot
-  anchor: 1
-  from: {x: 0.8, y: 1.68, z: 3.25}
-  to: {x: 0.65, y: 1.68, z: 3.05}
-  look: {x: 0, y: 1.5, z: 0}
-  fieldOfView: 52
+  anchor: 0
+  from: {x: 3.3, y: 3.05, z: -98.55}
+  to: {x: 3.3, y: 3.05, z: -98.55}
+  look: {x: 0.35, y: 2.25, z: -96.8}
+  fieldOfView: 58
   textSource: Opening
   textIndex: 6
   caption: 
