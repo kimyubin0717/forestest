@@ -24,27 +24,44 @@ public static class ForestFilmVerification
     {
         var game=UnityEngine.Object.FindFirstObjectByType<ForestGameSession>();game.StartGame();
         var mine=game.expedition.mine;var continuous=mine.continuousTerrain;var ex=game.expedition.vehicles.Single(v=>v.kind==ForestVehicle.VehicleKind.Excavator);
-        int at=Math.Min(17,mine.route.Length-2);var facing=Quaternion.LookRotation(Vector3.ProjectOnPlane(mine.route[at+1].position-mine.route[at].position,Vector3.up));
-        var spot=mine.route[at].position+Vector3.up*.05f;continuous.terrain.PrepareLanding(spot);
-        var state=ex.Capture();state.owned=true;state.position=spot;state.rotation=facing;ex.Restore(state);
+        var door=mine.route[mine.route.Length-1].position;
+        var direction=Vector3.ProjectOnPlane(door-mine.route[mine.route.Length-3].position,Vector3.up).normalized;
+        var facing=Quaternion.LookRotation(direction);
+        // Leave soil in front of the bucket: the real bucket action must uncover it.
+        var spot=door-direction*8f;
+        continuous.terrain.Carve(spot+Vector3.up*1.4f,2.1f);
+        continuous.terrain.PrepareLanding(spot);
+        var state=ex.Capture();state.owned=true;state.position=spot+Vector3.up*.06f;state.rotation=facing;ex.Restore(state);
         game.player.ResetPosition(spot+facing*Vector3.left*1.6f,facing);game.view.CaptureCursor();Physics.SyncTransforms();
-        if(!ex.TryMount()||!continuous.TryAutoExcavate())throw new InvalidOperationException("Film cannot start from mounted excavator");
+        if(!ex.TryMount())throw new InvalidOperationException("Cannot mount test excavator");
+        if(continuous.SecretRoomExposed(ex.bucket.position,4f))throw new InvalidOperationException("Discovery started through unbroken soil");
+        float digStart=Time.realtimeSinceStartup;
+        while(!continuous.Busy)
+        {
+            game.view.CaptureCursor();ex.Dig();
+            if(Time.realtimeSinceStartup-digStart>8)throw new InvalidOperationException("Bucket failed to uncover room; bucket="+ex.bucket.position+" door="+door);
+            yield return null;
+        }
         string folder=Path.Combine(Path.GetTempPath(),"forest-film-verification");Directory.CreateDirectory(folder);
-        ForestMineCinematic.DebugCaptureFolder=folder+"/film-"+(skip?"skip":"full");
-        float began=Time.realtimeSinceStartup;bool requested=false;
+        ForestMineCinematic.DebugCaptureFolder=folder+"/quake-"+(skip?"skip":"full");
+        float began=Time.realtimeSinceStartup;bool requested=false,captured=false;
+        var beforePosition=ex.transform.position;
         while(continuous.Busy)
         {
-            if(Time.realtimeSinceStartup-began>120)throw new InvalidOperationException("Film timeout");
-            if(skip&&!requested&&Time.realtimeSinceStartup-began>2){ForestMineCinematic.RequestSkip();requested=true;}
+            if(Time.realtimeSinceStartup-began>180)throw new InvalidOperationException("Quake timeout");
+            if(skip&&!requested&&Time.realtimeSinceStartup-began>1){ForestMineCinematic.RequestSkip();requested=true;}
+            if(!captured&&Time.realtimeSinceStartup-began>2){ForestMineCinematic.DebugCapture("quake");captured=true;}
             yield return null;
         }
         game.view.CaptureCursor();
         if(!continuous.terrain.Excavated||ForestMineCinematic.Active||ForestContinuousMine.AnyBusy||ForestMineCinematic.Black!=0||!game.tool.viewCamera.enabled||!game.CanControl)
-            throw new InvalidOperationException("Film did not restore ground/camera/input");
+            throw new InvalidOperationException("Quake did not restore camera/input");
+        if(Vector3.Distance(beforePosition,ex.transform.position)>.5f)throw new InvalidOperationException("Quake moved vehicle");
         if(!ex.TryDismount()||ForestVehicle.Mounted(game)!=null||!game.player.GetComponent<CharacterController>().enabled)
-            throw new InvalidOperationException("Cannot dismount after excavation");
-        ForestMineCinematic.DebugCaptureFolder=null;
-        File.WriteAllText(folder+"/film-"+(skip?"skip":"full")+".txt","PASS excavated, film ended, camera enabled, black cleared, control restored, dismount succeeded; elapsed="+(Time.realtimeSinceStartup-began).ToString("F2")+"s");
+            throw new InvalidOperationException("Cannot dismount after collapse");
+        ForestMineCinematic.DebugCapture("complete");ForestMineCinematic.DebugCaptureFolder=null;
+        var saved=continuous.terrain.Capture();if(!continuous.terrain.CanRestore(saved))throw new InvalidOperationException("Collapse save invalid");
+        File.WriteAllText(folder+"/quake-"+(skip?"skip":"full")+".txt","PASS bucket discovery, earthquake/collapse, camera/input, no vehicle teleport, dismount, save validation; elapsed="+(Time.realtimeSinceStartup-began).ToString("F2")+"s");
         game.ReturnToTitle();
     }
 }

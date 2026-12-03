@@ -1,0 +1,178 @@
+{
+  "axe": {
+    "author": "xkeril",
+    "title": "Axe chopping wood",
+    "source": "https://freesound.org/people/xkeril/sounds/753925/",
+    "download": "https://cdn.freesound.org/previews/753/753925_13504080-hq.mp3",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "local": "Tools\\SoundSources\\axe.mp3"
+  },
+  "soil": {
+    "author": "dr19",
+    "title": "Shovel_dirt.wav",
+    "source": "https://freesound.org/people/dr19/sounds/353907/",
+    "download": "https://cdn.freesound.org/previews/353/353907_5984825-hq.mp3",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "local": "Tools\\SoundSources\\soil.mp3"
+  },
+  "bike": {
+    "author": "Rudmer_Rotteveel",
+    "title": "Bicycle Pedalling Rolling Braking_01",
+    "source": "https://freesound.org/people/Rudmer_Rotteveel/sounds/719482/",
+    "download": "https://cdn.freesound.org/previews/719/719482_4921277-hq.mp3",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "local": "Tools\\SoundSources\\bike.mp3"
+  },
+  "drill": {
+    "author": "deleted_user_7146007",
+    "title": "Cordless Drill Drilling Wood",
+    "source": "https://freesound.org/people/deleted_user_7146007/sounds/383446/",
+    "download": "https://cdn.freesound.org/previews/383/383446_7146007-hq.mp3",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "local": "Tools\\SoundSources\\drill.mp3"
+  },
+  "watering_can": {
+    "author": "Nox_Sound",
+    "title": "Foley_Object_Watering_Can_Steel_Water_Movement_Single_Stereo_PCMD100",
+    "source": "https://freesound.org/people/Nox_Sound/sounds/711528/",
+    "download": "https://cdn.freesound.org/previews/711/711528_9250976-hq.mp3",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "local": "Tools\\SoundSources\\watering_can.mp3"
+  },
+  "dirt_step": {
+    "author": "lzmraul",
+    "title": "Footsteps_On_Dirt.wav",
+    "source": "https://freesound.org/people/lzmraul/sounds/389454/",
+    "download": "https://cdn.freesound.org/previews/389/389454_6060491-hq.mp3",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "local": "Tools\\SoundSources\\dirt_step.mp3"
+  },
+  "grass_step": {
+    "author": "Adielees9",
+    "title": "Grass_Footsteps.wav",
+    "source": "https://freesound.org/people/Adielees9/sounds/331167/",
+    "download": "https://cdn.freesound.org/previews/331/331167_4800355-hq.mp3",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "local": "Tools\\SoundSources\\grass_step.mp3"
+  },
+  "stone_step": {
+    "author": "Frigus_XIII",
+    "title": "footsteps on surfaced road in boots",
+    "source": "https://freesound.org/people/Frigus_XIII/sounds/456428/",
+    "download": "https://cdn.freesound.org/previews/456/456428_1505134-hq.mp3",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "local": "Tools\\SoundSources\\stone_step.mp3"
+  },
+  "pickaxe": {
+    "author": "abstraktgeneriert",
+    "title": "Pickaxe #3.wav",
+    "source": "https://freesound.org/people/abstraktgeneriert/sounds/233629/",
+    "download": "https://cdn.freesound.org/previews/233/233629_3610778-hq.mp3",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "local": "Tools\\SoundSources\\pickaxe.mp3"
+  },
+  "wind": {
+    "author": "kyles",
+    "title": "wind light breeze whips through grass aspen sparse corn gusts rustle.flac",
+    "source": "https://freesound.org/people/kyles/sounds/454359/",
+    "download": "https://cdn.freesound.org/previews/454/454359_612689-hq.mp3",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "local": "Tools\\SoundSources\\wind.mp3"
+  },
+  "crickets": {
+    "author": "Sclolex",
+    "title": "crickets.wav",
+    "source": "https://freesound.org/people/Sclolex/sounds/210540/",
+    "download": "https://cdn.freesound.org/previews/210/210540_985466-hq.mp3",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "local": "Tools\\SoundSources\\crickets.mp3"
+  },
+  "stream": {
+    "author": "guidofm",
+    "title": "Sound of water stream",
+    "source": "https://freesound.org/people/guidofm/sounds/509174/",
+    "download": "https://cdn.freesound.org/previews/509/509174_4290180-hq.mp3",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "local": "Tools\\SoundSources\\stream.mp3"
+  },
+  "cave": {
+    "author": "editor_adp",
+    "title": "Water Dripping (Large Echo)",
+    "source": "https://freesound.org/people/editor_adp/sounds/162116/",
+    "download": "https://cdn.freesound.org/previews/162/162116_2155835-hq.mp3",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "local": "Tools\\SoundSources\\cave.mp3"
+  },
+  "rocks": {
+    "author": "adamgryu",
+    "title": "Rocks.wav",
+    "source": "https://freesound.org/people/adamgryu/sounds/336023/",
+    "download": "https://cdn.freesound.org/previews/336/336023_4054883-hq.mp3",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "local": "Tools\\SoundSources\\rocks.mp3"
+  },
+  "excavator": {
+    "author": "tilllt",
+    "title": "190611_MiniExcavator",
+    "source": "https://freesound.org/people/tilllt/sounds/474442/",
+    "download": "https://cdn.freesound.org/previews/474/474442_204398-hq.mp3",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "local": "Tools\\SoundSources\\excavator.mp3"
+  },
+  "whoosh": {
+    "author": "qubodup",
+    "title": "Swosh swoosh whoosh air sound, free, high quality",
+    "source": "https://freesound.org/people/qubodup/sounds/60026/",
+    "download": "https://cdn.freesound.org/previews/60/60026_71257-hq.mp3",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "local": "Tools\\SoundSources\\whoosh.mp3"
+  },
+  "punch": {
+    "author": "sound_and_fury",
+    "title": "Punch1.wav",
+    "source": "https://freesound.org/people/sound_and_fury/sounds/652659/",
+    "download": "https://cdn.freesound.org/previews/652/652659_11534920-hq.mp3",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "local": "Tools\\SoundSources\\punch.mp3"
+  },
+  "door": {
+    "author": "musicandsoundyay",
+    "title": "Door opening and closing.wav",
+    "source": "https://freesound.org/people/musicandsoundyay/sounds/452754/",
+    "download": "https://cdn.freesound.org/previews/452/452754_6635599-hq.mp3",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "local": "Tools\\SoundSources\\door.mp3"
+  },
+  "blast": {
+    "author": "Rudmer_Rotteveel",
+    "title": "Sharp Explosion Weird_Natural_reverb",
+    "source": "https://freesound.org/people/Rudmer_Rotteveel/sounds/336009/",
+    "download": "https://cdn.freesound.org/previews/336/336009_4921277-hq.mp3",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "local": "Tools\\SoundSources\\blast.mp3"
+  },
+  "wood_step": {
+    "author": "mikeask",
+    "title": "wood_step",
+    "source": "https://opengameart.org/content/steps-in-wood-floor",
+    "download": "https://opengameart.org/sites/default/files/steps%20in%20wood%20floor.wav",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "local": "Tools\\SoundSources\\wood_step.wav"
+  },
+  "birds": {
+    "author": "isaiah658",
+    "title": "birds",
+    "source": "https://opengameart.org/content/ambient-bird-sounds",
+    "download": "https://opengameart.org/sites/default/files/birds-isaiah658_0.ogg",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "local": "Tools\\SoundSources\\birds.ogg"
+  },
+  "tree": {
+    "author": "kheetor",
+    "title": "tree",
+    "source": "https://opengameart.org/content/tree-chop-fall-thud",
+    "download": "https://opengameart.org/sites/default/files/chop-tree-fall.ogg",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "local": "Tools\\SoundSources\\tree.ogg"
+  }
+}

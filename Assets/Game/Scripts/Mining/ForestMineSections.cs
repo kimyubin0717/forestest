@@ -79,6 +79,8 @@ public sealed class ForestMineSections : MonoBehaviour
             if (budget.Elapsed.TotalMilliseconds > 4) { yield return null; budget.Restart(); if (terrain.Field != f) { building = null; yield break; } }
         }
         var result = new List<Section>();
+        // The section pass walks every collected cell again; it shares the 4 ms budget
+        // (2026-12-03: done in one frame it was a 33 ms hitch ~5.7 s after a new run).
         foreach (var pair in list)
         {
             if (pair.Value.Count < MinimumCells) continue;
@@ -87,6 +89,7 @@ public sealed class ForestMineSections : MonoBehaviour
             b.Expand(f.Spacing);
             var s = new Section { bounds = b, keys = pair.Value.ToArray(), label = (char)('A' + pair.Key.y) + "-" + (pair.Key.x + 1) + "-" + (pair.Key.z + 1) };
             s.share = Share(s); result.Add(s);
+            if (budget.Elapsed.TotalMilliseconds > 4) { yield return null; budget.Restart(); if (terrain.Field != f) { building = null; yield break; } }
         }
         sections = result; builtFor = f; building = null;
         // A reload (or the excavator's full dig) brings back finished sections quietly.

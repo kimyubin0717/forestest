@@ -205,29 +205,32 @@ public sealed class ForestContinuousMine : MonoBehaviour
     // Ramp and walk tunnel ×2 (user 2026-11-25: "통로의 크기를 2배로"); was 2.6 / 1.65.
     private const float RampHalfWidth = 5.2f, RoofThickness = 3.5f, TunnelRadius = 3.3f, RoomWall = 1.4f;   // shell 1 m beyond the room air (air reaches .4 m past the timbers)
     private float[] excavation; private ForestVoxelField excavationField; private Bounds roomBox;
-    public bool TryAutoExcavate()
+    // The room is discovered by a real opening through the soil, never by a distant click.
+    public bool SecretRoomExposed(Vector3 point, float radius)
     {
-        var game = mine != null ? mine.game : null;
-        if (game == null || !game.CanControl || Busy || AnyBusy || terrain == null) return false;
-        if (terrain.Excavated) { game.Notify("이미 비밀의 방까지 모두 파냈습니다"); return false; }
-        var ex = game.expedition != null ? System.Linq.Enumerable.FirstOrDefault(game.expedition.vehicles, v => v.kind == ForestVehicle.VehicleKind.Excavator) : null;
-        if (ex == null || !ex.Owned || ForestVehicle.Mounted(game) != ex) { game.Notify("미니 굴착기에 탑승한 뒤 본 광산에서 좌클릭하세요"); return false; }
-        if (!mine.Contains(ex.transform.position) && !terrain.Contains(ex.transform.position)) { game.Notify("본 광산 안에서 자동 굴착할 수 있습니다"); return false; }
-        // Park on the ramp where it opens into the cavern, facing down the ramp (facing the room put the bucket into the buried masonry).
-        int view = Mathf.Min(17, mine.route.Length - 2);
-        Vector3 spot = mine.route[view].position;
-        Vector3 look = mine.route[view + 1].position - spot; look.y = 0;
-        var facing = Quaternion.LookRotation(look.sqrMagnitude > .01f ? look : Vector3.forward);
-        // No PrepareLanding here: the coroutine builds every chunk a few per frame, and driving is locked until it finishes.
-        var mounted = ForestVehicle.Mounted(game); if (mounted != null) mounted.ReleaseRider(false);
-        var state = ex.Capture(); state.position = spot + Vector3.up * .05f; state.rotation = facing; ex.Restore(state);
-        game.player.ResetPosition(spot + facing * Vector3.left * 1.6f, facing);
-        Physics.SyncTransforms();
-        if (!ex.TryMount()) { game.Notify("굴착기에 탑승할 수 없습니다"); return false; }
-        game.player.transform.rotation = facing;
-        StartCoroutine(AutoExcavate());
+        if (terrain == null || terrain.Field == null || terrain.Excavated || mine == null || mine.route == null || mine.route.Length < 2) return false;
+        var door = mine.route[mine.route.Length - 1].position + Vector3.up * 1.3f;
+        float distance = Vector3.Distance(point, door);
+        if (distance > radius + 8f) return false;
+        int steps = Mathf.Max(1, Mathf.CeilToInt(distance / (terrain.spacing * .5f)));
+        for (int i = 0; i <= steps; i++)
+            if (terrain.Field.Sample(terrain.transform.InverseTransformPoint(Vector3.Lerp(point, door, i / (float)steps))) > 0) return false;
         return true;
     }
+    public bool TryRevealSecretRoom(Vector3 point, float radius)
+    {
+        var game = mine != null ? mine.game : null;
+        var vehicle = ForestVehicle.Mounted(game);
+        if (game == null || !game.CanControl || Busy || AnyBusy || vehicle == null || !vehicle.Owned || vehicle.kind != ForestVehicle.VehicleKind.Excavator || !SecretRoomExposed(point, radius)) return false;
+        StartCoroutine(AutoExcavate()); return true;
+    }
+    // Retained for existing editor integrations; discovery is still required.
+    public bool TryAutoExcavate()
+    {
+        var vehicle = ForestVehicle.Mounted(mine != null ? mine.game : null);
+        return vehicle != null && vehicle.bucket != null && TryRevealSecretRoom(vehicle.bucket.position, ForestVoxelMining.DigRadius(5));
+    }
+
     private const string CavernLights = "Excavated cavern lights";
     /// <summary>Tunnel kit pieces only make sense inside soil; after the auto-dig they would float, so swap them for cavern lights.</summary>
     public void ShowExcavatedLayout(bool excavated)
@@ -281,249 +284,86 @@ public sealed class ForestContinuousMine : MonoBehaviour
             yield return new WaitForSeconds(.5f);
         }
     }
-    // ── Auto-dig cinematic (user 2026-11-25: 15 s, film-like) ──
-    // The finished shape is computed first, under a black title card. During the show the soil shader hides everything
-    // below a descending soil plane, so the cavern can be revealed top-down without rebuilding chunks once per layer.
-    // Only chunks whose surface really changes are rebuilt (solid -> air chunks have no mesh before or after), nearest first;
-    // the plane never passes a nearby chunk that is not finished yet.
-    public const float CinematicSeconds = 15f;
-    // The tube mine has ~1,000 chunks to rebuild, so the dig barely waits for them; 8.6 s keeps the film at ~15 s (measured 2026-11-25).
-    private const float TitleSeconds = 1.6f, DigSeconds = 8.6f, FlySeconds = 2.3f, RoomSeconds = 1.4f, ReturnSeconds = .9f, BuildMs = 26f;
+    public const float CinematicSeconds = 6f;
+    private const float BuildMs = 5f;
     private System.Collections.IEnumerator AutoExcavate()
     {
-        var game = mine.game; Busy = AnyBusy = true; terrain.HoldStreaming = true;
-        var f = terrain.Field; int cs = terrain.chunkSize; var origin = terrain.transform.position; float step = f.Spacing;
-        var film = ForestMineCinematic.Begin(game.tool != null && game.tool.viewCamera != null ? game.tool.viewCamera : Camera.main).transform;
-        GameObject cap = null; var pending = new List<Vector3Int>(); bool finished = false;
-        var lamps = new List<(Light light, float intensity)>(); Light roomLight = null;
+        var game = mine.game;
+        var field = terrain.Field;
+        Busy = AnyBusy = true; terrain.HoldStreaming = true;
+        bool complete = false;
+        var pending = new List<Vector3Int>();
         try
         {
-            // Keep the driver's view visible while the target shape is calculated.
-            float start = Time.time;
-            ForestMineCinematic.Caption = "미니 굴착기 · 전면 굴착";
-            var grid = (f.Size - Vector3Int.one) / cs + Vector3Int.one;
-            var changed = new bool[grid.x * grid.y * grid.z]; var air = new bool[changed.Length]; var solid = new bool[changed.Length];
+            var camera = game.tool != null ? game.tool.viewCamera : null;
+            ForestMineCinematic.Begin(camera);
+            ForestMineCinematic.ShowFilm();
+            ForestMineCinematic.Caption = "비밀의 방 발견 · 지진으로 흙이 무너지고 있습니다";
+            ForestMineCinematic.CaptionAlpha = 1;
+            float began = Time.unscaledTime;
+            var grid = (field.Size - Vector3Int.one) / terrain.chunkSize + Vector3Int.one;
+            var changed = new bool[grid.x * grid.y * grid.z];
+            var air = new bool[changed.Length]; var solid = new bool[changed.Length];
             int Index(int x, int y, int z) => x + grid.x * (y + grid.y * z);
+            int cs = terrain.chunkSize;
             var budget = System.Diagnostics.Stopwatch.StartNew();
-            for (int y = f.Size.y - 1; y >= 0; y--)
+            for (int y = field.Size.y; y >= 0; y--)
+            for (int z = 0; z <= field.Size.z; z++)
             {
-                for (int z = 0; z <= f.Size.z; z++) for (int x = 0; x <= f.Size.x; x++)
+                if (terrain.Field != field) yield break;
+                for (int x = 0; x <= field.Size.x; x++)
                 {
-                    var p = new Vector3Int(x, y, z); float now = f.At(p), d = now;
-                    bool inside = x >= 1 && z >= 1 && y >= 1 && x < f.Size.x && z < f.Size.z;
-                    if (inside) { d = ExcavatedDensity(p); if (d < now) f.Changes[f.Key(p)] = d; else d = now; }
-                    // a chunk's mesh reads its cells plus one on each side
-                    int x0 = Mathf.Max(0, (x - 1) / cs), x1 = Mathf.Min(grid.x - 1, (x + 1) / cs), y0 = Mathf.Max(0, (y - 1) / cs), y1 = Mathf.Min(grid.y - 1, (y + 1) / cs), z0 = Mathf.Max(0, (z - 1) / cs), z1 = Mathf.Min(grid.z - 1, (z + 1) / cs);
+                    var p = new Vector3Int(x, y, z); float now = field.At(p), d = now;
+                    if (field.Interior(p)) { d = Mathf.Min(now, ExcavatedDensity(p)); if (d < now) field.Changes[field.Key(p)] = d; }
+                    int x0 = Mathf.Max(0, (x - 1) / cs), x1 = Mathf.Min(grid.x - 1, (x + 1) / cs);
+                    int y0 = Mathf.Max(0, (y - 1) / cs), y1 = Mathf.Min(grid.y - 1, (y + 1) / cs);
+                    int z0 = Mathf.Max(0, (z - 1) / cs), z1 = Mathf.Min(grid.z - 1, (z + 1) / cs);
                     for (int cz = z0; cz <= z1; cz++) for (int cy = y0; cy <= y1; cy++) for (int cx = x0; cx <= x1; cx++)
                     { int i = Index(cx, cy, cz); if (d > 0) solid[i] = true; else air[i] = true; if (d < now) changed[i] = true; }
                 }
-                ForestMineCinematic.Letterbox = Mathf.Clamp01((Time.time - start) / .6f); ForestMineCinematic.Black = .22f * Mathf.Clamp01((Time.time - start) / .5f);
-                ForestMineCinematic.CaptionAlpha = Mathf.Clamp01((Time.time - start - .4f) / .4f);
-                if (budget.ElapsedMilliseconds > 60) { yield return null; budget.Restart(); }
+                if (budget.Elapsed.TotalMilliseconds >= BuildMs)
+                { ForestMineCinematic.Shake(Time.unscaledTime - began); yield return null; budget.Restart(); }
             }
-            for (int cz = 0; cz < grid.z; cz++) for (int cy = 0; cy < grid.y; cy++) for (int cx = 0; cx < grid.x; cx++)
+            for (int z = 0; z < grid.z; z++) for (int y = 0; y < grid.y; y++) for (int x = 0; x < grid.x; x++)
             {
-                int i = Index(cx, cy, cz); var key = new Vector3Int(cx, cy, cz);
-                // rebuild where a surface appears, or where a loaded chunk's old surface must go
-                if (changed[i] && ((air[i] && solid[i]) || terrain.HasChunk(key))) pending.Add(key);
+                int i = Index(x, y, z); if (!changed[i]) continue;
+                var key = new Vector3Int(x, y, z); terrain.Invalidate(key);
+                if (air[i] && solid[i] || terrain.HasChunk(key)) pending.Add(key);
             }
             terrain.RetireOresInAir();
-            for (int i = 0; i + 1 < mine.route.Length; i++)   // ores in the ramp edge would block the walkway
-                terrain.RetireOresInLegacyTunnel(mine.route[i].position + Vector3.up * TunnelRadius, mine.route[i + 1].position + Vector3.up * TunnelRadius, RampHalfWidth);
-            ShowExcavatedLayout(true);
-            var root = transform.Find(CavernLights);
-            var roomPos = mine.route[mine.route.Length - 1].position;
-            if (root != null) foreach (var l in root.GetComponentsInChildren<Light>())
-            { if ((l.transform.position - roomPos).sqrMagnitude < 9f) roomLight = l; else lamps.Add((l, l.intensity)); l.intensity = 0; }
-            float shapeDone = Time.time - start;
-            while (!ForestMineCinematic.SkipRequested && Time.time - start < TitleSeconds) { ForestMineCinematic.CaptionAlpha = Mathf.Clamp01((Time.time - start - .4f) / .4f); yield return null; }
-            Debug.Log("[Auto-dig film] shape " + shapeDone.ToString("F2") + "s, chunks to rebuild " + pending.Count + ", title ends " + (Time.time - start).ToString("F2") + "s");
-
-            // 2. The dig — a crane shot circling under the roof, following the soil plane down.
-            float top = terrain.surfaceY - .15f - RoofThickness, bottom = roomPos.y - .1f;
-            Vector3 size = (Vector3)f.Size * step, centre = origin + size * .5f;
-            float radius = Mathf.Min(size.x, size.z) * .3f, turn = Mathf.Atan2(mine.entrance.position.z - centre.z, mine.entrance.position.x - centre.x);
-            // Still black: finish the ground around the first camera position so the fade-in shows no gaps.
-            var opening = new Vector3(centre.x + Mathf.Cos(turn) * radius, Mathf.Clamp(top + 7f, bottom + 3f, top - 1.2f), centre.z + Mathf.Sin(turn) * radius);
-            film.position = opening; film.rotation = Quaternion.LookRotation(new Vector3(centre.x, top - 1f, centre.z) - opening);
-            for (float wait = 0; !ForestMineCinematic.SkipRequested && wait < 1.5f && LowestReady(pending, opening, origin, cs * step, 20f) > top; wait += Time.deltaTime)
-            { BuildNear(pending, opening, 40, top); yield return null; }
-            cap = SoilPlane(origin, size);
-            float front = top, dig = 0, nextDust = 0; var random = new System.Random(terrain.seed); int lastBeat = -1;
-            Vector3 camPos = film.position;
-            // The view opens out of darkness: the camera sees 14 m at first and widens only as far as the ground is finished.
-            var lens = film.GetComponent<Camera>(); float sight = 14f; lens.farClipPlane = sight;
-            // A slow shape pass (just after loading) comes out of the dig, so the film stays near 15 s.
-            float digSlot = Mathf.Max(5f, DigSeconds - Mathf.Max(0f, shapeDone - TitleSeconds));
-            while (!ForestMineCinematic.SkipRequested && (front > bottom + .01f || dig < digSlot))
+            // Closest soil collapses first; no orbit, teleport, temporary soil plane or shader clipping.
+            Vector3 eye = camera != null ? camera.transform.position : game.player.transform.position;
+            float chunk = cs * field.Spacing;
+            pending.Sort((a, b) => (terrain.transform.position + ((Vector3)a + Vector3.one * .5f) * chunk - eye).sqrMagnitude.CompareTo(
+                (terrain.transform.position + ((Vector3)b + Vector3.one * .5f) * chunk - eye).sqrMagnitude));
+            int next = 0; float nextDust = 0;
+            while (next < pending.Count)
             {
-                dig += Time.deltaTime; float k = Mathf.Clamp01(dig / digSlot);
-                float target = Mathf.Lerp(top, bottom, k * k * (3 - 2 * k));
-                BuildNear(pending, film.position, BuildMs, front);
-                if (LowestReady(pending, film.position, origin, cs * step, sight + 10f) <= front + .01f) sight = Mathf.Min(ForestMineCinematic.FarClip, sight + Time.deltaTime * 14f);
-                lens.farClipPlane = sight;
-                front = Mathf.Max(target, LowestReady(pending, film.position, origin, cs * step, sight + 6f), bottom);
-                ForestMineCinematic.Reveal(true, front); cap.transform.position = new Vector3(0, front + .01f, 0);
-                // camera: slow orbit, a few metres above the plane, always under the roof
-                float angle = turn + dig * .09f, height = Mathf.Clamp(front + 7f, bottom + 3f, top - 1.2f);
-                Vector3 want = new Vector3(centre.x + Mathf.Cos(angle) * radius, height, centre.z + Mathf.Sin(angle) * radius);
-                camPos = Vector3.Lerp(camPos, want, dig < .05f ? 1f : 1f - Mathf.Exp(-Time.deltaTime * 2.5f));
-                film.position = camPos; film.rotation = Quaternion.Slerp(film.rotation, Quaternion.LookRotation(new Vector3(centre.x, front - 1f, centre.z) - camPos), 1f - Mathf.Exp(-Time.deltaTime * 3f));
-                ForestMineCinematic.Black = .22f * Mathf.Clamp01(1f - dig / .7f); ForestMineCinematic.CaptionAlpha = Mathf.Clamp01(1f - (dig - .5f) / .6f);
-                // dust bursts and dig thumps, closer together as the pit deepens
-                if (dig >= nextDust)
+                if (terrain.Field != field) yield break;
+                budget.Restart();
+                do { terrain.RebuildChunk(pending[next++]); } while (next < pending.Count && budget.Elapsed.TotalMilliseconds < BuildMs);
+                Physics.SyncTransforms();
+                ForestMineCinematic.Shake(Time.unscaledTime - began);
+                if (!ForestMineCinematic.SkipRequested && Time.unscaledTime >= nextDust)
                 {
-                    for (int n = 0; n < 3; n++)
-                    {
-                        var at = new Vector3(centre.x + ((float)random.NextDouble() - .5f) * radius * 1.6f, front + .2f, centre.z + ((float)random.NextDouble() - .5f) * radius * 1.6f);
-                        ForestWorkEffects.Play(ForestWorkEffects.Effect.Soil, at, Vector3.up, 3f);
-                    }
-                    ForestSounds.Play(ForestSoundId.SoilDig, null, .55f, .12f);
-                    nextDust = dig + Mathf.Lerp(.5f, .16f, k);
+                    var at = terrain.transform.position + ((Vector3)pending[next - 1] + Vector3.one * .5f) * chunk;
+                    ForestWorkEffects.Play(ForestWorkEffects.Effect.Soil, at, Vector3.up, 2f);
+                    ForestSounds.Play(ForestSoundId.SoilDig, null, .35f, .08f); nextDust = Time.unscaledTime + .45f;
                 }
-                // ramp lamps light up as the soil above them is gone
-                for (int i = 0; i < lamps.Count; i++) { var (l, full) = lamps[i]; if (l != null && l.transform.position.y > front + 1.5f) l.intensity = Mathf.MoveTowards(l.intensity, full, full * Time.deltaTime * 2f); }
-#if UNITY_EDITOR
-                int beat = Mathf.FloorToInt(dig / 2f); if (beat != lastBeat) { lastBeat = beat; ForestMineCinematic.DebugCapture("dig-" + (dig).ToString("00.0") + "s"); }
-#endif
                 yield return null;
             }
-            Debug.Log("[Auto-dig film] dig ends " + (Time.time - start).ToString("F2") + "s, chunks left " + pending.Count);
-            ForestMineCinematic.Reveal(false, 0); Destroy(cap); cap = null;
-            foreach (var (l, full) in lamps) if (l != null) l.intensity = full;
-
-            // 3. Fly down the last stretch of the ramp to the secret room.
-            int from = Mathf.Max(0, mine.route.Length - 12), door = Mathf.Max(0, mine.route.Length - 3);
-            if (!ForestMineCinematic.SkipRequested && game.tool != null && game.tool.viewCamera != null)
-            {
-                film.SetPositionAndRotation(game.tool.viewCamera.transform.position, game.tool.viewCamera.transform.rotation);
-                film.GetComponent<Camera>().farClipPlane = ForestMineCinematic.FarClip;
-                ForestMineCinematic.ShowFilm();
-            }
-            Vector3 flyStart = film.position; Quaternion flyLook = film.rotation;
-            for (float t = 0; t < FlySeconds && !ForestMineCinematic.SkipRequested; t += Time.deltaTime)
-            {
-                float k = t / FlySeconds, e = k * k * (3 - 2 * k);
-                float along = Mathf.Lerp(from, door, e); int a = Mathf.FloorToInt(along), b = Mathf.Min(a + 1, mine.route.Length - 1);
-                Vector3 onRamp = Vector3.Lerp(mine.route[a].position, mine.route[b].position, along - a) + Vector3.up * 2.6f;
-                film.position = Vector3.Lerp(flyStart, onRamp, Mathf.Clamp01(k * 2.2f));
-                Vector3 ahead = Vector3.Lerp(mine.route[Mathf.Min(b + 2, mine.route.Length - 1)].position, roomPos, e) + Vector3.up * 1.4f;
-                film.rotation = Quaternion.Slerp(flyLook, Quaternion.LookRotation(ahead - film.position), Mathf.Clamp01(k * 3f));
-                BuildNear(pending, film.position, 22);
-#if UNITY_EDITOR
-                if (k > .5f && lastBeat < 100) { lastBeat = 100; ForestMineCinematic.DebugCapture("fly"); }
-#endif
-                yield return null;
-            }
-
-            // 4. The room lights up.
-            ForestSounds.Play(ForestSoundId.MineSectionClear);
-            ForestMineCinematic.Caption = "비밀의 방이 드러났습니다";
-            float roomFull = roomLight != null ? 3.5f : 0;
-            for (float t = 0; t < RoomSeconds && !ForestMineCinematic.SkipRequested; t += Time.deltaTime)
-            {
-                float k = t / RoomSeconds;
-                if (roomLight != null) roomLight.intensity = k < .35f ? Mathf.Lerp(0, roomFull * 2.6f, k / .35f) : Mathf.Lerp(roomFull * 2.6f, roomFull, (k - .35f) / .65f);   // flare, then settle
-                film.position = Vector3.Lerp(film.position, roomPos + (film.position - roomPos).normalized * 5f + Vector3.up * .4f, Time.deltaTime * .8f);
-                film.rotation = Quaternion.Slerp(film.rotation, Quaternion.LookRotation(roomPos + Vector3.up * 1.2f - film.position), Time.deltaTime * 3f);
-                ForestMineCinematic.CaptionAlpha = Mathf.Clamp01(k * 4f);
-                BuildNear(pending, film.position, 22);
-#if UNITY_EDITOR
-                if (k > .4f && lastBeat < 101) { lastBeat = 101; ForestMineCinematic.DebugCapture("room"); }
-#endif
-                yield return null;
-            }
-            if (roomLight != null) roomLight.intensity = roomFull;
-
-            // 5. Fade through black back to the driver's seat.
-            if(ForestMineCinematic.SkipRequested)
-            {
-                ForestMineCinematic.ReturnToPlayer();
-                ForestMineCinematic.Black=.22f;
-                ForestMineCinematic.Caption="발밑과 하차 공간을 준비하고 있습니다";
-                ForestMineCinematic.CaptionAlpha=1;
-            }
-            Vector3 landing = game.player.transform.position;
-            while(LowestReady(pending,landing,origin,cs*step,18f)>float.NegativeInfinity)
-            { BuildNear(pending,landing,BuildMs); yield return null; }
-            terrain.SetExcavated(true); finished = true;
-            if (!ForestMineCinematic.SkipRequested)
-            {
-                for (float t = 0; t < ReturnSeconds * .45f; t += Time.deltaTime) { ForestMineCinematic.Black = t / (ReturnSeconds * .45f); BuildNear(pending, film.position, 22); yield return null; }
-                ForestMineCinematic.Black = 1f; ForestMineCinematic.ReturnToPlayer();
-            }
-            ForestMineCinematic.CaptionAlpha = 0;
-            var seat = game.player.transform.position;
-            for (float t = 0; t < ReturnSeconds * .55f; t += Time.deltaTime)
-            {
-                float k = t / (ReturnSeconds * .55f);
-                ForestMineCinematic.Black = (ForestMineCinematic.SkipRequested ? .22f : 1f) * (1f - k); ForestMineCinematic.Letterbox = 1f - k;
-                BuildNear(pending, seat, 12);   // the driver's own view first
-                yield return null;
-            }
-            Debug.Log("[Auto-dig film] back to the player " + (Time.time - start).ToString("F2") + "s, chunks left " + pending.Count);
+            while (!ForestMineCinematic.SkipRequested && Time.unscaledTime - began < CinematicSeconds)
+            { ForestMineCinematic.Shake(Time.unscaledTime - began); yield return null; }
+            terrain.SetExcavated(true); complete = true;
+            ForestSounds.Play(ForestSoundId.MineSectionClear, null, .4f, 0);
         }
         finally
         {
-            if (cap != null) Destroy(cap);
-            if (!finished) { terrain.SetExcavated(true); foreach (var (l, full) in lamps) if (l != null) l.intensity = full; if (roomLight != null) roomLight.intensity = 3.5f; }
             ForestMineCinematic.End(); Busy = AnyBusy = false; terrain.HoldStreaming = false;
-            if (pending.Count > 0) StartCoroutine(FinishInBackground(pending));
         }
-        game.Notify("비밀의 방이 드러났습니다 · E로 하차한 뒤 경사로를 따라 내려가세요");
+        if (complete) game.Notify("비밀의 방이 드러났습니다 · E로 하차해 안을 살펴보세요");
     }
-    /// <summary>Flat soil cap covering the whole volume; the cavern below it is still "in the ground".</summary>
-    private GameObject SoilPlane(Vector3 origin, Vector3 size)
-    {
-        var mesh = new Mesh { name = "Auto-dig soil plane" };
-        mesh.vertices = new[] { new Vector3(origin.x, 0, origin.z), new Vector3(origin.x + size.x, 0, origin.z), new Vector3(origin.x + size.x, 0, origin.z + size.z), new Vector3(origin.x, 0, origin.z + size.z) };
-        mesh.triangles = new[] { 0, 2, 1, 0, 3, 2 }; mesh.colors = new[] { Color.white, Color.white, Color.white, Color.white };
-        mesh.RecalculateNormals(); mesh.RecalculateBounds();
-        var go = new GameObject("Auto-dig soil plane"); go.AddComponent<MeshFilter>().sharedMesh = mesh; go.AddComponent<MeshRenderer>().sharedMaterial = terrain.soil;
-        return go;
-    }
-    /// <summary>Rebuild the pending chunks nearest the camera for up to `ms` milliseconds this frame.</summary>
-    private void BuildNear(List<Vector3Int> pending, Vector3 camera, float ms, float front = float.NegativeInfinity)
-    {
-        if (pending.Count == 0) return;
-        float chunk = terrain.chunkSize * terrain.Field.Spacing; var o = terrain.transform.position;
-        // chunks the plane is about to uncover come first, then whatever is nearest the camera
-        float Score(Vector3Int k) => (o + ((Vector3)k + Vector3.one * .5f) * chunk - camera).sqrMagnitude + (o.y + (k.y + 1) * chunk > front - chunk ? 0f : 1e6f);
-        pending.Sort((a, b) => Score(a).CompareTo(Score(b)));
-        var sw = System.Diagnostics.Stopwatch.StartNew(); int done = 0;
-        while (done < pending.Count && sw.Elapsed.TotalMilliseconds < ms) terrain.RebuildChunk(pending[done++]);
-        pending.RemoveRange(0, done);
-        if (done > 0) Physics.SyncTransforms();
-    }
-    /// <summary>The plane may not pass below the top of any unfinished chunk near the camera.</summary>
-    private static float LowestReady(List<Vector3Int> pending, Vector3 camera, Vector3 origin, float chunk, float range)
-    {
-        float lowest = float.NegativeInfinity;
-        foreach (var key in pending)
-        {
-            var c = origin + ((Vector3)key + Vector3.one * .5f) * chunk;
-            if ((c - camera).sqrMagnitude < range * range) lowest = Mathf.Max(lowest, origin.y + (key.y + 1) * chunk);
-        }
-        return lowest;
-    }
-    /// <summary>Far chunks the show never looked at are finished quietly afterwards (unloaded ones stream in with the new shape).</summary>
-    private System.Collections.IEnumerator FinishInBackground(List<Vector3Int> pending)
-    {
-        while (pending.Count > 0)
-        {
-            if (Busy) yield break;
-            Vector3 observer = mine != null && mine.game != null && mine.game.player != null ? mine.game.player.transform.position : transform.position;
-            BuildNear(pending, observer, 6);
-            yield return null;
-        }
-    }
-    private void RebuildSome(HashSet<Vector3Int> queue, int budget)
-    {
-        var done = new List<Vector3Int>();
-        foreach (var key in queue) { if (budget-- <= 0) break; done.Add(key); terrain.RebuildChunk(key); }
-        foreach (var key in done) queue.Remove(key);
-        Physics.SyncTransforms();
-    }
+
     /// <summary>Target density (positive = solid) after the auto-dig; never above the cell's original density.</summary>
     public float ExcavatedDensity(Vector3Int p)
     {

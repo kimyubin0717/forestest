@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Screen state of the excavator auto-dig cinematic (drawn by ForestGameUI): letterbox bars, fade to black, a caption.
+/// Secret-room earthquake state and caption (drawn by ForestGameUI).
 /// Also owns the temporary film camera so the player's own camera and pose stay untouched.
 /// </summary>
 public static class ForestMineCinematic
@@ -13,6 +13,7 @@ public static class ForestMineCinematic
     public static float Letterbox, Black, CaptionAlpha;
     public static string Caption = "";
     private static Camera film, player;
+    private static Vector3 quakePosition; private static Quaternion quakeRotation;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics() { Active = false; Letterbox = Black = CaptionAlpha = 0; Caption = ""; film = player = null; }
@@ -25,15 +26,17 @@ public static class ForestMineCinematic
         film = go.AddComponent<Camera>();
         if (player != null) { film.CopyFrom(player); go.transform.SetPositionAndRotation(player.transform.position, player.transform.rotation); }
         film.depth = (player != null ? player.depth : 0) + 10;
-        film.clearFlags = CameraClearFlags.SolidColor; film.backgroundColor = new Color(.02f, .015f, .012f);   // unbuilt far chunks read as cave darkness
-        // The camera only sees as far as the dig waits for finished chunks (ForestContinuousMine: 50 m); beyond is cave darkness.
-        film.fieldOfView = 55f; film.farClipPlane = FarClip;
-        // A warm fill light rides with the camera so the soil walls read in the dark (only during the film).
-        var fill = new GameObject("Film fill light").AddComponent<Light>(); fill.transform.SetParent(go.transform, false); fill.transform.localPosition = new Vector3(0, .5f, 0);
-        fill.type = LightType.Point; fill.range = 30f; fill.intensity = 9f; fill.color = new Color(1f, .82f, .62f); fill.shadows = LightShadows.None;
-        // Keep the real view visible while the excavation geometry is prepared.
+        quakePosition = go.transform.position; quakeRotation = go.transform.rotation;
+        // The quake uses a copy of the driver camera, with the same lens and clipping range.
         film.enabled = false;
         return film;
+    }
+    public static void Shake(float elapsed)
+    {
+        if (film == null) return;
+        float strength = SkipRequested || ForestAccessibility.ReducedMotion ? 0 : Mathf.Clamp01(elapsed / .35f) * (.15f + .85f * Mathf.Exp(-elapsed * .25f));
+        film.transform.SetPositionAndRotation(quakePosition + quakeRotation * new Vector3(Mathf.Sin(elapsed * 31f) * .035f, Mathf.Sin(elapsed * 43f) * .025f, 0) * strength,
+            quakeRotation * Quaternion.Euler(Mathf.Sin(elapsed * 25f) * .65f * strength, 0, Mathf.Sin(elapsed * 33f) * .55f * strength));
     }
     public static void ShowFilm()
     {

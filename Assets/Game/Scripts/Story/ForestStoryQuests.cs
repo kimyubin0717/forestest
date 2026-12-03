@@ -38,7 +38,8 @@ public sealed class ForestStoryQuests : MonoBehaviour
     public bool Act(ForestNpc npc)
     {
         if (!CanAct(npc)) return false;
-        if (!Accepted) { Accepted = true; game.quests?.TrackFestival(); game.Notify(Current.title + " · 퀘스트 수락"); game.narrative?.Show(Current.title,ForestScenario.Text.festival[Step].Offer); return true; }
+        game.MarkCurrentDialogue();
+        if (!Accepted) { Accepted = true; game.quests?.TrackFestival(); game.Notify(Current.title + " · 퀘스트 수락"); var fresh=game.quests!=null?game.quests.Unheard(ForestScenario.Text.festival[Step].Offer):ForestScenario.Text.festival[Step].Offer;if(fresh.Length>0)game.narrative?.Show(Current.title,fresh);else game.Resume(); return true; }
         if (!Ready || !game.resources.Remove(Current.item, Current.amount)) return false;
         string thanks = Current.thanks;int delivered=Step;
         Step++; Accepted = false;

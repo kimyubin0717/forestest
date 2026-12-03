@@ -41,6 +41,12 @@ public sealed class ForestWhitePlayerAnimation : MonoBehaviour
     public void UpdateGrip()
     {
         if (tool == null || !tool.Equipped || tool.rightHand == null || tool.viewCamera == null) return;
+        if (tool.game != null && tool.game.SelectedSlot == ForestPlayerInventory.WateringCan)
+        {
+            foreach(var anchor in tool.heldTool.GetComponentsInChildren<Transform>())
+            {if(anchor.name.EndsWith("Grip_Left"))PoseHand(true,anchor.position,anchor.rotation);if(anchor.name.EndsWith("Grip_Right"))PoseHand(false,anchor.position,anchor.rotation);}
+            return;
+        }
         var grip = tool.GetComponent<ForestTwoHandGrip>();
         if (grip == null) return;
         // The sphere meshes stay rigid; only the arm bones follow the collision-resolved handle.

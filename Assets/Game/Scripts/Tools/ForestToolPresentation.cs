@@ -6,6 +6,8 @@ public sealed class ForestToolPresentation : MonoBehaviour
 {
     public ForestFirstPersonTool tool;
     public ForestTwoHandGrip twoHandGrip;
+    private float pouringUntil;
+    public void PourWater() { pouringUntil = Time.time + .65f; }
     public Vector2 ToolAngles => Vector2.zero;
     public float RecoilAmount => 0f;
 
@@ -20,7 +22,7 @@ public sealed class ForestToolPresentation : MonoBehaviour
         // Arms and tool keep one camera-relative pose, including at impact.
         tool.toolPivot.localPosition = tool.HoldPosition;
         tool.toolPivot.localRotation = Quaternion.identity;
-        if (tool.Equipped && tool.heldTool != null && tool.contactLimiter != null)
+        if (tool.Equipped && tool.heldTool != null && tool.contactLimiter != null && (tool.game == null || tool.game.SelectedSlot != ForestPlayerInventory.WateringCan))
             tool.contactLimiter.Resolve(tool.toolPivot.position, tool.toolPivot.rotation);
         MountHeldTool();
     }
@@ -33,11 +35,11 @@ public sealed class ForestToolPresentation : MonoBehaviour
         int slot = tool.game != null ? tool.game.SelectedSlot : 0;
         // Model +Y is the shaft; pickaxe crossbar and axe edge span the screen horizontally.
         Quaternion blade = slot == 0 || slot == 1 || slot == 5 ? Quaternion.Euler(0f, 90f, 0f) : Quaternion.identity;
-        if (slot >= 6)
+        if (ForestPlayerInventory.IsPoweredTool(slot) || slot == ForestPlayerInventory.WateringCan)
         {
             // Keep the free hold pose while following collision corrections from the pivot.
             tool.heldTool.transform.SetPositionAndRotation(
-                tool.toolPivot.TransformPoint(new Vector3(.23f, -.3f, .52f) - tool.holdPosition), tool.toolPivot.rotation);
+                tool.toolPivot.TransformPoint(new Vector3(.23f, -.3f, .52f) - tool.holdPosition), tool.toolPivot.rotation * (slot == ForestPlayerInventory.WateringCan ? Quaternion.Euler(Mathf.Sin(Mathf.Clamp01((pouringUntil-Time.time)/.65f)*Mathf.PI)*18f,0,0) : Quaternion.identity));
             return;
         }
         tool.heldTool.transform.SetPositionAndRotation(tool.rightHand.position, grip * Quaternion.Euler(90f, 0f, 0f) * blade);

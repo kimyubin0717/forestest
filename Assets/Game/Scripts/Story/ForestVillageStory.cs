@@ -28,6 +28,7 @@ public static class ForestVillageStory
         var beat=candidates.FirstOrDefault(b=>progress.Get(b.id).accepted&&progress.CanComplete(b.id))??candidates.FirstOrDefault(b=>progress.Get(b.id).accepted)??candidates.FirstOrDefault();
         if(beat!=null)
         {
+            if(progress.Get(beat.id).accepted&&progress.CanComplete(beat.id))return new[]{"준비가 끝났군요. 생활 과제에서 완료 확인을 눌러 주세요."};
             if(beat.id=="Q003"&&progress.Has("plant")&&progress.Has("water")&&!progress.CanComplete("Q003"))
                 return beat.groups.Where(g=>g.label.Contains("파종·첫")||g.label.Contains("성장 중")).SelectMany(g=>g.lines).ToArray();
             if(beat.id=="Q002"&&progress.CanComplete("Q002")&&!progress.Get("Q002").accepted)
@@ -38,7 +39,7 @@ public static class ForestVillageStory
         var resident=ForestScenario.Text.residents.FirstOrDefault(r=>npc.displayName.Contains(r.name));
         if(resident==null)return npc.lines;
         var greeting=game!=null&&game.expedition!=null&&game.expedition.EndingASeen?ForestScenario.Speaker(ForestScenario.Text.afterA,resident.name):new string[0];
-        if(greeting.Length>0)return greeting.Concat(resident.lines.Take(1)).ToArray();
+        if(greeting.Length>0)return greeting;
         string[] moment=null;
         if(game!=null&&game.wallet!=null&&game.wallet.TotalRepaid>0)moment=resident.repaid;
         var expedition=game!=null?game.expedition:null;

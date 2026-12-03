@@ -6,15 +6,15 @@ using UnityEngine;
 public sealed class ForestQuestProgress : MonoBehaviour
 {
     public static readonly string[] Ids={"Q001","Q002","Q003","Q004","A101","A102","A103","A104","A105","B201","B202","B203","B204","B205","B206","S301","S302","S303"};
-    public static readonly string[] Titles={"\ube48\uc9d1\uc5d0 \ucf1c\uc9c4 \ubd88","\ucc98\uc74c \ubc88 \ub3c8","\ub0b4\uc77c \uba39\uc744 \uac83\uc744 \uc2ec\ub294 \ub0a0","\ubc14\ub78c\uc774 \uc62c\ub77c\uc624\ub294 \uc785\uad6c","\uc624\ub298 \ubc88 \ub3c8\uc758 \uc790\ub9ac","\uc232\uc774 \uc26c\ub294 \ub3d9\uc548","\uc808\ubc18\uc774 \ube44\uc5b4 \uc788\ub294 \uc7a5\ubd80","\uac1a\uc740 \ub4a4\uc5d0 \ub0a8\ub294 \uac83","\ub0b4 \uc774\ub984\uc73c\ub85c \ub0a8\ub294 \uc790\ub9ac","\ub3cc\uc544\uc624\ub294 \ucabd\uc744 \uac00\ub9ac\ud0a8 \ud45c\uc2dd","\ud759 \uc18d\uc758 \ubc18\ub4ef\ud55c \ubaa8\uc11c\ub9ac","\uac19\uc740 \ubd04\uc744 \uc801\uc740 \ub450 \uc7a5","\ub0b4\ub824\uac08 \uae38\uacfc \ub3cc\uc544\uc62c \ud3ed","\uc9c0\ub3c4\uc5d0\uc11c \ube44\uc5b4 \uc788\ub358 \ubc29","\ub9c8\uc9c0\ub9c9 \ud398\uc774\uc9c0\uc758 \uc8fc\uc5b4","\ub2a6\uac8c \uc628 \uc0ac\ub78c\uc758 \uc758\uc790","\uc870\uae08 \ub354 \ub053\uc778 \uc218\ud504","\ub3cc\uc544\uc624\ub294 \uae38\uc758 \uc791\uc740 \ube5b"};
+    public static readonly string[] Titles={"\ube48\uc9d1\uc5d0 \ucf1c\uc9c4 \ubd88","\ucc98\uc74c \ubc88 \ub3c8","물을 주고 기다리는 밭","\ubc14\ub78c\uc774 \uc62c\ub77c\uc624\ub294 \uc785\uad6c","\uc624\ub298 \ubc88 \ub3c8\uc758 \uc790\ub9ac","\uc232\uc774 \uc26c\ub294 \ub3d9\uc548","\uc808\ubc18\uc774 \ube44\uc5b4 \uc788\ub294 \uc7a5\ubd80","\uac1a\uc740 \ub4a4\uc5d0 \ub0a8\ub294 \uac83","\ub0b4 \uc774\ub984\uc73c\ub85c \ub0a8\ub294 \uc790\ub9ac","\ub3cc\uc544\uc624\ub294 \ucabd\uc744 \uac00\ub9ac\ud0a8 \ud45c\uc2dd","\ud759 \uc18d\uc758 \ubc18\ub4ef\ud55c \ubaa8\uc11c\ub9ac","\uac19\uc740 \ubd04\uc744 \uc801\uc740 \ub450 \uc7a5","\ub0b4\ub824\uac08 \uae38\uacfc \ub3cc\uc544\uc62c \ud3ed","\uc9c0\ub3c4\uc5d0\uc11c \ube44\uc5b4 \uc788\ub358 \ubc29","\ub9c8\uc9c0\ub9c9 \ud398\uc774\uc9c0\uc758 \uc8fc\uc5b4","\ub2a6\uac8c \uc628 \uc0ac\ub78c\uc758 \uc758\uc790","\uc870\uae08 \ub354 \ub053\uc778 \uc218\ud504","\ub3cc\uc544\uc624\ub294 \uae38\uc758 \uc791\uc740 \ube5b"};
     private static readonly string[] Events={"leader","ledger","equip","woodwork","woodcollected","woodsale","till","plant","water","grown","harvest","mineenter","depth10","return","settle","room","truth","controlsPrompt","controlsViewed"};
     [Serializable] public sealed class Entry { public string id; public bool accepted,completed; }
     [Serializable] public sealed class State
-    {public string trackedId;public int events;public float maxDepth;public bool inMine;public string plantedPlot;public Entry[] quests=Ids.Select(id=>new Entry{id=id}).ToArray();}
+    {public string[] heardLines; public string trackedId;public int events;public float maxDepth;public bool inMine;public string plantedPlot;public Entry[] quests=Ids.Select(id=>new Entry{id=id}).ToArray();}
     public ForestGameSession game;
     private State state=new State();
     public State Capture()=>JsonUtility.FromJson<State>(JsonUtility.ToJson(state));
-    public static bool Valid(State s)=>s==null||((string.IsNullOrEmpty(s.trackedId)||s.trackedId=="festival"||Ids.Contains(s.trackedId))&&(s.plantedPlot==null||s.plantedPlot.Length<=1024)&&s.events>=0&&s.events<(1<<Events.Length)&&ForestVoxelField.Finite(s.maxDepth)&&s.maxDepth>=0&&s.maxDepth<=1000&&s.quests!=null&&s.quests.Length==Ids.Length&&s.quests.All(q=>q!=null&&Ids.Contains(q.id)&&(!q.completed||q.accepted))&&s.quests.Select(q=>q.id).Distinct().Count()==Ids.Length);
+    public static bool Valid(State s)=>s==null||((s.heardLines==null||s.heardLines.Length<=2048&&s.heardLines.All(l=>l!=null&&l.Length<=4096))&&(string.IsNullOrEmpty(s.trackedId)||s.trackedId=="festival"||Ids.Contains(s.trackedId))&&(s.plantedPlot==null||s.plantedPlot.Length<=1024)&&s.events>=0&&s.events<(1<<Events.Length)&&ForestVoxelField.Finite(s.maxDepth)&&s.maxDepth>=0&&s.maxDepth<=1000&&s.quests!=null&&s.quests.Length==Ids.Length&&s.quests.All(q=>q!=null&&Ids.Contains(q.id)&&(!q.completed||q.accepted))&&s.quests.Select(q=>q.id).Distinct().Count()==Ids.Length);
     public void Restore(State s)
     {
         if(!Valid(s))throw new ArgumentException("Invalid task state");state=s==null?new State():JsonUtility.FromJson<State>(JsonUtility.ToJson(s));
@@ -24,6 +24,16 @@ public sealed class ForestQuestProgress : MonoBehaviour
     public bool SkipForQa(string id){var q=Get(id);if(q==null||q.completed)return false;q.accepted=q.completed=true;return true;}
 #endif
     public void ResetProgress()=>state=new State();
+    public void MarkDialogue(string line)
+    {
+        if (string.IsNullOrEmpty(line) || state.heardLines != null && state.heardLines.Contains(line)) return;
+        state.heardLines = (state.heardLines ?? new string[0]).Concat(new[] { line }).Take(2048).ToArray();
+    }
+    public string[] Unheard(string[] lines) => (lines ?? new string[0]).Where(l => state.heardLines == null || !state.heardLines.Contains(l)).ToArray();
+    public void EnsureWateringReward()
+    {
+        if (game != null && Get("Q002").completed && !game.HasTool(ForestPlayerInventory.WateringCan)) game.GrantTool(ForestPlayerInventory.WateringCan);
+    }
     public void Record(string name){int i=Array.IndexOf(Events,name);if(i>=0)state.events|=1<<i;}
     public bool Has(string name){int i=Array.IndexOf(Events,name);return i>=0&&(state.events&(1<<i))!=0;}
     public float MaxDepth => state.maxDepth;
@@ -82,6 +92,7 @@ public sealed class ForestQuestProgress : MonoBehaviour
     private void Update()
     {
         if(game==null||!game.IsPlaying||game.player==null)return;
+        EnsureWateringReward();
         if(game.tool!=null&&game.tool.Equipped)Record("equip");
         bool inside=false;float depth=0;
         if(game.expedition!=null){inside=game.expedition.mine.Contains(game.player.transform.position);depth=game.expedition.mine.Depth;}
@@ -100,7 +111,7 @@ public sealed class ForestQuestProgress : MonoBehaviour
         {
             case "Q001":return Has("leader")&&Has("ledger")&&Has("equip");
             case "Q002":return Has("woodwork")&&Has("woodcollected")&&Has("woodsale");
-            case "Q003":return Has("till")&&Has("plant")&&Has("water")&&Has("grown")&&Has("harvest");
+            case "Q003":return Has("water")&&Has("grown")&&Has("harvest");
             case "Q004":return Has("mineenter")&&state.maxDepth>=3&&Has("return");
             case "A101":return Has("ledger")&&game.wallet.IncomeTotal>0;
             case "A102":return game.wallet.IncomeKinds>=2;
@@ -123,12 +134,13 @@ public sealed class ForestQuestProgress : MonoBehaviour
     {
         var q=Get(id);
         if(q==null||q.completed||Hidden(id)||game==null||!ForestVillageStory.AssignedTo(id,game.ActiveNpc)||game.State!=ForestGameSession.ScreenState.Dialogue||game.ActiveNpc==null||!game.ActiveNpc.CanInteract(game))return false;
-        if(!q.accepted){q.accepted=true;state.trackedId=id;game.Notify("과제를 수락했습니다");ForestSounds.Play(ForestSoundId.QuestAccept);var t=ForestScenario.QuestText(id);game.narrative?.Show(t.title,t.Offer,t.choices);return true;}
+        game.MarkCurrentDialogue();
+        if(!q.accepted){q.accepted=true;state.trackedId=id;game.Notify("과제를 수락했습니다");ForestSounds.Play(ForestSoundId.QuestAccept);var t=ForestScenario.QuestText(id);var fresh=Unheard(t.Offer);if(fresh.Length>0)game.narrative?.Show(t.title,fresh,t.choices);else game.Resume();return true;}
         if(!CanComplete(id))return false;
         if(id=="S301"&&!game.resources.Remove(ForestResource.Wood,20)||id=="S303"&&!game.resources.Remove(ForestResource.Crystal,3))return false;
         if(id=="S302")
         {int left=5;for(int i=0;i<ForestMarket.ItemCount&&left>0;i++)if(ForestFarmProgress.IsCrop((ForestResource)i)){int n=Mathf.Min(left,game.resources.Count((ForestResource)i));if(n>0){game.resources.Remove((ForestResource)i,n);left-=n;}}}
-        q.completed=true;game.Notify("과제 완료 · "+Titles[Array.IndexOf(Ids,id)]);ForestSounds.Play(ForestSoundId.QuestComplete);var text=ForestScenario.QuestText(id);game.narrative?.Show(text.title,text.Thanks.Length>0?text.Thanks:new[]{Hint(id)},text.choices);return true;
+        q.completed=true;EnsureWateringReward();game.Notify("과제 완료 · "+Titles[Array.IndexOf(Ids,id)]);ForestSounds.Play(ForestSoundId.QuestComplete);var text=ForestScenario.QuestText(id);game.narrative?.Show(text.title,Unheard(text.Thanks.Length>0?text.Thanks:new[]{Hint(id)}));return true;
     }
     public bool Cancel(string id){var q=Get(id);if(q==null||q.completed||game==null||!ForestVillageStory.AssignedTo(id,game.ActiveNpc)||game.ActiveNpc==null||!game.ActiveNpc.CanInteract(game)||game.State!=ForestGameSession.ScreenState.Dialogue)return false;q.accepted=false;return true;}
     public string Hint(string id)
@@ -137,7 +149,7 @@ public sealed class ForestQuestProgress : MonoBehaviour
         {
             case "Q001":return "나루 대화 · 빚 장부 확인 · 도구 장착";
             case "Q002":return "벌목 · 목재 획득 · 상인에게 목재 판매";
-            case "Q003":return "E 경작 → 씨앗 심기 → 매일 물 주기 → 성장 → 괭이 수확";
+            case "Q003":return "괭이 수확 → 물뿌리개 좌클릭 → 30초 성장 → 괭이 수확";
             case "Q004":return "광산 진입 → 실제 깊이 3m → 지상 복귀";
             case "A101":return "장부를 확인하고 첫 판매 수익 얻기";
             case "A102":return "벌목·농사·채굴 중 두 종류의 자원 판매";

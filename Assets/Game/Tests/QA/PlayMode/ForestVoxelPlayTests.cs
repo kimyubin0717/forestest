@@ -286,7 +286,7 @@ public class ForestVoxelPlayTests
         try
         {
             var root=new GameObject("validation world");SceneManager.MoveGameObjectToScene(root,scene);var world=root.AddComponent(T("ForestVoxelWorld"));Call(world,"Initialize");Call(world,"Carve",new Vector3(8,6,8),1f);string before=JsonUtility.ToJson(Call(world,"Capture"));
-            foreach(float radius in new[]{float.NaN,float.PositiveInfinity,-1f,0f,.1f,3.1f})Assert.That(Call(world,"Carve",new Vector3(8,6,8),radius),Is.False);
+            foreach(float radius in new[]{float.NaN,float.PositiveInfinity,-1f,0f,.1f,4.1f})Assert.That(Call(world,"Carve",new Vector3(8,6,8),radius),Is.False);
             Assert.That(Call(world,"Carve",new Vector3(float.NaN,6,8),1f),Is.False);Assert.That(Call(world,"Dig",new Vector3(8,6,8),1f,0),Is.False);Assert.That(Call(world,"Dig",new Vector3(8,6,8),1f,6),Is.False);
             var state=Call(world,"Capture");var entries=(Array)Get(state,"density");Set(entries.GetValue(0),"key",int.MaxValue);Assert.That(Call(world,"CanRestore",state),Is.False);
             var exception=Assert.Throws<TargetInvocationException>(()=>Call(world,"Restore",state));Assert.That(exception.InnerException,Is.TypeOf<ArgumentException>());Assert.That(JsonUtility.ToJson(Call(world,"Capture")),Is.EqualTo(before));yield return null;

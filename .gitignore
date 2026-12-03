@@ -86,3 +86,7 @@ node_modules/
 *.before
 *.bak
 *.tmp
+
+# Required Windows runtime is intentionally included.
+!/01_플레이/
+!/01_플레이/**

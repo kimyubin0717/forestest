@@ -69,6 +69,11 @@ public sealed class ForestVoxelWorld : MonoBehaviour
     public double LastEditMilliseconds { get; private set; }
     private readonly Dictionary<Vector3Int,GameObject> chunks=new Dictionary<Vector3Int,GameObject>();
     private readonly List<Ore> ores=new List<Ore>();
+    private static readonly Vector3[] ExposureAxes={Vector3.up,Vector3.down,Vector3.left,Vector3.right,Vector3.forward,Vector3.back};
+    private static readonly Unity.Profiling.ProfilerMarker StreamMarker=new Unity.Profiling.ProfilerMarker("Forest.Mining.Stream");
+    private static readonly Unity.Profiling.ProfilerMarker OreMarker=new Unity.Profiling.ProfilerMarker("Forest.Mining.RefreshOres");
+    private readonly List<Vector3Int> shadeDone=new List<Vector3Int>(2);
+    private readonly List<Vector3Int> chunksToUnload=new List<Vector3Int>();
     private float nextStreaming;
     private Vector3? loadingPoint;
     private string Configuration => cells+"/"+spacing.ToString("R",System.Globalization.CultureInfo.InvariantCulture)+"/"+
@@ -162,9 +167,9 @@ public sealed class ForestVoxelWorld : MonoBehaviour
         if(Field==null)return;
         if(pendingShade.Count>0)
         {
-            int budget=2;var done=new List<Vector3Int>();
-            foreach(var key in pendingShade){if(budget--<=0)break;done.Add(key);if(chunks.ContainsKey(key))Rebuild(key);}
-            foreach(var key in done)pendingShade.Remove(key);
+            int budget=2;shadeDone.Clear();
+            foreach(var key in pendingShade){if(budget--<=0)break;shadeDone.Add(key);if(chunks.ContainsKey(key))Rebuild(key);}
+            foreach(var key in shadeDone)pendingShade.Remove(key);
         }
         EscapeGuard();
         bool menu=game!=null&&(game.State==ForestGameSession.ScreenState.Title||game.State==ForestGameSession.ScreenState.Worlds);   // nobody is in the mine
@@ -251,11 +256,13 @@ public sealed class ForestVoxelWorld : MonoBehaviour
     public bool Settled=>Field==null||!streamBacklog&&pendingShade.Count==0;
     private void Stream(bool force)
     {
+        using(StreamMarker.Auto())
+        {
         var observerPosition=Observer;
         // A landing (load, portal, Home) must have its floor now, but only around the landing point.
         bool landing=loadingPoint.HasValue;float range=landing?Mathf.Min(loadDistance,24f):loadDistance;
         // Main mine: the soil filling the chamber floor opening is built whole as soon as the player is near the mine.
-        var tube=GetComponent<ForestContinuousMine>();bool nearOpening=false;
+        TryGetComponent<ForestContinuousMine>(out var tube);bool nearOpening=false;
         if(tube!=null&&tube.mine!=null&&Field.ZoneDistance!=null)
         {
             if(openingChunks==null||openingField!=Field)
@@ -266,9 +273,17 @@ public sealed class ForestVoxelWorld : MonoBehaviour
             }
             nearOpening=Vector3.Distance(transform.InverseTransformPoint(tube.mine.entrance.position),observerPosition)<ForestContinuousMine.OpeningPreloadDistance;
         }
-        if(!landing)foreach(var key in chunks.Keys.ToArray())
-            if(!(nearOpening&&openingChunks.Contains(key))&&Vector3.Distance(((Vector3)key*chunkSize+Vector3.one*chunkSize*.5f)*spacing,observerPosition)>loadDistance+chunkSize*spacing*2){DestroyChunk(chunks[key]);chunks.Remove(key);}
-        int checkedCount=0;var budget=System.Diagnostics.Stopwatch.StartNew();streamBacklog=false;
+        chunksToUnload.Clear();
+        if(!landing)
+        {
+            foreach(var pair in chunks)
+            {
+                var key=pair.Key;
+                if(!(nearOpening&&openingChunks.Contains(key))&&Vector3.Distance(((Vector3)key*chunkSize+Vector3.one*chunkSize*.5f)*spacing,observerPosition)>loadDistance+chunkSize*spacing*2)chunksToUnload.Add(key);
+            }
+            foreach(var key in chunksToUnload){DestroyChunk(chunks[key]);chunks.Remove(key);}
+        }
+        int checkedCount=0;long began=System.Diagnostics.Stopwatch.GetTimestamp();streamBacklog=false;
         for(int z=0;z<cells.z;z+=chunkSize)for(int y=0;y<cells.y;y+=chunkSize)for(int x=0;x<cells.x;x+=chunkSize)
         {
             var c=new Vector3Int(x/chunkSize,y/chunkSize,z/chunkSize);
@@ -277,10 +292,11 @@ public sealed class ForestVoxelWorld : MonoBehaviour
             if(exists){if(force)Rebuild(c);continue;}
             if(noSurface.Contains(c))continue;
             // ~5 ms of building per frame; the rest continues next frame (48 chunks at once was a 100+ ms hitch)
-            if(!force&&!landing&&(budget.Elapsed.TotalMilliseconds>StreamBudgetMs||checkedCount>=400)){streamBacklog=true;continue;}
+            if(!force&&!landing&&((System.Diagnostics.Stopwatch.GetTimestamp()-began)*1000.0/System.Diagnostics.Stopwatch.Frequency>StreamBudgetMs||checkedCount>=400)){streamBacklog=true;continue;}
             checkedCount++;
             if(HasNoSurface(c)){noSurface.Add(c);continue;}
             Rebuild(c);
+        }
         }
     }
     private void Rebuild(Vector3Int key)
@@ -332,21 +348,25 @@ public sealed class ForestVoxelWorld : MonoBehaviour
     private bool Exposed(Ore ore)
     {
         if(Field.IsExteriorTrim(Vector3Int.RoundToInt(ore.position/spacing)))return false;
-        foreach(var axis in new[]{Vector3.up,Vector3.down,Vector3.left,Vector3.right,Vector3.forward,Vector3.back})
+        foreach(var axis in ExposureAxes)
             if(Field.Sample(ore.position+axis*ore.scale)<0)return true;
         return false;
     }
     private void RefreshOres()
     {
+        using(OreMarker.Auto())
+        {
+        var observerPosition=Observer;
         foreach(var ore in ores)
         {
             if(ore.remaining==0){Remove(ore);continue;}
             // Distance first: the density samples below are the costly part and far ores never show anyway.
-            if(Vector3.Distance(Observer,ore.position)>loadDistance){if(ore.instance!=null)Remove(ore);continue;}
-            if(ore.hits<ore.definition.durability&&Exposed(ore)&&Field.Sample(ore.position-Vector3.up*(ore.scale+.15f))<0&&
+            if(Vector3.Distance(observerPosition,ore.position)>loadDistance){if(ore.instance!=null)Remove(ore);continue;}
+            bool exposed=ore.hits<ore.definition.durability&&Exposed(ore);
+            if(exposed&&Field.Sample(ore.position-Vector3.up*(ore.scale+.15f))<0&&
                 Field.Sample(ore.position)<-ore.scale)ore.hits=ore.definition.durability;
-            bool visible=ore.hits>=ore.definition.durability||Exposed(ore);
-            if(!visible||Vector3.Distance(Observer,ore.position)>loadDistance){Remove(ore);continue;}
+            bool visible=ore.hits>=ore.definition.durability||exposed;
+            if(!visible){Remove(ore);continue;}
             if(ore.instance!=null)continue;
             var root=new GameObject("Ore "+ore.id+" "+ore.definition.displayName);root.transform.SetParent(transform,false);root.transform.localPosition=ore.position;
             root.transform.localRotation=Quaternion.Euler(0,ore.yaw,0);
@@ -357,6 +377,7 @@ public sealed class ForestVoxelWorld : MonoBehaviour
             root.AddComponent<SphereCollider>().radius=ore.scale;
             ore.instance=root.AddComponent<ForestVoxelOre>();ore.instance.world=this;ore.instance.id=ore.id;
             root.GetComponent<Collider>().enabled=ore.hits<ore.definition.durability;
+        }
         }
     }
     internal void RetireOresInLegacyTunnel(Vector3 start,Vector3 end,float radius)

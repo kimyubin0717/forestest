@@ -13,12 +13,16 @@ public static class ForestVoxelMining
         }
         // A bucket contacting ore works that ore; it must not delete its surrounding terrain.
         if(targets.Count>0){foreach(var ore in targets)for(int i=0;i<3;i++)worked|=ore.world.HitOre(ore.id,5);}
-        else foreach(var world in worlds)worked|=world.Dig(point,1.1f,5);
+        else foreach(var world in worlds)
+        {
+            bool dug=world.Dig(point,DigRadius(5),5);worked|=dug;
+            if(dug)world.GetComponent<ForestContinuousMine>()?.TryRevealSecretRoom(point,DigRadius(5));
+        }
         if(worked)ForestWorkEffects.Play(targets.Count>0?ForestWorkEffects.Effect.Ore:ForestWorkEffects.Effect.Soil,point,Vector3.up,1.6f);
         return worked;
     }
-    /// <summary>도구 등급별 굴착 반경(m): 곡괭이 T2 0.85, 드릴 T3 1.0, 폭발 드릴 T4 2.0(넓은 범위).</summary>
-    public static float DigRadius(int tier)=>tier==1?.65f:tier==2?.85f:tier==3?1f:tier==4?2f:1.1f;
+    /// <summary>도구 등급별 굴착 반경(m): 곡괭이 T2 0.85, 드릴 T3 1.0, 폭발 드릴 T4 2.0, 굴착기 T5 4.0(폭·깊이 각각 2배).</summary>
+    public static float DigRadius(int tier)=>tier==1?.65f:tier==2?.85f:tier==3?1f:tier==4?2f:4f;
     private static readonly Dictionary<int,float> NextHit=new Dictionary<int,float>();
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]private static void Reset(){NextHit.Clear();}
     public static bool TryHit(ForestGameSession game,Collider collider,Vector3 point)
@@ -30,7 +34,10 @@ public static class ForestVoxelMining
         int tier=ForestDigCell.HeldTier(game);if(tier==0)return true;
         var camera=game.tool.viewCamera.transform;var delta=point-camera.position;
         // Both gesture and powered tools must hit the first solid obstacle within reach.
-        if(delta.magnitude>2.7f||!Physics.Raycast(camera.position,delta.normalized,out var first,delta.magnitude+.03f,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore)||first.collider!=collider)return true;
+        if(delta.magnitude>2.7f||!Physics.Raycast(camera.position,delta.normalized,out var first,delta.magnitude+.03f,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore))return true;
+        // Neighbouring chunk meshes overlap on their shared seam, so the first hit may be the next chunk of the same
+        // soil. Soil accepts any chunk of this world; ore and anything else (a wall in front) must be the touched collider.
+        if(first.collider!=collider&&!(ore==null&&first.collider.GetComponentInParent<ForestVoxelChunk>() is ForestVoxelChunk seam&&seam.world==world))return true;
         int key=game.GetInstanceID();if(NextHit.TryGetValue(key,out float next)&&Time.time<next)return true;
         NextHit[key]=Time.time+(tier>=3?(tier==4?.45f:.18f):.3f);
         // With the arms fixed on screen, the ground's dust and a hard-attack strike sound carry the hit.

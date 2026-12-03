@@ -15,13 +15,15 @@ public sealed class ForestShop : MonoBehaviour
     [Header("자원 판매가 · 기존 9종 다음 밀, 감자, 양배추, 딸기")]
     public int[] sellPrices = { 35, 25, 20, 25, 30, 20, 20, 25, 5, 20, 20, 25, 30 };
 
+    [Min(0)] public float woodPriceMultiplier = 10f, cropPriceMultiplier = 10f, mineralPriceMultiplier = 1.5f;
     public int SalePrice(ForestResource item)
     {
         int index = (int)item;
         if (index < 0 || index >= ForestMarket.ItemCount) return 0;
-        foreach (var world in ForestVoxelWorld.For(game)) { int price = world.SalePrice(item); if (price >= 0) return price; }
-        if (sellPrices == null || index >= sellPrices.Length) return 0;
-        int basePrice = Mathf.Max(0, sellPrices[index]);
+        int basePrice = sellPrices != null && index < sellPrices.Length ? Mathf.Max(0, sellPrices[index]) : 0;
+        foreach (var world in ForestVoxelWorld.For(game)) { int price = world.SalePrice(item); if (price >= 0) { basePrice = price; break; } }
+        float multiplier = item == ForestResource.Wood ? woodPriceMultiplier : ForestFarmProgress.IsCrop(item) ? cropPriceMultiplier : index >= (int)ForestResource.Coal ? mineralPriceMultiplier : 1f;
+        basePrice = Mathf.RoundToInt(basePrice * multiplier);
         return index >= 13 ? basePrice : game != null && game.market != null ? game.market.Price(item, basePrice) : basePrice;
     }
 

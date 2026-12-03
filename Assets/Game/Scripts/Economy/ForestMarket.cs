@@ -13,6 +13,9 @@ public sealed class ForestMarket : MonoBehaviour
         public int randomState;
     }
     public const int Minimum = 60, Maximum = 160;
+    public const int CropMinimum = 40, CropMaximum = 200;
+    public static int MinimumFor(ForestResource item) => ForestFarmProgress.IsCrop(item) ? CropMinimum : Minimum;
+    public static int MaximumFor(ForestResource item) => ForestFarmProgress.IsCrop(item) ? CropMaximum : Maximum;
     private int[] percentages = new int[ItemCount];
     private int[] previous = new int[ItemCount];
     private uint randomState;
@@ -32,11 +35,13 @@ public sealed class ForestMarket : MonoBehaviour
         for (int i = 0; i < ItemCount; i++)
         {
             previous[i] = Percentage((ForestResource)i);
-            int shift = Next(25) + 1;
+            var item = (ForestResource)i;
+            int min = MinimumFor(item), max = MaximumFor(item);
+            int shift = Next(ForestFarmProgress.IsCrop(item) ? 40 : 25) + 1;
             int direction = Next(2) == 0 ? -1 : 1;
             int next = previous[i] + shift * direction;
-            if (next < Minimum || next > Maximum) next = previous[i] - shift * direction;
-            percentages[i] = Mathf.Clamp(next, Minimum, Maximum);
+            if (next < min || next > max) next = previous[i] - shift * direction;
+            percentages[i] = Mathf.Clamp(next, min, max);
         }
     }
     public int Percentage(ForestResource item)
@@ -56,7 +61,9 @@ public sealed class ForestMarket : MonoBehaviour
     public static bool IsValid(Snapshot data) => data != null && data.percentages != null && data.previous != null &&
         (data.percentages.Length == ItemCount || data.percentages.Length == LegacyItemCount || data.percentages.Length == 13) &&
         data.previous.Length == data.percentages.Length && data.randomState != 0 &&
-        Array.TrueForAll(data.percentages, n => n >= Minimum && n <= Maximum) && Array.TrueForAll(data.previous, n => n >= Minimum && n <= Maximum);
+        ValidPercentages(data.percentages) && ValidPercentages(data.previous);
+    private static bool ValidPercentages(int[] values)
+    { for (int i = 0; i < values.Length; i++) if (values[i] < MinimumFor((ForestResource)i) || values[i] > MaximumFor((ForestResource)i)) return false; return true; }
     public void Restore(Snapshot data)
     {
         if (!IsValid(data)) throw new ArgumentException("Invalid market save");

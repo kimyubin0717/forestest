@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using UnityEngine;
 
 public sealed class ForestNarrative : MonoBehaviour
@@ -22,6 +22,7 @@ public sealed class ForestNarrative : MonoBehaviour
     public void Next()
     {
         if(!Active)return;
+        game.quests?.MarkDialogue(Lines[Page]);
         if(Page+1<Lines.Length){Page++;return;}
         if(Choices.Length>0)return;
         Finish();
@@ -29,7 +30,8 @@ public sealed class ForestNarrative : MonoBehaviour
     public void Choose(int index)
     {
         if(!Active||Page!=Lines.Length-1||index<0||index>=Choices.Length)return;
-        Lines=Choices[index].lines;Page=0;Choices=new ForestScenario.Choice[0];
+        game.quests?.MarkDialogue(Lines[Page]);
+        Lines=game.quests!=null?game.quests.Unheard(Choices[index].lines):Choices[index].lines;Page=0;Choices=new ForestScenario.Choice[0];if(Lines.Length==0)Finish();
     }
     public void Finish(){bool ending=returnTo==ForestGameSession.ScreenState.Success;bool opening=game!=null&&game.opening!=null&&game.opening.Active;Clear();if(!ending){if(opening)game.quests?.Record("controlsPrompt");game.Resume();}}
     public void Ending()

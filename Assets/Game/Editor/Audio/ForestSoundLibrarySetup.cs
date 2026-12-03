@@ -49,7 +49,7 @@ public static class ForestSoundLibrarySetup
             bool loop = music || pair.Key.EndsWith("_Loop"), ambience = music || pair.Key.StartsWith("Ambience/");
             Measure(clip, out float rms, out float peak, out float lead);
             if (music) { SetLoad(asset, AudioClipLoadType.Streaming); clip = AssetDatabase.LoadAssetAtPath<AudioClip>(asset); }
-            float target = music ? MusicDb : ambience ? AmbienceDb : loop ? LoopDb : OneShotDb;
+            float target = pair.Key.StartsWith("UI/") ? -32f : music ? MusicDb : ambience ? AmbienceDb : loop ? LoopDb : OneShotDb;
             // Reach the target; if that pushes transients past -1 dBFS the runtime soft-limits them instead of capping the gain.
             // Music is never boosted: its gain becomes AudioSource volume, which stops at 1.
             float gainDb = music ? Mathf.Min(target - rms, 0f) : Mathf.Min(target - rms, 12f);

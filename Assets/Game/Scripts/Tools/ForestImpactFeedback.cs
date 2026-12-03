@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 public sealed class ForestImpactFeedback : MonoBehaviour
@@ -12,8 +11,6 @@ public sealed class ForestImpactFeedback : MonoBehaviour
     public float soundVolume = .25f;
     public int particleCount = 12;
     public int EmissionCount { get; private set; }
-    private sealed class Chip { public Transform transform; public Vector3 velocity; public float life, maxLife; public Vector3 scale; }
-    private readonly List<Chip> chips = new List<Chip>();
     private AudioSource audioSource;
     private AudioClip woodSound, stoneSound;
     private void Awake()
@@ -40,20 +37,6 @@ public sealed class ForestImpactFeedback : MonoBehaviour
         EmissionCount++;
         // 파티클 이펙트: 벌목 톱밥·낙엽, 채굴 돌가루·불꽃, 흙 먼지 (ForestWorkEffects)
         ForestWorkEffects.Play(kind==ForestWorkTree.WorkKind.Ore?ForestWorkEffects.Effect.Ore:(kind==ForestWorkTree.WorkKind.Soil||kind==ForestWorkTree.WorkKind.Digging)?ForestWorkEffects.Effect.Soil:ForestWorkEffects.Effect.Wood,point,normal,valid?1f:.4f);
-        Material material=kind==ForestWorkTree.WorkKind.Ore?stoneMaterial:(kind==ForestWorkTree.WorkKind.Soil||kind==ForestWorkTree.WorkKind.Digging)?soilMaterial:woodMaterial;
-        int count=valid?particleCount:Mathf.Max(3,particleCount/3);
-        for(int i=0;i<count;i++)
-        {
-            if(chips.Count>=80)break;
-            var obj=new GameObject(kind==ForestWorkTree.WorkKind.Ore?"Stone fragment":"Work fragment");
-            obj.transform.SetParent(transform);obj.transform.position=point+normal*.035f;
-            obj.transform.rotation=Random.rotation;
-            obj.AddComponent<MeshFilter>().sharedMesh=debrisMesh;
-            obj.AddComponent<MeshRenderer>().sharedMaterial=kind==ForestWorkTree.WorkKind.Ore&&i%3==0?sparkMaterial:material;
-            float size=Random.Range(.025f,.065f);var scale=new Vector3(size,size*(kind==ForestWorkTree.WorkKind.Tree?2:.8f),size*.55f);
-            obj.transform.localScale=scale;
-            chips.Add(new Chip {transform=obj.transform,velocity=normal*Random.Range(.5f,1.8f)+Random.insideUnitSphere*1.2f+Vector3.up*.7f,life=.55f,maxLife=.55f,scale=scale});
-        }
         var sound=kind==ForestWorkTree.WorkKind.Ore?ForestSoundId.PickaxeHit:kind==ForestWorkTree.WorkKind.Soil?ForestSoundId.Till:kind==ForestWorkTree.WorkKind.Digging?ForestSoundId.SoilDig:ForestSoundId.AxeHit;
         if(ForestSounds.Play(sound,point,valid?1f:.6f))return;
         if(audioSource!=null)
@@ -81,17 +64,5 @@ public sealed class ForestImpactFeedback : MonoBehaviour
         ForestAudioSettings.PlayEffect(audioSource, woodSound, soundVolume * .55f);
     }
 
-    private void Update()
-    {
-        for(int i=chips.Count-1;i>=0;i--)
-        {
-            var chip=chips[i];chip.life-=Time.deltaTime;
-            if(chip.life<=0){Destroy(chip.transform.gameObject);chips.RemoveAt(i);continue;}
-            chip.velocity+=Vector3.down*5f*Time.deltaTime;
-            chip.transform.position+=chip.velocity*Time.deltaTime;
-            chip.transform.Rotate(new Vector3(125,210,75)*Time.deltaTime);
-            chip.transform.localScale=chip.scale*Mathf.Clamp01(chip.life/chip.maxLife*2f);
-        }
-    }
     private void OnDestroy(){if(woodSound!=null)Destroy(woodSound);if(stoneSound!=null)Destroy(stoneSound);}
 }

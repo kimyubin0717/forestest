@@ -157,7 +157,7 @@ public sealed class ForestVoxelField
     {
         LastPrimary.Clear();
         var dirty = new HashSet<Vector3Int>();
-        if (!Finite(center.x) || !Finite(center.y) || !Finite(center.z) || !Finite(radius) || radius < Spacing || radius > 3 || chunkSize < 1) return dirty;
+        if (!Finite(center.x) || !Finite(center.y) || !Finite(center.z) || !Finite(radius) || radius < Spacing || radius > 4 || chunkSize < 1) return dirty;
         var min = Vector3Int.Max(Vector3Int.one, Vector3Int.FloorToInt((center-Vector3.one*radius)/Spacing));
         var max = Vector3Int.Min(Size-Vector3Int.one, Vector3Int.CeilToInt((center+Vector3.one*radius)/Spacing));
         for (int z=min.z;z<=max.z;z++) for(int y=min.y;y<=max.y;y++) for(int x=min.x;x<=max.x;x++)

@@ -198,18 +198,13 @@ public sealed class ForestVehicle : MonoBehaviour
         Drive(new Vector2((k.dKey.isPressed ? 1 : 0) - (k.aKey.isPressed ? 1 : 0),
             (k.wKey.isPressed ? 1 : 0) - (k.sKey.isPressed ? 1 : 0)), Time.deltaTime);
         if (kind != VehicleKind.Excavator) return;
-        if (Mouse.current != null && Mouse.current.rightButton.isPressed) Dig();
+        if (Mouse.current != null && (Mouse.current.leftButton.isPressed || Mouse.current.rightButton.isPressed)) Dig();
         float axis = (k.rKey.isPressed ? 1 : 0) - (k.fKey.isPressed ? 1 : 0);
         if (boom != null) RotateJoint(boom, axis * 25 * Time.deltaTime, -25, 20);
         if (stick != null) RotateJoint(stick, ((k.tKey.isPressed ? 1 : 0) - (k.gKey.isPressed ? 1 : 0)) * 25 * Time.deltaTime, -25, 25);
         if (slew != null) slew.localRotation = Quaternion.Euler(0, Mathf.Clamp(Mathf.DeltaAngle(0, slew.localEulerAngles.y) +
             ((k.qKey.isPressed ? -1 : 0) + (k.zKey.isPressed ? 1 : 0)) * 30 * Time.deltaTime, -50, 50), 0);
-        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
-        {
-            var mine = game.expedition?.mine?.continuousTerrain;
-            if (mine != null && (mine.mine.Contains(transform.position) || mine.terrain.Contains(transform.position))) mine.TryAutoExcavate();
-            else game.Notify("본 광산 안에서 좌클릭하면 전체 자동 굴착을 시작합니다");
-        }
+
     }
     private static void RotateJoint(Transform joint, float delta, float min, float max)
     { joint.localRotation = Quaternion.Euler(Mathf.Clamp(Mathf.DeltaAngle(0, joint.localEulerAngles.x) + delta, min, max), 0, 0); }
@@ -217,7 +212,7 @@ public sealed class ForestVehicle : MonoBehaviour
     {
         if (kind != VehicleKind.Excavator || Mounted(game) != this || !game.CanControl || bucket == null || Time.time < nextDig) return false;
         nextDig = Time.time + .45f;
-        var hits = Physics.OverlapSphere(bucket.position, .75f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+        var hits = Physics.OverlapSphere(bucket.position, ForestVoxelMining.DigRadius(5), Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
         bool hit = false;
         foreach (var cell in hits.Select(c => c.GetComponentInParent<ForestDigCell>()).Where(c => c != null).Distinct())
             hit |= cell.TryWork(5, 3);

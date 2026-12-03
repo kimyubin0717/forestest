@@ -20,9 +20,9 @@ RenderSettings:
   m_FogDensity: 0.0025
   m_LinearFogStart: 200
   m_LinearFogEnd: 600
-  m_AmbientSkyColor: {r: 0.65, g: 0.75, b: 0.69, a: 1}
-  m_AmbientEquatorColor: {r: 0.45, g: 0.47, b: 0.42, a: 1}
-  m_AmbientGroundColor: {r: 0.25, g: 0.24, b: 0.21, a: 1}
+  m_AmbientSkyColor: {r: 0.7, g: 0.68, b: 0.6, a: 1}
+  m_AmbientEquatorColor: {r: 0.7, g: 0.68, b: 0.6, a: 1}
+  m_AmbientGroundColor: {r: 0.5, g: 0.44, b: 0.36, a: 1}
   m_AmbientIntensity: 1
   m_AmbientMode: 1
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
@@ -41653,7 +41653,7 @@ MonoBehaviour:
   stick: {fileID: 74388197}
   bucketPivot: {fileID: 74388196}
   slew: {fileID: 74388194}
-  price: 9000
+  price: 30000
   startsOwned: 0
   initialPosition: {x: 2, y: 0.9878073, z: 143}
   initialRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -68063,7 +68063,7 @@ MonoBehaviour:
   savedPrices: 000000002c0100002c010000fa000000fa000000f40100000000000000000000
   savedEfficiencies: 0100000001000000010000000100000001000000020000000000000000000000
   savedMoney: 0
-  savedDebt: 10000
+  savedDebt: 500000
   settingsTransferred: 1
 --- !u!114 &747699030
 MonoBehaviour:
@@ -68138,7 +68138,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestWallet
   initialMoney: 0
-  initialDebt: 10000
+  initialDebt: 500000
 --- !u!114 &747699034
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -182747,6 +182747,9 @@ MonoBehaviour:
   inventory: {fileID: 6683831489951125060}
   wallet: {fileID: 747699033}
   sellPrices: 640000002c01000014000000190000001e000000140000001400000019000000050000001400000014000000190000001e000000f4010000e8030000e8030000d0070000b80b00008813000010270000
+  woodPriceMultiplier: 10
+  cropPriceMultiplier: 10
+  mineralPriceMultiplier: 1.5
 --- !u!4 &2018845848
 Transform:
   m_ObjectHideFlags: 0

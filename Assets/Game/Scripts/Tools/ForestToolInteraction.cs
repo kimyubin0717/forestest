@@ -31,6 +31,13 @@ public sealed class ForestToolInteraction : MonoBehaviour
             if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame){var gate=ForestMinePortal.Focused(tool.game);if(gate!=null)gate.Interact();else ForestVehicle.Mounted(tool.game).TryDismount();}
             return;
         }
+        if (tool.game != null && tool.game.SelectedSlot == ForestPlayerInventory.WateringCan && tool.Equipped && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            var crop = ForestCropPlant.Focused(tool.game);
+            if (crop != null) crop.InteractGrowth(tool.game);
+            else tool.game.Notify("빈 밭을 가까이서 바라보고 좌클릭하세요");
+            return;
+        }
         FocusedPickup = null;
         if (tool.viewCamera != null && Physics.Raycast(
             tool.viewCamera.transform.position, tool.viewCamera.transform.forward,

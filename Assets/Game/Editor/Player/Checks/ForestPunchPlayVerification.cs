@@ -34,6 +34,7 @@ public static class ForestPunchPlayVerification
         Set("rightStarted", float.IsPositiveInfinity(rightAge) ? float.NegativeInfinity : Time.time - rightAge);
         rig.SetMotion(0, false); punch.SendMessage("LateUpdate");
     }
+    static Vector2 Screen(Vector3 local) => new Vector2(local.x / local.z, local.y / local.z);
     static Vector3 Hand(bool left) => rig.tool.viewCamera.transform.InverseTransformPoint((left ? rig.leftHand : rig.rightHand).position);
     static void Click(MouseButton button)
     {
@@ -65,6 +66,15 @@ public static class ForestPunchPlayVerification
         Application.runInBackground = true; EditorApplication.QueuePlayerLoopUpdate(); if (++frames < 18) return;
         try
         {
+            if (previewStage >= 3)
+            {
+                // Skinned hands render one frame late, so hold each close-wall pose for a few frames.
+                Sample(previewStage == 4 ? .10f : float.PositiveInfinity, float.PositiveInfinity);
+                if (Time.frameCount < previewFrame + 3) return;
+                Capture(previewStage == 3 ? "CloseWallRest" : "CloseWallPunch");
+                if (previewStage == 3) { previewStage = 4; previewFrame = Time.frameCount; return; }
+                UnityEngine.Object.DestroyImmediate(obstacle); Finish(null); return;
+            }
             if (previewStage > 0)
             {
                 Sample(previewStage == 1 ? .10f : float.PositiveInfinity, previewStage == 2 ? .10f : float.PositiveInfinity);
@@ -76,7 +86,7 @@ public static class ForestPunchPlayVerification
                 Check(Vector3.Distance(center, left ? rig.leftHand.position : rig.rightHand.position) < .035f, "Rendered sphere hand follows the extended " + (left ? "left" : "right") + " bone");
                 Capture(left ? "LeftPunch" : "RightPunch");
                 if (previewStage == 1) { previewStage = 2; previewFrame = Time.frameCount; return; }
-                Finish(null); return;
+                obstacle.SetActive(true); Physics.SyncTransforms(); previewStage = 3; previewFrame = Time.frameCount; return;
             }
             checks.Clear(); Directory.CreateDirectory(Folder);
             game = UnityEngine.Object.FindFirstObjectByType<ForestGameSession>(); game.StartGame();
@@ -120,7 +130,20 @@ public static class ForestPunchPlayVerification
             Check(Hand(true).z<.66f && Vector3.Distance(rig.leftHand.position,obstacle.GetComponent<Collider>().ClosestPoint(rig.leftHand.position))>.09f, "The fist stops before a nearby wall without penetrating");
             Check(game.tool.feedback.EmissionCount==emitted+1, "Contact plays one impact response");
             punch.SendMessage("LateUpdate"); Check(game.tool.feedback.EmissionCount==emitted+1, "One punch cannot emit repeated impacts against the same wall");
-            UnityEngine.Object.DestroyImmediate(obstacle);
+            // Hugging a wall: front face 0.30m ahead, as close as the 0.28m capsule allows.
+            Sample(float.PositiveInfinity,float.PositiveInfinity);
+            obstacle.transform.position = game.tool.viewCamera.transform.TransformPoint(new Vector3(0,-.12f,.34f)); Physics.SyncTransforms();
+            var wallRenderer = obstacle.GetComponent<MeshRenderer>(); wallRenderer.material.color = new Color(.55f,.15f,.12f); wallRenderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            Sample(float.PositiveInfinity,float.PositiveInfinity); Vector3 restL = Hand(true), restR = Hand(false);
+            emitted = game.tool.feedback.EmissionCount; Check(punch.TryPunch(true), "Punch can begin while hugging a wall");
+            Sample(.10f,float.PositiveInfinity);
+            Check(Hand(true).z > restL.z && Hand(true).z > .2f && Screen(Hand(true)).magnitude < .2f && Screen(restL).magnitude > .9f, "Hugging a wall, the left fist still visibly extends forward to the screen centre (depth " + restL.z.ToString("F3") + " -> " + Hand(true).z.ToString("F3") + ", screen " + Screen(restL).ToString("F2") + " -> " + Screen(Hand(true)).ToString("F2") + ")");
+            Check(Vector3.Distance(rig.leftHand.position,obstacle.GetComponent<Collider>().ClosestPoint(rig.leftHand.position))>.07f, "The close-range fist stays at the wall surface");
+            Check(game.tool.feedback.EmissionCount==emitted+1, "Close-range punch plays one impact response");
+            punch.SendMessage("LateUpdate"); Check(game.tool.feedback.EmissionCount==emitted+1, "Close-range punch does not repeat impacts");
+            Sample(.4f,.10f); Check(Hand(false).z > restR.z && Screen(Hand(false)).magnitude < .2f && Screen(restR).magnitude > .9f, "Hugging a wall, the right fist also extends");
+            Sample(.4f,.4f); Check(Vector3.Distance(Hand(true),restL)<.01f, "Close-range fist returns to its rest pose");
+            obstacle.SetActive(false); Physics.SyncTransforms(); // Re-enabled for the delayed close-range captures.
             Check(rig.firstPersonAnimator.GetComponentsInChildren<SkinnedMeshRenderer>().Select(r=>r.sharedMesh).SequenceEqual(meshes), "Approved arm and sphere-hand mesh references are unchanged");
             string[] hashes=File.ReadAllLines(Folder+"/model-fbx-hashes.txt");
             string[] models={"Assets/Generated/Blender/WhiteBigWalkBody.fbx","Assets/Generated/Blender/WhiteBigWalkFirstPerson.fbx"};

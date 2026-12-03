@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Reflection;
 using NUnit.Framework;
 using UnityEditor.SceneManagement;
@@ -21,19 +21,21 @@ public class ForestLifeProgressTests
     }
     [TearDown]public void Cleanup(){if(discoverable&&plant!=null)UnityEngine.Object.DestroyImmediate(plant.gameObject);discoverable=false;EditorSceneManager.ClosePreviewScene(scene);}
     private void MakeDiscoverable(){SceneManager.MoveGameObjectToScene(plant.gameObject,SceneManager.GetActiveScene());discoverable=true;}
-    [Test]public void AWateringAdvancesOnlyOneGrowthDayEvenAfterSeveralDays()
+    [Test]public void LegacyGrowingPlotMigratesToThirtySecondsWithoutCalendarGrowth()
     {
-        var state=Activator.CreateInstance(T("ForestFarmProgress+PlotState"));Set(state,"phase",2);Set(state,"wateredDay",1);Set(state,"lastDay",1);Call(plant,"RestoreGrowth",state);
-        Call(clock,"Restore",3,8f);Call(plant,"AdvanceGrowth");var actual=Call(plant,"CaptureGrowth");Assert.That(Get(actual,"growth"),Is.EqualTo(1));
-        Call(plant,"AdvanceGrowth");Assert.That(Get(Call(plant,"CaptureGrowth"),"growth"),Is.EqualTo(1));
-        Call(clock,"Restore",4,8f);Call(plant,"AdvanceGrowth");Assert.That(Get(Call(plant,"CaptureGrowth"),"growth"),Is.EqualTo(1),"No water means no additional growth");
+        var state=Activator.CreateInstance(T("ForestFarmProgress+PlotState"));Set(state,"phase",2);Set(state,"wateredDay",1);Call(plant,"RestoreGrowth",state);
+        Assert.That(Get(Call(plant,"CaptureGrowth"),"remaining"),Is.EqualTo(30f));
+        Call(clock,"Restore",4,8f);Call(plant,"AdvanceGrowth");Assert.That(Get(Call(plant,"CaptureGrowth"),"remaining"),Is.EqualTo(30f));
+        Call(plant,"AdvanceSeconds",29f);Assert.That(Get(Call(plant,"CaptureGrowth"),"phase"),Is.EqualTo(2));
+        Call(plant,"AdvanceSeconds",1f);Assert.That(Get(Call(plant,"CaptureGrowth"),"phase"),Is.EqualTo(3));
     }
-    [Test]public void ThreeWateredDaysProduceMatureCropAndPreserveJsonState()
+    [Test]public void ThirtySecondTimerPreservesJsonStateAndRejectsInvalidElapsedTime()
     {
-        var state=Activator.CreateInstance(T("ForestFarmProgress+PlotState"));Set(state,"phase",2);
-        for(int day=1;day<=3;day++){Set(state,"lastDay",day);Set(state,"wateredDay",day);Call(plant,"RestoreGrowth",state);Call(clock,"Restore",day+1,8f);state=Call(plant,"CaptureGrowth");}
-        Assert.That(Get(state,"phase"),Is.EqualTo(3));Assert.That(Get(state,"growth"),Is.EqualTo(3));
-        string json=JsonUtility.ToJson(state);Call(plant,"RestoreGrowth",JsonUtility.FromJson(json,state.GetType()));Assert.That(JsonUtility.ToJson(Call(plant,"CaptureGrowth")),Is.EqualTo(json));
+        var state=Activator.CreateInstance(T("ForestFarmProgress+PlotState"));Set(state,"phase",2);Call(plant,"RestoreGrowth",state);
+        Call(plant,"AdvanceSeconds",10f);state=Call(plant,"CaptureGrowth");Assert.That(Get(state,"remaining"),Is.EqualTo(20f));
+        string json=JsonUtility.ToJson(state);Call(plant,"RestoreGrowth",JsonUtility.FromJson(json,state.GetType()));
+        Call(plant,"AdvanceSeconds",float.NaN);Call(plant,"AdvanceSeconds",-2f);
+        Assert.That(JsonUtility.ToJson(Call(plant,"CaptureGrowth")),Is.EqualTo(json));
     }
     [Test]public void LegacyDebtHistoryDoesNotInventPastPayments()
     {

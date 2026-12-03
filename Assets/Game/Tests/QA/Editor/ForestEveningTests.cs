@@ -19,11 +19,11 @@ public class ForestEveningTests
         var inventory=Add("ForestPlayerInventory");var models=new GameObject[8];
         for(int i=0;i<models.Length;i++){models[i]=new GameObject("tool "+i);models[i].transform.SetParent(root.transform);}
         Set(inventory,"toolModels",models);Call(inventory,"GrantTool",4);Assert.That(Call(inventory,"HasTool",4),Is.False);
-        var owned=new bool[8];owned[4]=true;Call(inventory,"Restore",owned,4,true);
+        var owned=new bool[8];owned[4]=true;Call(inventory,"Restore",owned,4,true,null);
         Assert.That(Call(inventory,"HasTool",1),Is.True);Assert.That(Call(inventory,"HasTool",4),Is.False);
         Assert.That(inventory.GetType().GetProperty("SelectedSlot").GetValue(inventory),Is.EqualTo(1));
         Assert.That(Call(inventory,"CanWork",Enum.Parse(T("ForestWorkTree+WorkKind"),"Digging")),Is.True);
-        Assert.That(((bool[])Call(inventory,"CaptureOwned")).Length,Is.EqualTo(8));Assert.That(owned[4],Is.True,"Input save must not be mutated");
+        Assert.That(((bool[])Call(inventory,"CaptureOwned")).Length,Is.EqualTo(9));Assert.That(owned[4],Is.True,"Input save must not be mutated");   // 9 IDs since the 2026-12-02 watering can
     }
     [Test]public void TrimRemovesOnlyExteriorAndPreservesGenerationSamples()
     {

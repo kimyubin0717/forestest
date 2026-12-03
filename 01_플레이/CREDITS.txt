@@ -1,0 +1,4 @@
+음원·폰트·Unity 패키지 라이선스 원문은 동봉한 라이선스 폴더를 참고하세요.
+굴착기 음원: "190611_MiniExcavator" by tilllt — https://freesound.org/people/tilllt/sounds/474442/ — CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+편집: 발췌, 모노 변환, 음량 조절, 반복 재생을 위한 교차 페이드.
+그 외 전체 원본·프로젝트 제작 자료의 출처는 상위 04_출처와라이선스에 정리했습니다.

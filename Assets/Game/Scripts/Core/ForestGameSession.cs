@@ -34,8 +34,9 @@ public sealed class ForestGameSession : MonoBehaviour
     public Transform newGameSpawn;
     public ForestOpeningConversation opening;
     public bool DiscussingRecord { get; private set; }
-    public string[] DialogueLines => ActiveNpc==null?new string[0]:DiscussingRecord?ForestVillageStory.RecordDiscussion(ActiveNpc,this):ActiveNpc.DialogueLines(this);
-    public void DiscussRecord(){if(State==ScreenState.Dialogue&&expedition!=null&&expedition.EndingBSeen&&ForestVillageStory.RecordDiscussion(ActiveNpc,this).Length>0){DiscussingRecord=true;DialogueLine=0;}}
+    public string[] DialogueLines => dialogueLines;
+    private string[] dialogueLines = new string[0];
+    public void DiscussRecord(){if(State==ScreenState.Dialogue&&expedition!=null&&expedition.EndingBSeen&&ForestVillageStory.RecordDiscussion(ActiveNpc,this).Length>0){DiscussingRecord=true;DialogueLine=0;dialogueLines=ForestVillageStory.RecordDiscussion(ActiveNpc,this);}}
     public ForestNpc ActiveNpc { get; private set; }
     public int DialogueLine { get; private set; }
     public ForestMerchant ActiveMerchant { get; private set; }
@@ -68,7 +69,7 @@ public sealed class ForestGameSession : MonoBehaviour
     [SerializeField, HideInInspector, FormerlySerializedAs("prices")] private int[] savedPrices = { 0, 300, 300, 250, 250, 500, 0, 0 };
     [SerializeField, HideInInspector, FormerlySerializedAs("efficiencies")] private int[] savedEfficiencies = { 1, 1, 1, 1, 1, 2, 0, 0 };
     [SerializeField, HideInInspector, FormerlySerializedAs("initialMoney")] private int savedMoney;
-    [SerializeField, HideInInspector, FormerlySerializedAs("initialDebt")] private int savedDebt = 10000;
+    [SerializeField, HideInInspector, FormerlySerializedAs("initialDebt")] private int savedDebt = 500000;
     [SerializeField, HideInInspector] private bool settingsTransferred;
 
     // 기존 생성 도구의 접근 경로를 유지합니다. 실제 데이터와 상태는 담당 컴포넌트가 소유합니다.
@@ -121,7 +122,7 @@ public sealed class ForestGameSession : MonoBehaviour
     public void StartGame() { ResetRun(); SetScreen(ScreenState.Playing); }
     public void BeginNewStory(){StartGame();narrative.Show("아직 이름 없는 자리",ForestScenario.Text.prologue);opening?.Begin();}
     public void ShowNarrative(bool ending=false){SetScreen(ending?ScreenState.Success:ScreenState.Narrative);}
-    public void Resume() { SetScreen(ScreenState.Playing); }
+    public void Resume() { if(State==ScreenState.Dialogue&&DialogueLine<dialogueLines.Length)quests?.MarkDialogue(dialogueLines[DialogueLine]); SetScreen(ScreenState.Playing); }
     public void BeginSleep() { if (IsPlaying) SetScreen(ScreenState.Sleeping); }
     public void Pause() { SetScreen(ScreenState.Pause); }
     private ScreenState helpReturnState = ScreenState.Title;
@@ -155,13 +156,17 @@ public sealed class ForestGameSession : MonoBehaviour
     {
         if (!CanControl || npc == null || !npc.CanInteract(this)) return;
         if(npc.displayName.Contains("나루"))quests?.Record("leader");
-        DiscussingRecord=false; ActiveNpc = npc; DialogueLine = 0; SetScreen(ScreenState.Dialogue);
+        DiscussingRecord=false; ActiveNpc = npc; DialogueLine = 0;
+        dialogueLines = quests != null ? quests.Unheard(npc.DialogueLines(this)) : npc.DialogueLines(this);
+        if (dialogueLines.Length == 0) dialogueLines = new[] { "이미 나눈 이야기는 생활 과제에서 확인할 수 있어요." }; SetScreen(ScreenState.Dialogue);
     }
+    public void MarkCurrentDialogue(){if(State==ScreenState.Dialogue&&DialogueLine<dialogueLines.Length)quests?.MarkDialogue(dialogueLines[DialogueLine]);}
     public void PreviousDialogue(){if(State==ScreenState.Dialogue&&DialogueLine>0)DialogueLine--;}
     public void NextDialogue()
     {
         if (State != ScreenState.Dialogue || ActiveNpc == null) return;
         var lines=DialogueLines;
+        if(DialogueLine<lines.Length)quests?.MarkDialogue(lines[DialogueLine]);
         if (lines != null && DialogueLine + 1 < lines.Length) DialogueLine++;
         else Resume();
     }

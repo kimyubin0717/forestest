@@ -1,0 +1,142 @@
+[
+  {
+    "id": "294356",
+    "name": "Basic Tools - Low Poly / Stylized",
+    "version": "1.0",
+    "url": "https://assetstore.unity.com/packages/slug/294356",
+    "license": "Asset Store 이용 조건 확인 필요; Free는 CC0와 다름",
+    "used_paths": [
+      "Assets/Props/Veresen/BasicTools/Prefabs/hoe.prefab",
+      "Assets/Props/Veresen/BasicTools/Art/Models/axe.fbx",
+      "Assets/Props/Veresen/BasicTools/Prefabs/pickaxe.prefab",
+      "Assets/Props/Veresen/BasicTools/Prefabs/shovel.prefab",
+      "Assets/Props/Veresen/BasicTools/Prefabs/hammer.prefab",
+      "Assets/Props/Veresen/BasicTools/Prefabs/axe.prefab",
+      "Assets/Props/Veresen/BasicTools/Art/Materials/Tools_mat.mat",
+      "Assets/Props/Veresen/BasicTools/Art/Models/hammer.fbx",
+      "Assets/Props/Veresen/BasicTools/Art/Models/hoe.fbx",
+      "Assets/Props/Veresen/BasicTools/Art/Models/shovel.fbx",
+      "Assets/Props/Veresen/BasicTools/Art/Textures/tools_texture.png"
+    ]
+  },
+  {
+    "id": "300824",
+    "name": "Happy little trees - Free low poly nature pack by NEBULA",
+    "version": "1.0",
+    "url": "https://assetstore.unity.com/packages/slug/300824",
+    "license": "Asset Store 이용 조건 확인 필요; Free는 CC0와 다름",
+    "used_paths": [
+      "Assets/Happy Little Trees - Free nature pack by Nebula/Textures/Trees/Ash.png",
+      "Assets/Happy Little Trees - Free nature pack by Nebula/Textures/Trees/OakBrown.png",
+      "Assets/Happy Little Trees - Free nature pack by Nebula/Materials/Trees/Ash/AshYellow.mat",
+      "Assets/Happy Little Trees - Free nature pack by Nebula/Materials/Trees/Birch/BirchYellow.mat",
+      "Assets/Happy Little Trees - Free nature pack by Nebula/Textures/Trees/BushOrange.png",
+      "Assets/Happy Little Trees - Free nature pack by Nebula/Textures/Trees/BirchSnow.png",
+      "Assets/Happy Little Trees - Free nature pack by Nebula/Materials/Trees/Birch/Birch.mat",
+      "Assets/Happy Little Trees - Free nature pack by Nebula/Textures/Trees/AshYellow.png",
+      "Assets/Happy Little Trees - Free nature pack by Nebula/Materials/Trees/Spruce/Spruce.mat",
+      "Assets/Happy Little Trees - Free nature pack by Nebula/Materials/Trees/Bush/BushOrange.mat",
+      "Assets/Happy Little Trees - Free nature pack by Nebula/Materials/Trees/Ash/AshSnow.mat",
+      "Assets/Happy Little Trees - Free nature pack by Nebula/Materials/Trees/Bush/BushSnow.mat",
+      "Assets/Happy Little Trees - Free nature pack by Nebula/Textures/Trees/Oak.png",
+      "Assets/Happy Little Trees - Free nature pack by Nebula/Materials/Trees/Spruce/SpruceSnow.mat",
+      "Assets/Happy Little Trees - Free nature pack by Nebula/Textures/Trees/OakWinter.png",
+      "Assets/Happy Little Trees - Free nature pack by Nebula/Materials/Trees/Bush/Bush.mat",
+      "Assets/Happy Little Trees - Free nature pack by Nebula/Textures/Trees/Bush.png",
+      "Assets/Happy Little Trees - Free nature pack by Nebula/Materials/Trees/Poplar/PoplarOrange.mat",
+      "Assets/Happy Little Trees - Free nature pack by Nebula/Textures/Trees/Birch.png",
+      "Assets/Happy Little Trees - Free nature pack by Nebula/Textures/Trees/BushWinter.png",
+      "Assets/Happy Little Trees - Free nature pack by Nebula/Materials/Trees/Poplar/PoplarSnow.mat",
+      "Assets/Happy Little Trees - Free nature pack by Nebula/Textures/Trees/SpruceNeedlesWinter.png",
+      "Assets/Happy Little Trees - Free nature pack by Nebula/Materials/Trees/Poplar/Poplar.mat",
+      "Assets/Happy Little Trees - Free nature pack by Nebula/Textures/Trees/AshSnow.png",
+      "Assets/Happy Little Trees - Free nature pack by Nebula/Textures/Trees/Spruce.png",
+      "Assets/Happy Little Trees - Free nature pack by Nebula/Materials/Trees/Spruce/SpruceNeedlesSnow.mat",
+      "Assets/Happy Little Trees - Free nature pack by Nebula/Textures/Trees/PoplarSnow.png",
+      "Assets/Happy Little Trees - Free nature pack by Nebula/Materials/Trees/Spruce/SpruceNeedles.mat",
+      "Assets/Happy Little Trees - Free nature pack by Nebula/Materials/Trees/Ash/Ash.mat",
+      "Assets/Happy Little Trees - Free nature pack by Nebula/Textures/Trees/SpruceNeedles.png",
+      "Assets/Happy Little Trees - Free nature pack by Nebula/Materials/Trees/Birch/BirchSnow.mat",
+      "Assets/Happy Little Trees - Free nature pack by Nebula/Materials/Trees/Oak/OakBrown.mat",
+      "Assets/Happy Little Trees - Free nature pack by Nebula/Materials/Trees/Oak/OakSnow.mat",
+      "Assets/Happy Little Trees - Free nature pack by Nebula/Textures/Trees/PoplarOrange.png",
+      "Assets/Happy Little Trees - Free nature pack by Nebula/Textures/Trees/SpruceWinter.png",
+      "Assets/Happy Little Trees - Free nature pack by Nebula/Textures/Trees/BirchYellow.png",
+      "Assets/Happy Little Trees - Free nature pack by Nebula/Materials/Trees/Oak/Oak.mat",
+      "Assets/Happy Little Trees - Free nature pack by Nebula/Textures/Trees/Poplar.png"
+    ]
+  },
+  {
+    "id": "79777",
+    "name": "Cartoon Farm Crops",
+    "version": "1.0",
+    "url": "https://assetstore.unity.com/packages/slug/79777",
+    "license": "Asset Store 이용 조건 확인 필요; Free는 CC0와 다름",
+    "used_paths": [
+      "Assets/Props/Farming/CartoonFarmCrops/Materials/Tomato_Plant.mat",
+      "Assets/Props/Farming/CartoonFarmCrops/Materials/Turnip_Plant.mat",
+      "Assets/Standard Assets/Effects/ToonShading/Textures/UtilToonGradient.png",
+      "Assets/Props/Farming/CartoonFarmCrops/Textures/Cartoon_Farm_Crops_Tomato_Plant_Albedo.png",
+      "Assets/Props/Farming/CartoonFarmCrops/Prefabs/Standard/Tomato_Plant.prefab",
+      "Assets/Props/Farming/CartoonFarmCrops/Materials/Corn_Plant.mat",
+      "Assets/Props/Farming/CartoonFarmCrops/Prefabs/Standard/Corn_Plant.prefab",
+      "Assets/Props/Farming/CartoonFarmCrops/Textures/Cartoon_Farm_Crops_Corn_Plant_Albedo.png",
+      "Assets/Props/Farming/CartoonFarmCrops/Prefabs/Standard/Turnip_Plant.prefab",
+      "Assets/Props/Farming/CartoonFarmCrops/Prefabs/Standard/Pumpkin_Plant.prefab",
+      "Assets/Props/Farming/CartoonFarmCrops/Textures/Cartoon_Farm_Crops_Carrot_Plant_Albedo.png",
+      "Assets/Props/Farming/CartoonFarmCrops/Textures/Cartoon_Farm_Crops_Eggplant_Plant_Albedo.png",
+      "Assets/Props/Farming/CartoonFarmCrops/Prefabs/Standard/Eggplant_Plant.prefab",
+      "Assets/Props/Farming/CartoonFarmCrops/Meshes/Cartoon_Farm_Crops.fbx",
+      "Assets/Props/Farming/CartoonFarmCrops/Prefabs/Standard/Carrot_Plant.prefab",
+      "Assets/Props/Farming/CartoonFarmCrops/Textures/Cartoon_Farm_Crops_Pumpkin_Plant_Albedo.png",
+      "Assets/Props/Farming/CartoonFarmCrops/Materials/Carrot_Plant.mat",
+      "Assets/Props/Farming/CartoonFarmCrops/Textures/Cartoon_Farm_Crops_Turnip_Plant_Albedo.png",
+      "Assets/Props/Farming/CartoonFarmCrops/Materials/Pumpkin_Plant.mat",
+      "Assets/Props/Farming/CartoonFarmCrops/Materials/Eggplant_Plant.mat"
+    ]
+  },
+  {
+    "id": "73764",
+    "name": "Simple Gems and Items Ultimate Animated Customizable Pack",
+    "version": "1.3",
+    "url": "https://assetstore.unity.com/packages/slug/73764",
+    "license": "Asset Store 이용 조건 확인 필요; Free는 CC0와 다름",
+    "used_paths": [
+      "Assets/BTM_Assets/BTM_Items_Gems/Prefabs/5SideDiamond.prefab",
+      "Assets/BTM_Assets/BTM_Items_Gems/Materials/Gradient Pallete.png",
+      "Assets/BTM_Assets/BTM_Items_Gems/Materials/BaseMaterial_Red.mat",
+      "Assets/BTM_Assets/BTM_Items_Gems/Models/5SideDiamond.fbx",
+      "Assets/BTM_Assets/BTM_Items_Gems/Scripts/SimpleGemsAnim.cs"
+    ]
+  },
+  {
+    "id": "157920",
+    "name": "Human Crafting Animations FREE",
+    "version": "2.2",
+    "url": "https://assetstore.unity.com/packages/slug/157920",
+    "license": "Asset Store 이용 조건 확인 필요; Free는 CC0와 다름",
+    "used_paths": [
+      "Assets/Characters/KevinIglesias/Human Animations/Models/HumanM_Model.fbx",
+      "Assets/Animations/HumanCrafting/Masked Poses/Human@HandsClosed01.fbx",
+      "Assets/Animations/HumanCrafting/Male/Work/Mining/HumanM@MiningOneHand01_R - Wall.fbx",
+      "Assets/Samples/HumanCrafting/Human Crafting Animations/Prefabs/Characters/HumanM_CrafterVillager.prefab",
+      "Assets/Animations/HumanCrafting/Masked Poses/HumanM@ObjectGripShoulder01_R.fbx",
+      "Assets/Characters/KevinIglesias/Human Animations/Models/Avatar Masks/Human Body Full Mask.mask",
+      "Assets/Characters/KevinIglesias/Human Animations/Scripts/SpineProxy.cs",
+      "Assets/Characters/KevinIglesias/Human Animations/Materials/HumanAnimations_Dummy-Blue.mat",
+      "Assets/Animations/HumanCrafting/Male/Idles/HumanM@Idle01.fbx",
+      "Assets/Characters/KevinIglesias/Human Animations/Models/Avatar Masks/Hands/Human Hand Right Mask.mask",
+      "Assets/Characters/KevinIglesias/Human Animations/Textures/HumanAnimations_ColorPalette.png"
+    ]
+  },
+  {
+    "id": "35361",
+    "name": "Fantasy Forest Environment - Free Demo",
+    "version": "2.0",
+    "url": "https://assetstore.unity.com/packages/slug/35361",
+    "license": "Asset Store 이용 조건 확인 필요; Free는 CC0와 다름",
+    "used_paths": [
+      "Assets/Environment/FantasyForest/Textures/dirt01.tga"
+    ]
+  }
+]

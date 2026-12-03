@@ -63,8 +63,8 @@ public sealed class ForestFirstPersonView : MonoBehaviour
     {
         if (player == null || cameraPivot == null) return;
         // 동력 드릴(슬롯 6·7)은 닿는 지면을 계속 파야 하므로 시점을 접촉면에서 멈추지 않는다.
-        bool poweredDrill = game != null && game.SelectedSlot >= 6;
-        if (degrees.sqrMagnitude > 0f && tool != null && tool.Equipped && tool.contactLimiter != null && !poweredDrill)
+        bool poweredDrill = game != null && ForestPlayerInventory.IsPoweredTool(game.SelectedSlot);
+        if (degrees.sqrMagnitude > 0f && tool != null && tool.Equipped && tool.contactLimiter != null && !poweredDrill && (game == null || game.SelectedSlot != ForestPlayerInventory.WateringCan))
         {
             tool.contactLimiter.ResolveLook(this, degrees);
             return;

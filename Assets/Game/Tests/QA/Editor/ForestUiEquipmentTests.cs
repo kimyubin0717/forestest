@@ -35,13 +35,14 @@ public class ForestUiEquipmentTests
         }
         Assert.That(meshes,Is.GreaterThan(0),"Missing tool mesh asset");
     }
-    [Test]public void InitialEquipmentHasThreeSlotsAndEightSaveIds()
+    // 2026-12-02: watering can is tool id 8, so new saves hold 9 owned IDs; 8-ID saves still restore (see Legacy test).
+    [Test]public void InitialEquipmentHasThreeSlotsAndNineSaveIds()
     {
         Assert.That(inventory.GetType().GetField("EquipmentSlotCount").GetRawConstantValue(),Is.EqualTo(3));
-        Assert.That(inventory.GetType().GetField("SlotCount").GetRawConstantValue(),Is.EqualTo(8));
+        Assert.That(inventory.GetType().GetField("SlotCount").GetRawConstantValue(),Is.EqualTo(9));
         Call("GrantTool",0);Call("GrantTool",1);Call("GrantTool",2);
         Assert.That(new[]{Tool(0),Tool(1),Tool(2)},Is.EqualTo(new[]{0,1,2}));Assert.That(Tool(3),Is.EqualTo(-1));
-        Assert.That(((bool[])Call("CaptureOwned")).Length,Is.EqualTo(8));
+        Assert.That(((bool[])Call("CaptureOwned")).Length,Is.EqualTo(9));
     }
     [Test]public void DiggingUpgradesReplaceOnlyTheMiningSlot()
     {
@@ -61,16 +62,16 @@ public class ForestUiEquipmentTests
     }
     [Test]public void LegacyRestoreKeepsRawSelectedIdAndShowsHighestOtherEquipment()
     {
-        var owned=new[]{true,true,true,true,true,true,true,true};Call("Restore",owned,1,true);
+        var owned=new[]{true,true,true,true,true,true,true,true};Call("Restore",owned,1,true,null);
         Assert.That(inventory.GetType().GetProperty("SelectedSlot").GetValue(inventory),Is.EqualTo(1));
         Assert.That(new[]{Tool(0),Tool(1),Tool(2)},Is.EqualTo(new[]{5,1,2}));
-        Call("Restore",owned,0,true);Assert.That(Tool(1),Is.EqualTo(7));
-        owned[4]=false;Assert.That((bool[])Call("CaptureOwned"),Is.EqualTo(owned));
+        Call("Restore",owned,0,true,null);Assert.That(Tool(1),Is.EqualTo(7));
+        owned[4]=false;var expected=new bool[9];Array.Copy(owned,expected,8);Assert.That((bool[])Call("CaptureOwned"),Is.EqualTo(expected));
     }
     [Test]public void ResetClearsUpgradesAndRestoresThreeInitialEquipmentPositions()
     {
         foreach(int id in new[]{0,1,2,5,6,7})Call("GrantTool",id);Call("ResetInventory");
         Assert.That(new[]{Tool(0),Tool(1),Tool(2)},Is.EqualTo(new[]{0,1,2}));
-        Assert.That((bool[])Call("CaptureOwned"),Is.EqualTo(new bool[8]));
+        Assert.That((bool[])Call("CaptureOwned"),Is.EqualTo(new bool[9]));
     }
 }

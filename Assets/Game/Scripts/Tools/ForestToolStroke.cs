@@ -60,7 +60,9 @@ public sealed class ForestToolStroke : MonoBehaviour
         if (cell != null)
         {
             strokeHit = true;
-            if (!cell.TryWork(ForestDigCell.HeldTier(tool.game), 1)) tool.game.Notify("T" + cell.requiredTier + " 굴착 장비가 필요합니다");
+            bool worked = cell.TryWork(ForestDigCell.HeldTier(tool.game), 1);
+            if (!worked) tool.game.Notify("T" + cell.requiredTier + " 굴착 장비가 필요합니다");
+            ForestWorkEffects.Play(ForestWorkEffects.Effect.Soil, contact.ContactPoint, contact.ContactNormal, worked ? 1f : .35f);
             return;
         }
         ForestWorkTree target = contact.ContactCollider.GetComponentInParent<ForestWorkTree>();

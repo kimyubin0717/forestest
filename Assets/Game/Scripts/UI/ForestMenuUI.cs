@@ -1,11 +1,11 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System.Linq;
 
 [DisallowMultipleComponent]
 public sealed class ForestMenuUI : MonoBehaviour
 {
     public ForestGameUI ui;
-    private bool confirmRestart, confirmLoad, questTab,lifeTab, showSettings;
+    private bool confirmRestart, confirmLoad, confirmQuit, questTab,lifeTab, showSettings;
     private Vector2 taskScroll;
     private string[] worldLabels;private bool[] worldOccupied;
     private ForestGameSession.ScreenState previousState;
@@ -15,7 +15,7 @@ public sealed class ForestMenuUI : MonoBehaviour
     {
         if (ui == null || ui.game == null) return;
         if (previousState != ui.game.State || previousNpc != ui.game.ActiveNpc)
-        { confirmRestart = false; confirmLoad = false; questTab = false;lifeTab=false; showSettings = false; }
+        { confirmRestart = false; confirmLoad = false; confirmQuit = false; questTab = false;lifeTab=false; showSettings = false; }
         previousState = ui.game.State; previousNpc = ui.game.ActiveNpc;
     }
     public void Render()
@@ -26,6 +26,7 @@ public sealed class ForestMenuUI : MonoBehaviour
     }
     private void RenderScreen()
     {
+        if (confirmQuit) { QuitScreen(); return; }
         if (confirmRestart) { RestartScreen(); return; }
         if (confirmLoad) { LoadScreen(); return; }
         if (showSettings) { SettingsScreen(); return; }
@@ -68,7 +69,8 @@ public sealed class ForestMenuUI : MonoBehaviour
         ui.Icon(new Rect(912, 334, 21, 21), "sparkle", ui.Secondary);
         ui.Text(668, 417, 260, 20, "WOOD · STONE · HARVEST", ui.Label(9, ui.Muted, TextAnchor.MiddleCenter));
         if(ui.game.checkpoint!=null&&ui.Button(67,410,137,32,"월드 선택")){worldLabels=null;ui.game.ShowWorlds();}
-        if(ui.Button(213,410,137,32,"설정 · 소리"))showSettings=true;
+        if(ui.Button(213,410,137,32,"설정"))showSettings=true;
+        if(ui.Button(359,410,137,32,"게임 종료",!Application.isEditor))confirmQuit=true;
         ui.Panel(new Rect(65, 461, 45, 1), ui.Edge);
         ui.Text(120, 452, 620, 20, "CHOP THE WOOD. MINE THE STONE. GROW TOGETHER.", ui.Label(9, ui.Muted));
     }
@@ -102,7 +104,7 @@ public sealed class ForestMenuUI : MonoBehaviour
         ui.Text(132,207,330,195,"WASD 이동 · Shift 달리기\nSpace 점프 · 마우스 시점\nE 대화·줍기·문·승하차\n1~3 장비 선택 · I 가방\nJ 기록 · M 지도 열기/닫기\nEsc 휴식 메뉴\nHome 광산 안전 귀환\n화면 클릭 · 시점 조작 재개",ui.Label(14,ui.White));
         ui.Panel(new Rect(479,174,1,228),ui.Edge);
         ui.Text(507,167,310,28,"작업 · 대화 · 탈것",ui.Label(19,ui.Gold));
-        ui.Text(507,207,310,195,"도끼·곡괭이: 마우스로 휘두르기\n곡괭이: 위로 준비, 아래로 찍기\n드릴: 좌클릭 누르고 채굴\n맨손: 좌/우클릭 펀치\nX 선택한 탈것 호출·승하차\n굴착기: 좌클릭 전체 굴착\n우클릭 버킷 · R/F·T/G·Q/Z 관절\n대화: E·Space·Enter 읽기/다음\n선택지: 좌우 방향키·Enter",ui.Label(13,ui.White));
+        ui.Text(507,207,310,195,"도끼·곡괭이: 마우스로 휘두르기\n곡괭이: 위로 준비, 아래로 찍기\n드릴: 좌클릭 누르고 채굴\n맨손: 좌/우클릭 펀치\nX 선택한 탈것 호출·승하차\n굴착기: 좌/우클릭 반경 4m 굴착\n비밀의 방 발견 시 지진·전체 붕괴 · R/F·T/G·Q/Z 관절\n대화: E·Space·Enter 읽기/다음\n선택지: 좌우 방향키·Enter",ui.Label(13,ui.White));
         if(ui.Button(132,430,696,40,ui.game.HelpReturnsToPause?"휴식 메뉴로 · Esc":"시작 화면으로 · Esc"))ui.game.CloseHelp();
     }
     private void PauseScreen()
@@ -114,42 +116,57 @@ public sealed class ForestMenuUI : MonoBehaviour
         if(ui.Button(285,194,390,36,"계속하기 · Esc",true,true))ui.game.Resume();
         bool needsHelp=ui.game.quests!=null&&ui.game.quests.NeedsControlsHelp;
         if(ui.Button(285,236,390,36,needsHelp?"조작법 · 확인하기":"조작법",true,needsHelp))ui.game.ShowHelp();
-        if(ui.Button(285,278,390,36,"설정 · 소리"))showSettings=true;
+        if(ui.Button(285,278,390,36,"설정"))showSettings=true;
         if(ui.Button(285,320,390,36,"저장 시점으로 돌아가기",ui.game.checkpoint!=null&&ui.game.checkpoint.HasSave))confirmLoad=true;
         if(ui.Button(285,362,390,36,"새로 시작하기"))confirmRestart=true;
-        if(ui.Button(285,404,390,36,"시작 화면으로"))ui.game.ReturnToTitle();
+        if(ui.Button(285,404,190,36,"시작 화면으로"))ui.game.ReturnToTitle();
+        if(ui.Button(485,404,190,36,"게임 종료",!Application.isEditor))confirmQuit=true;
         ui.Text(285,448,390,40,ui.game.checkpoint!=null?ui.game.checkpoint.Summary:"새로운 숲 생활을 시작하세요",ui.Label(11,ui.Muted));
     }
     public bool RenderFilmSettings(){showSettings=true;SettingsScreen();return showSettings;}
     private void SettingsScreen()
     {
-        ui.Card(new Rect(236, 24, 488, 492));
-        ui.Text(270, 42, 420, 34, "소리 · 조작 · 읽기", ui.Label(25, ui.White));
-        ForestAudioSettings.Music = VolumeRow(83, "배경 음악·환경음", "대화 중에는 부드럽게 줄어듭니다", ForestAudioSettings.Music);
-        ForestAudioSettings.Effects = VolumeRow(168, "효과음", "도구·채굴·상호작용", ForestAudioSettings.Effects);
-        ui.Text(270,256,420,25,"마우스 민감도",ui.Label(17,ui.White));
-        float current=ForestAccessibility.Sensitivity(ui.game.view!=null?ui.game.view.mouseSensitivity:.12f);
-        float sensitivity=GUI.HorizontalSlider(new Rect(270,294,420,18),current,.04f,.3f);
-        if(!Mathf.Approximately(current,sensitivity))ForestAccessibility.SetSensitivity(sensitivity);
-        ui.Text(270,323,420,25,"대사 출력 속도",ui.Label(17,ui.White));
-        string[] names={"즉시 표시","보통","천천히"};float[] speeds={0,60,35};
-        for(int i=0;i<3;i++)if(ui.Button(270+i*143,355,134,31,names[i],true,Mathf.Approximately(ForestAccessibility.TextSpeed,speeds[i])))ForestAccessibility.TextSpeed=speeds[i];
-        if(ui.Button(270,398,420,34,ui.reduceMotion?"화면 움직임 줄이기 · 켜짐":"화면 움직임 줄이기 · 꺼짐"))
-        {ui.reduceMotion=!ui.reduceMotion;ForestAccessibility.ReducedMotion=ui.reduceMotion;}
-        if(ui.Button(270,455,420,38,"돌아가기 · 설정 저장됨",true,true))showSettings=false;
+        ui.Card(new Rect(150, 24, 660, 492));
+        ui.Text(190, 42, 580, 34, "설정 · 화면 · 소리 · 조작", ui.Label(25, ui.White));
+        ForestAudioSettings.Music = VolumeRow(95, "배경 음악·환경음", "대화 중 자동으로 줄어듭니다", ForestAudioSettings.Music);
+        ForestAudioSettings.Effects = VolumeRow(190, "효과음", "도구·채굴·상호작용", ForestAudioSettings.Effects);
+        ui.Text(190, 310, 280, 25, "마우스 민감도", ui.Label(17, ui.White));
+        float current = ForestAccessibility.Sensitivity(ui.game.view != null ? ui.game.view.mouseSensitivity : .12f);
+        float sensitivity = GUI.HorizontalSlider(new Rect(190, 352, 280, 18), current, .04f, .3f);
+        if (!Mathf.Approximately(current, sensitivity)) ForestAccessibility.SetSensitivity(sensitivity);
+        if (ui.Button(190, 395, 280, 36, ui.reduceMotion ? "움직임 줄이기 · 켜짐" : "움직임 줄이기 · 꺼짐"))
+        { ui.reduceMotion = !ui.reduceMotion; ForestAccessibility.ReducedMotion = ui.reduceMotion; }
+
+        ui.Text(510, 95, 260, 25, "화면 모드", ui.Label(18, ui.White));
+        bool fullscreen = ForestDisplaySettings.Fullscreen;
+        if (ui.Button(510, 134, 125, 36, "창 모드", !Application.isEditor, !fullscreen)) ForestDisplaySettings.SetFullscreen(false);
+        if (ui.Button(645, 134, 125, 36, "전체화면", !Application.isEditor, fullscreen)) ForestDisplaySettings.SetFullscreen(true);
+        ui.Text(510, 181, 260, 40, Application.isEditor ? "화면 전환은 EXE에서 적용됩니다" : "선택한 화면 모드가 바로 적용됩니다", ui.Label(12, ui.Muted));
+        ui.Text(510, 248, 260, 25, "대사 출력 속도", ui.Label(17, ui.White));
+        string[] names = { "즉시 표시", "보통", "천천히" }; float[] speeds = { 0, 60, 35 };
+        for (int i = 0; i < 3; i++) if (ui.Button(510 + i * 89, 286, 82, 32, names[i], true, Mathf.Approximately(ForestAccessibility.TextSpeed, speeds[i]))) ForestAccessibility.TextSpeed = speeds[i];
+        ui.Text(510, 335, 260, 48, "화면·소리·조작 설정은\n다음 실행에도 유지됩니다", ui.Label(12, ui.Muted));
+        if (ui.Button(190, 455, 580, 38, "돌아가기 · 설정 저장됨", true, true)) showSettings = false;
     }
-    // Label, help line, a bar to click or drag, and −/+ in 10% steps.
     private float VolumeRow(float y, string label, string help, float value)
     {
-        ui.Text(270, y, 240, 26, label, ui.Label(18, ui.White));
-        ui.Text(270, y + 26, 300, 20, help, ui.Label(11, ui.Muted));
-        ui.Text(610, y, 80, 26, Mathf.RoundToInt(value * 100) + "%", ui.Label(18, ui.Gold, TextAnchor.MiddleRight));
-        if (ui.Button(270, y + 52, 34, 28, "−")) value -= .1f;
-        var bar = new Rect(314, y + 60, 332, 12);
+        ui.Text(190, y, 200, 26, label, ui.Label(18, ui.White));
+        ui.Text(190, y + 26, 280, 20, help, ui.Label(11, ui.Muted));
+        ui.Text(390, y, 80, 26, Mathf.RoundToInt(value * 100) + "%", ui.Label(18, ui.Gold, TextAnchor.MiddleRight));
+        if (ui.Button(190, y + 52, 34, 28, "−")) value -= .1f;
+        var bar = new Rect(234, y + 60, 192, 12);
         ui.Round(bar, ui.Edge); ui.Round(new Rect(bar.x, bar.y, bar.width * value, bar.height), ui.Gold);
         value = GUI.HorizontalSlider(new Rect(bar.x, bar.y - 8, bar.width, bar.height + 16), value, 0f, 1f, GUIStyle.none, GUIStyle.none);
-        if (ui.Button(656, y + 52, 34, 28, "+")) value += .1f;
+        if (ui.Button(436, y + 52, 34, 28, "+")) value += .1f;
         return Mathf.Clamp01(Mathf.Round(value * 100f) / 100f);
+    }
+    private void QuitScreen()
+    {
+        ui.Card(new Rect(236, 115, 488, 310));
+        ui.Text(270, 147, 420, 45, "게임을 종료할까요?", ui.Label(27, ui.White));
+        ui.Text(270, 213, 420, 86, "저장 이후의 진행은 저장되지 않습니다.\n저장이 필요하면 취소 후 저장해주세요.", ui.Body);
+        if (ui.Button(270, 337, 195, 48, "취소 · 돌아가기")) confirmQuit = false;
+        if (ui.Button(480, 337, 210, 48, "게임 종료", !Application.isEditor, true)) Application.Quit();
     }
     private void RestartScreen()
     {

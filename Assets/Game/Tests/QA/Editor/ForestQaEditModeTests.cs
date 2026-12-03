@@ -122,6 +122,23 @@ public class ForestQaEditModeTests
         }
         finally{if(File.Exists(path))File.Delete(path);if(File.Exists(path+".bak"))File.Delete(path+".bak");if(File.Exists(path+".tmp"))File.Delete(path+".tmp");}
     }
+    // 2026-12-03: pre-farming v1 saves (no optionalData, no "farming", no "equipmentTools") must still read.
+    [Test] public void Save_LegacyFileWithoutFarmingOrEquipmentStillReads()
+    {
+        var path=Path.Combine(Path.GetTempPath(),"ForestQA-legacy-"+Guid.NewGuid().ToString("N")+".json");var type=T("ForestCheckpoint");var d=Data();
+        try
+        {
+            string json=JsonUtility.ToJson(d,true);
+            json=System.Text.RegularExpressions.Regex.Replace(json,"\"farming\"\\s*:\\s*\\{[^{}]*\\},?","");
+            json=System.Text.RegularExpressions.Regex.Replace(json,"\"equipmentTools\"\\s*:\\s*\\[[^\\]]*\\],?","");
+            Assume.That(json.Contains("\"farming\""),Is.False);Assume.That(json.Contains("\"equipmentTools\""),Is.False);
+            File.WriteAllText(path,json);
+            var read=new object[]{path,null,null};Assert.That(type.GetMethod("TryRead").Invoke(null,read),Is.True,read[2] as string);
+            Assert.That(read[1].GetType().GetField("farming").GetValue(read[1]),Is.Null);
+            Assert.That(read[1].GetType().GetField("equipmentTools").GetValue(read[1]),Is.Null);
+        }
+        finally{if(File.Exists(path))File.Delete(path);}
+    }
     [Test] public void Save_MissingFileReturnsFailureWithoutThrow()
     {
         var args=new object[]{Path.Combine(Path.GetTempPath(),Guid.NewGuid().ToString("N")),null,null};Assert.That(T("ForestCheckpoint").GetMethod("TryRead").Invoke(null,args),Is.False);
@@ -143,8 +160,8 @@ public class ForestQaEditModeTests
     {
         var g=Session();var bag=Field(g,"resources");var shop=Field(g,"shop");var wallet=Field(g,"wallet");
         Call(bag,"Add",Item(0),70);Assert.That(Call(shop,"Sell",Item(0),1),Is.EqualTo(0));OpenTrading(g);
-        Assert.That(Call(shop,"Sell",Item(0),65),Is.EqualTo(2275));Assert.That(Call(bag,"Count",Item(0)),Is.EqualTo(5));
-        Assert.That(Call(shop,"Sell",Item(0),int.MaxValue),Is.EqualTo(175));Assert.That(Call(shop,"Sell",Item(0),1),Is.EqualTo(0));
+        Assert.That(Call(shop,"Sell",Item(0),65),Is.EqualTo(22750));Assert.That(Call(bag,"Count",Item(0)),Is.EqualTo(5));
+        Assert.That(Call(shop,"Sell",Item(0),int.MaxValue),Is.EqualTo(1750));Assert.That(Call(shop,"Sell",Item(0),1),Is.EqualTo(0));
         Call(bag,"Add",Item(0),1);Call(wallet,"Restore",int.MaxValue,10000,0);
         Assert.That(Call(shop,"Sell",Item(0),1),Is.EqualTo(0));Assert.That(Call(bag,"Count",Item(0)),Is.EqualTo(1));
         Assert.That(Call(shop,"Sell",Item(999),1),Is.EqualTo(0));Assert.That(Call(shop,"Sell",Item(0),-1),Is.EqualTo(0));
@@ -202,6 +219,6 @@ public class ForestQaEditModeTests
     {
         var m=Add("ForestMarket");Call(m,"ResetMarket",123);var first=JsonUtility.ToJson(Call(m,"Capture"));Call(m,"ResetMarket",123);Assert.That(JsonUtility.ToJson(Call(m,"Capture")),Is.EqualTo(first));
         var state=Call(m,"Capture");Set(state,"percentages",Enumerable.Repeat(100,13).ToArray());Set(state,"previous",Enumerable.Repeat(100,13).ToArray());Call(m,"Restore",state);
-        for(int day=0;day<100;day++){Call(m,"AdvanceDay");for(int i=0;i<20;i++)Assert.That((int)Call(m,"Percentage",Item(i)),Is.InRange(60,160));}
+        for(int day=0;day<100;day++){Call(m,"AdvanceDay");for(int i=0;i<20;i++)Assert.That((int)Call(m,"Percentage",Item(i)),Is.InRange(i>=2&&i<=12&&i!=8?40:60,i>=2&&i<=12&&i!=8?200:160));}
     }
 }

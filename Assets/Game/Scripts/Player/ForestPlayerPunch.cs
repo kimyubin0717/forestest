@@ -8,6 +8,7 @@ public sealed class ForestPlayerPunch : MonoBehaviour
 {
     public ForestWhitePlayerAnimation rig;
     private const float Duration = .34f, ExtensionTime = .10f, FistRadius = .095f;
+    private const float MinReach = .22f, MinGuard = .18f, MinTravel = .16f;
     private float leftStarted = float.NegativeInfinity, rightStarted = float.NegativeInfinity;
     private bool leftContact, rightContact, hadControl;
 
@@ -52,6 +53,23 @@ public sealed class ForestPlayerPunch : MonoBehaviour
         var camera = rig.tool.viewCamera.transform;
         Vector3 guard = new Vector3(side * .27f, -.30f, .42f);
         Vector3 extended = new Vector3(side * .10f, -.12f, .98f);
+        // Close to a wall, compress the punch toward the camera instead of pulling the fist back,
+        // so it still visibly travels forward. Uniform scaling keeps the same screen position.
+        if (Reach(camera, extended, out float reach, out RaycastHit wall))
+        {
+            float extendedDepth = Mathf.Max(reach, MinReach);
+            float guardDepth = Mathf.Clamp(extendedDepth - MinTravel, MinGuard, guard.z);
+            guard *= guardDepth / guard.z;
+            extended *= Mathf.Max(extendedDepth, guardDepth) / extended.z;
+            rig.PoseHand(left, camera.TransformPoint(Vector3.Lerp(guard, extended, extension)), camera.rotation, 1 - extension);
+            if (!contacted && extension > .85f && elapsed >= 0 && elapsed <= ExtensionTime + .06f)
+            {
+                contacted = true;
+                Vector3 point = wall.distance > 0 ? wall.point : camera.TransformPoint(extended);
+                if (rig.tool.feedback != null) rig.tool.feedback.EmitPunch(point);
+            }
+            return;
+        }
         Vector3 target = camera.TransformPoint(Vector3.Lerp(guard, extended, extension));
         // Sweep from beside the camera so even a nearby wall can stop the fist.
         Vector3 origin = camera.TransformPoint(new Vector3(0, -.22f, .02f));
@@ -76,6 +94,22 @@ public sealed class ForestPlayerPunch : MonoBehaviour
             }
         }
         rig.PoseHand(left, target, camera.rotation, 1 - extension);
+    }
+
+    /// <summary>Forward depth (camera space) the fist centre can reach along the punch line before an obstacle.</summary>
+    private bool Reach(Transform camera, Vector3 extended, out float reach, out RaycastHit wall)
+    {
+        Vector3 direction = camera.TransformDirection(extended.normalized);
+        var hits = Physics.SphereCastAll(camera.position, FistRadius, direction, extended.magnitude,
+            Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+        float nearest = float.PositiveInfinity; wall = default;
+        foreach (var hit in hits)
+        {
+            if (hit.transform.IsChildOf(rig.player.transform) || hit.distance >= nearest) continue;
+            nearest = hit.distance; wall = hit;
+        }
+        reach = float.IsPositiveInfinity(nearest) ? extended.z : nearest * extended.normalized.z - .015f;
+        return reach < extended.z;
     }
 
     private void OnDisable()

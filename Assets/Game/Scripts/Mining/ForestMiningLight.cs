@@ -14,7 +14,7 @@ public sealed class ForestMiningLight : MonoBehaviour
     }
     private void Awake()
     {
-        lamp=gameObject.AddComponent<Light>();lamp.type=LightType.Spot;lamp.range=11;lamp.spotAngle=105;
+        lamp=GetComponent<Light>();if(lamp==null)lamp=gameObject.AddComponent<Light>();lamp.type=LightType.Spot;lamp.range=11;lamp.spotAngle=105;
         lamp.innerSpotAngle=55;lamp.intensity=5;lamp.color=new Color(1,.86f,.68f);lamp.shadows=LightShadows.Soft;
         lamp.shadowBias=.025f;lamp.shadowNormalBias=.08f;lamp.enabled=false;
     }

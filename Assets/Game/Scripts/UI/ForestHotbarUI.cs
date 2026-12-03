@@ -28,5 +28,13 @@ public sealed class ForestHotbarUI : MonoBehaviour
         }
         GUI.matrix = matrix;
     }
-    public void ToolIcon(Rect rect, int slot, Color color) { if (slot < 6) ui.Icon(rect, "tool-" + slot, color); else ui.Text(rect.x, rect.y, rect.width, rect.height, slot == 6 ? "T3" : "T4", ui.Label(12, color, TextAnchor.MiddleCenter)); }
+    private readonly Texture2D[] toolPictures = new Texture2D[ForestPlayerInventory.SlotCount];
+    public void ToolIcon(Rect rect, int slot, Color color)
+    {
+        if(slot<0||slot>=toolPictures.Length)return;
+        if(toolPictures[slot]==null)toolPictures[slot]=Resources.Load<Texture2D>("UI/ToolIcons/Tool"+slot);
+        if(toolPictures[slot]!=null){var previous=GUI.color;GUI.color=Color.white;GUI.DrawTexture(rect,toolPictures[slot],ScaleMode.ScaleToFit,true);GUI.color=previous;return;}
+        if(slot<6)ui.Icon(rect,"tool-"+slot,color);
+        else ui.Text(rect.x,rect.y,rect.width,rect.height,slot==8?"물":slot==6?"T3":"T4",ui.Label(12,color,TextAnchor.MiddleCenter));
+    }
 }

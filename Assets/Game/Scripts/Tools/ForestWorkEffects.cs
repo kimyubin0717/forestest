@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 /// <summary>
 /// 벌목·채굴·농사 작업 파티클. 코드로 만든 파티클 시스템 몇 개를 재사용해 위치·속도를 바꿔 Emit한다(오브젝트 생성 없음).
@@ -7,10 +7,10 @@
 /// </summary>
 public sealed class ForestWorkEffects : MonoBehaviour
 {
-    public enum Effect { Wood, Ore, Soil, Till, Plant, Water, Harvest }
+    public enum Effect { Wood, Ore, Soil, Till, Plant, Water, Harvest, WetPlot }
 
     private static ForestWorkEffects instance;
-    private ParticleSystem puff, spark, leaf, drop, twinkle;
+    private ParticleSystem puff, spark, leaf, drop, twinkle, woodChips, stoneChips, soilChips;
     private Texture2D softTex, leafTex, starTex;
     private int season;
     public int PlayCount { get; private set; }
@@ -45,24 +45,32 @@ public sealed class ForestWorkEffects : MonoBehaviour
         {
             case Effect.Wood:
                 fx.Puff(point, normal, new Color(.86f, .74f, .55f, .75f), (int)(8 * strength), .26f, .5f);
+                fx.Chips(fx.woodChips, point, normal, new Color(.65f, .38f, .17f, 1f), (int)(7 * strength), .085f);
                 fx.Leaves(point + Vector3.up * Random.Range(1.6f, 2.6f), (int)(5 * strength));
                 break;
             case Effect.Ore:
                 fx.Puff(point, normal, new Color(.72f, .70f, .66f, .8f), (int)(9 * strength), .3f, .6f);
+                fx.Chips(fx.stoneChips, point, normal, new Color(.55f, .58f, .61f, 1f), (int)(7 * strength), .065f);
                 fx.Sparks(point, normal, (int)(9 * strength));
                 break;
             case Effect.Soil:
                 fx.Puff(point, normal, new Color(.55f, .40f, .27f, .8f), (int)(9 * strength), .28f, .55f);
+                fx.Chips(fx.soilChips, point, normal, new Color(.42f, .26f, .13f, 1f), (int)(6 * strength), .045f);
                 break;
             case Effect.Till:
                 fx.Puff(point, Vector3.up, new Color(.52f, .37f, .24f, .8f), 12, .34f, .75f);
+                fx.Chips(fx.soilChips, point, normal, new Color(.42f, .26f, .13f, 1f), 6, .045f);
                 break;
             case Effect.Plant:
                 fx.Puff(point, Vector3.up, new Color(.55f, .40f, .27f, .5f), 5, .15f, .4f);
                 fx.Twinkles(point + Vector3.up * .15f, 4, new Color(.72f, .9f, .48f, 1f));
                 break;
+            case Effect.WetPlot:
+                fx.Twinkles(point + Vector3.up * .35f, 9, new Color(.45f, .8f, 1f, 1f));
+                break;
             case Effect.Water:
                 fx.Drops(point + Vector3.up * .05f, 22);
+                fx.Twinkles(point + Vector3.up * .35f, 12, new Color(.5f, .85f, 1f, 1f));
                 fx.Puff(point, Vector3.up, new Color(.78f, .9f, 1f, .35f), 5, .2f, .5f);
                 break;
             case Effect.Harvest:
@@ -72,6 +80,20 @@ public sealed class ForestWorkEffects : MonoBehaviour
         }
     }
 
+    public static void PlayWateredPlot(Collider plot, bool initial)
+    {
+        if(!Application.isPlaying||plot==null)return;
+        var fx=Instance;if(fx.puff==null)fx.Build();fx.PlayCount++;
+        var box=plot as BoxCollider;int side=initial?4:3;
+        for(int z=0;z<side;z++)for(int x=0;x<side;x++)
+        {
+            var offset=new Vector3((x/(side-1f)-.5f)*.9f,0,(z/(side-1f)-.5f)*.9f);
+            Vector3 point=box!=null?box.transform.TransformPoint(box.center+Vector3.Scale(box.size,offset)):plot.bounds.center+Vector3.Scale(plot.bounds.size,offset);
+            point.y=plot.bounds.max.y+.08f;
+            if(initial)fx.Drops(point,3);
+            fx.Twinkles(point+Vector3.up*.25f,initial?2:1,new Color(.5f,.85f,1f,1f));
+        }
+    }
     private ForestGameSession game;
     private void Update()
     {
@@ -93,6 +115,33 @@ public sealed class ForestWorkEffects : MonoBehaviour
             e.rotation = Random.Range(0, 360);
             puff.Emit(e, 1);
         }
+    }
+    private void Chips(ParticleSystem system, Vector3 point, Vector3 normal, Color color, int count, float size)
+    {
+        if (system == null) return;
+        var emit = new ParticleSystem.EmitParams();
+        for (int i = 0; i < count; i++)
+        {
+            emit.position = point + normal * .045f + Random.insideUnitSphere * .025f;
+            emit.velocity = normal * Random.Range(.7f, 1.5f) + Random.insideUnitSphere * .7f + Vector3.up * .65f;
+            emit.startSize = size * Random.Range(.7f, 1.3f);
+            emit.startLifetime = Random.Range(.3f, .55f);
+            emit.startColor = Color.Lerp(color * .72f, color, Random.value);
+            system.Emit(emit, 1);
+        }
+    }
+    private ParticleSystem MeshSystem(string name, string resource)
+    {
+        var prefab = Resources.Load<GameObject>(resource);
+        var filter = prefab != null ? prefab.GetComponentInChildren<MeshFilter>() : null;
+        if (filter == null || filter.sharedMesh == null) return null;
+        var system = MakeSystem(name, Texture2D.whiteTexture, 96, 1f, ParticleSystemRenderMode.Mesh, grow: .35f);
+        system.GetComponent<ParticleSystemRenderer>().mesh = filter.sharedMesh;
+        var main = system.main; main.startRotation3D = true;
+        main.startRotationX = main.startRotationY = main.startRotationZ = new ParticleSystem.MinMaxCurve(0, Mathf.PI * 2);
+        var rotation = system.rotationOverLifetime; rotation.enabled = true; rotation.separateAxes = true;
+        rotation.x = new ParticleSystem.MinMaxCurve(-4f, 4f); rotation.y = new ParticleSystem.MinMaxCurve(-6f, 6f); rotation.z = new ParticleSystem.MinMaxCurve(-3f, 3f);
+        return system;
     }
     private void Sparks(Vector3 p, Vector3 n, int count)
     {
@@ -172,6 +221,9 @@ public sealed class ForestWorkEffects : MonoBehaviour
         leaf = MakeSystem("Work leaves", leafTex, 120, .12f, ParticleSystemRenderMode.Billboard, grow: 1f, drag: 1.6f, rotate3D: true);
         drop = MakeSystem("Work water", softTex, 120, 1.4f, ParticleSystemRenderMode.Stretch, grow: .8f);
         twinkle = MakeSystem("Work sparkle", starTex, 80, -.02f, ParticleSystemRenderMode.Billboard, grow: 1f, pulse: true);
+        woodChips = MeshSystem("Impact wood shards", "Effects/ImpactWoodShard");
+        stoneChips = MeshSystem("Impact stone chips", "Effects/ImpactStoneChip");
+        soilChips = MeshSystem("Impact soil clods", "Effects/ImpactStoneChip");
     }
 
     private ParticleSystem MakeSystem(string name, Texture2D tex, int max, float gravity, ParticleSystemRenderMode mode,
@@ -181,7 +233,7 @@ public sealed class ForestWorkEffects : MonoBehaviour
         var ps = go.AddComponent<ParticleSystem>();
         ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         var main = ps.main;
-        main.playOnAwake = false; main.loop = false; main.maxParticles = max; main.duration = 1;
+        main.playOnAwake = false; main.loop = true; main.cullingMode = ParticleSystemCullingMode.AlwaysSimulate; main.maxParticles = max; main.duration = 1;
         main.simulationSpace = ParticleSystemSimulationSpace.World; main.gravityModifier = gravity;
         main.startRotation3D = rotate3D;
         var emission = ps.emission; emission.enabled = false;
@@ -224,6 +276,8 @@ public sealed class ForestWorkEffects : MonoBehaviour
     private void OnDestroy()
     {
         if (instance == this) instance = null;
+        foreach (var renderer in GetComponentsInChildren<ParticleSystemRenderer>())
+            if (renderer.sharedMaterial != null) Destroy(renderer.sharedMaterial);
         foreach (var t in new[] { softTex, leafTex, starTex }) if (t != null) Destroy(t);
     }
 }

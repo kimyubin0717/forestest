@@ -22,11 +22,12 @@ public class ForestQaControlTests
         var chapters=Array.CreateInstance(T("ForestStoryQuests+Chapter"),3);for(int i=0;i<3;i++)chapters.SetValue(Activator.CreateInstance(T("ForestStoryQuests+Chapter")),i);Set(story,"chapters",chapters);
     }
     [TearDown]public void Cleanup()=>EditorSceneManager.ClosePreviewScene(scene);
-    [Test]public void GrantChecksSlotAndPreservesEightOwnedIds()
+    // Fixture has 8 models, so id 8 (watering can) has no model here and must be refused; saves hold 9 IDs since 2026-12-02.
+    [Test]public void GrantChecksSlotAndPreservesNineOwnedIds()
     {
-        Assert.That(Qa("GrantToolForQa",game,-1),Is.False);Assert.That(Qa("GrantToolForQa",game,8),Is.False);
+        Assert.That(Qa("GrantToolForQa",game,-1),Is.False);Assert.That(Qa("GrantToolForQa",game,8),Is.False);Assert.That(Qa("GrantToolForQa",game,9),Is.False);
         foreach(int id in new[]{0,1,6,7})Assert.That(Qa("GrantToolForQa",game,id),Is.True);
-        var owned=(bool[])Call(inventory,"CaptureOwned");Assert.That(owned.Length,Is.EqualTo(8));Assert.That(owned[7],Is.True);Assert.That(owned[2],Is.False);
+        var owned=(bool[])Call(inventory,"CaptureOwned");Assert.That(owned.Length,Is.EqualTo(9));Assert.That(owned[7],Is.True);Assert.That(owned[2],Is.False);
     }
     [Test]public void SkipMovesOnlyCurrentChapterWithoutRewardOrDelivery()
     {

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -33,6 +33,7 @@ public sealed class ForestCheckpoint : MonoBehaviour
         public int money, debt, jobs, selectedSlot, day;
         public float hour;
         public bool[] owned;
+        public int[] equipmentTools;
         public bool equipped, axeCollected;
         public ForestResourceInventory.Stack[] bag;
         public WorkState[] work;
@@ -151,7 +152,7 @@ public sealed class ForestCheckpoint : MonoBehaviour
             rotation = anchor != null ? anchor.rotation : game.player.transform.rotation,
             storyStep = game.story != null ? game.story.Step : 0, storyAccepted = game.story != null && game.story.Accepted,
             pitch = game.view.pitch, money = game.Money, debt = game.Debt, jobs = game.CompletedJobs,
-            owned = game.inventory.CaptureOwned(), selectedSlot = game.SelectedSlot, equipped = game.tool.Equipped,
+            owned = game.inventory.CaptureOwned(), equipmentTools = game.inventory.CaptureEquipment(), selectedSlot = game.SelectedSlot, equipped = game.tool.Equipped,
             axeCollected = game.pickup != null && game.pickup.Collected,
             bag = game.resources.slots.Select(s => s == null ? null : new ForestResourceInventory.Stack { item = s.item, count = s.count }).ToArray(),
             day = game.clock.Day, hour = game.clock.Hour, market = game.market.Capture(),
@@ -201,7 +202,7 @@ public sealed class ForestCheckpoint : MonoBehaviour
         Physics.SyncTransforms();
         game.player.ResetPosition(data.position, data.rotation);
         game.view.pitch = data.pitch; game.view.ApplyLookDelta(Vector2.zero);
-        game.inventory.Restore(data.owned, data.selectedSlot, data.equipped);
+        game.inventory.Restore(data.owned, data.selectedSlot, data.equipped, data.equipmentTools);
         if (game.pickup != null) game.pickup.RestoreCollected(data.axeCollected);
         game.clock.Restore(data.day,data.hour);
         foreach (var state in data.work) targets[state.id].RestoreState(state);
@@ -242,7 +243,7 @@ public sealed class ForestCheckpoint : MonoBehaviour
             Mathf.Abs(Quaternion.Dot(d.rotation, d.rotation) - 1f) < .01f && Finite(d.pitch) && Mathf.Abs(d.pitch) <= 80f &&
             d.storyStep >= 0 && d.money >= 0 && d.debt >= 0 && d.jobs >= 0 && d.day >= 1 && Finite(d.hour) && d.hour >= 0f && d.hour < 24f &&
             d.selectedSlot >= 0 && d.selectedSlot < ForestPlayerInventory.SlotCount &&
-            d.owned != null && d.owned.Length == ForestPlayerInventory.SlotCount && (!d.equipped || d.owned[d.selectedSlot]) &&
+            d.owned != null && (d.owned.Length == 8 || d.owned.Length == ForestPlayerInventory.SlotCount) && d.selectedSlot < d.owned.Length && ForestPlayerInventory.ValidEquipment(d.equipmentTools,d.owned) && (!d.equipped || d.owned[d.selectedSlot]) &&
             d.bag != null && d.bag.Length == ForestResourceInventory.Capacity &&
             d.bag.All(s => s == null || ((int)s.item >= 0 && (int)s.item < ForestMarket.ItemCount && s.count >= 0 && s.count <= ForestResourceInventory.StackLimit)) &&
             d.work != null && d.work.All(w => w != null && !string.IsNullOrEmpty(w.id) && w.progress >= 0 && w.regrowDay>=0 && Finite(w.renewRemaining) && w.renewRemaining >= 0f) &&
@@ -280,6 +281,10 @@ public sealed class ForestCheckpoint : MonoBehaviour
                     if((parsed.optionalData&8)==0)parsed.quests=null;
                     if((parsed.optionalData&16)==0)parsed.storyChapterIds=null;
                 }
+                // JsonUtility turns an absent array into [] and an absent object into a default instance.
+                // Capture never writes these shapes, so they mean "field missing" (older saves).
+                if(parsed!=null&&parsed.equipmentTools!=null&&parsed.equipmentTools.Length==0)parsed.equipmentTools=null;
+                if(parsed!=null&&parsed.farming!=null&&parsed.farming.plots==null)parsed.farming=null;
                 if (Validate(parsed)) { data = parsed; error = null; return true; }
             }
             catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is ArgumentException) { }

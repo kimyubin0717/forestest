@@ -25,6 +25,7 @@ public sealed class ForestDialogueReader
     {
         if(Time.unscaledTime<nextInput)return false;
         nextInput=Time.unscaledTime+.18f;
+        ForestSounds.Play(ForestSoundId.UISelect, null, .55f, 0f);
         if(!Complete){revealed=true;return false;}
         return true;
     }

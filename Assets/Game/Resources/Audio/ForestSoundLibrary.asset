@@ -255,7 +255,7 @@ MonoBehaviour:
     limit: 0
   - id: 30
     clip: {fileID: 8300000, guid: dec4faa5b11577d47af599e1c3986dd9, type: 3}
-    gain: 0.49836764
+    gain: 0.42847055
     trim: 0
     loop: 0
     ambience: 0
@@ -263,7 +263,7 @@ MonoBehaviour:
     limit: 0
   - id: 31
     clip: {fileID: 8300000, guid: bf233c4652ebadf4294bdd90b6b718da, type: 3}
-    gain: 0.70838743
+    gain: 0.46062574
     trim: 0
     loop: 0
     ambience: 0
@@ -271,7 +271,7 @@ MonoBehaviour:
     limit: 0
   - id: 32
     clip: {fileID: 8300000, guid: ac44a9f7a57f2f34e94a31dfbec9db7c, type: 3}
-    gain: 0.5898236
+    gain: 0.47243148
     trim: 0
     loop: 0
     ambience: 0
