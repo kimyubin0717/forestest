@@ -72,17 +72,17 @@ public sealed class ForestWorldClock : MonoBehaviour
         {
             sun.transform.rotation = Quaternion.Euler((Hour - 6f) * 15f, -30f, 0f);
             sun.intensity = originalSunIntensity * daylight;
-            sun.color = Color.Lerp(new Color(1f, .96f, .88f), new Color(1f, .69f, .40f), golden);
+            sun.color = Color.Lerp(new Color(1f, .96f, .88f), new Color(1f, .83f, .63f), golden);
         }
         if (runtimeSkybox != null) runtimeSkybox.SetFloat("_Exposure", skyExposure * Mathf.Lerp(.08f, 1f, daylight));
         if (moon != null) moon.intensity = .3f * (1f - daylight);
         // Cooler sky fill and restrained ground bounce preserve a clear warm-sun / cool-shadow separation.
         Shader.SetGlobalFloat("_ForestSunShaftStrength", daylight * Mathf.Lerp(.3f, 1f, golden));
         RenderSettings.ambientMode = AmbientMode.Trilight;
-        RenderSettings.ambientSkyColor = Color.Lerp(new Color(.10f, .14f, .26f), new Color(.68f, .76f, .86f), daylight);
-        RenderSettings.ambientEquatorColor = Color.Lerp(new Color(.08f, .10f, .18f), new Color(.51f, .51f, .48f), daylight);
-        RenderSettings.ambientGroundColor = Color.Lerp(new Color(.05f, .06f, .10f), new Color(.32f, .27f, .21f), daylight);
-        RenderSettings.fogColor = Color.Lerp(new Color(.025f, .045f, .10f), Color.Lerp(new Color(.65f, .73f, .79f), new Color(.79f, .67f, .52f), golden), daylight);
+        RenderSettings.ambientSkyColor = Color.Lerp(new Color(.10f, .14f, .26f), new Color(.78f, .85f, .94f), daylight);
+        RenderSettings.ambientEquatorColor = Color.Lerp(new Color(.08f, .10f, .18f), new Color(.63f, .64f, .61f), daylight);
+        RenderSettings.ambientGroundColor = Color.Lerp(new Color(.05f, .06f, .10f), new Color(.42f, .38f, .30f), daylight);
+        RenderSettings.fogColor = Color.Lerp(new Color(.025f, .045f, .10f), Color.Lerp(new Color(.65f, .73f, .79f), new Color(.77f, .76f, .69f), golden), daylight);
         if (seasons != null) seasons.Apply();
     }
     private void OnDestroy()
