@@ -17,7 +17,9 @@ public sealed class ForestWorldClock : MonoBehaviour
     public string DisplayTime => (seasons != null ? seasons.DisplayName + " · " : "") + Day + "일째  ·  " + Mathf.FloorToInt(Hour).ToString("00") + ":" +
         Mathf.FloorToInt((Hour % 1f) * 60f).ToString("00") + (IsNight ? "  밤" : "  낮");
     private bool captured;
-    private Color originalAmbient, originalFog, originalSunColor;
+    private Color originalAmbient, originalFog, originalSunColor, originalSky, originalEquator, originalGround;
+    private Material originalSkybox, runtimeSkybox;
+    private float skyExposure;
     private AmbientMode originalMode;
     private Quaternion originalRotation;
     private float originalSunIntensity;
@@ -50,6 +52,10 @@ public sealed class ForestWorldClock : MonoBehaviour
         captured = true;
         originalAmbient = RenderSettings.ambientLight; originalMode = RenderSettings.ambientMode;
         originalFog = RenderSettings.fogColor;
+        originalSky = RenderSettings.ambientSkyColor; originalEquator = RenderSettings.ambientEquatorColor; originalGround = RenderSettings.ambientGroundColor;
+        originalSkybox = RenderSettings.skybox;
+        if (Application.isPlaying && originalSkybox != null && originalSkybox.HasProperty("_Exposure"))
+        { runtimeSkybox = new Material(originalSkybox); skyExposure = originalSkybox.GetFloat("_Exposure"); RenderSettings.skybox = runtimeSkybox; }
         if (sun != null)
         {
             originalRotation = sun.transform.rotation; originalSunColor = sun.color;
@@ -59,28 +65,34 @@ public sealed class ForestWorldClock : MonoBehaviour
     public void ApplyLighting()
     {
         CaptureLighting();
+        float elevation = Mathf.Max(0f, Mathf.Sin((Hour - 6f) / 24f * Mathf.PI * 2f));
+        float golden = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.15f, .8f, elevation));
         float daylight = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(Mathf.Sin((Hour - 6f) / 24f * Mathf.PI * 2f) * 3f));
         if (sun != null)
         {
             sun.transform.rotation = Quaternion.Euler((Hour - 6f) * 15f, -30f, 0f);
             sun.intensity = originalSunIntensity * daylight;
-            sun.color = Color.Lerp(new Color(1f, .55f, .32f), originalSunColor, daylight);
+            sun.color = Color.Lerp(new Color(1f, .96f, .88f), new Color(1f, .69f, .40f), golden);
         }
+        if (runtimeSkybox != null) runtimeSkybox.SetFloat("_Exposure", skyExposure * Mathf.Lerp(.08f, 1f, daylight));
         if (moon != null) moon.intensity = .3f * (1f - daylight);
-        // 부드러운 조명: 하늘·지평선·땅 3색 주변광으로 그림자 쪽을 따뜻하게 채워 손그림 텍스처가 평평하게 보이지 않게 한다.
+        // Cooler sky fill and restrained ground bounce preserve a clear warm-sun / cool-shadow separation.
+        Shader.SetGlobalFloat("_ForestSunShaftStrength", daylight * Mathf.Lerp(.3f, 1f, golden));
         RenderSettings.ambientMode = AmbientMode.Trilight;
-        RenderSettings.ambientSkyColor = Color.Lerp(new Color(.10f, .14f, .26f), new Color(.80f, .86f, .90f), daylight);
-        RenderSettings.ambientEquatorColor = Color.Lerp(new Color(.08f, .10f, .18f), new Color(.70f, .68f, .60f), daylight);
-        RenderSettings.ambientGroundColor = Color.Lerp(new Color(.05f, .06f, .10f), new Color(.50f, .44f, .36f), daylight);
-        RenderSettings.ambientLight = RenderSettings.ambientEquatorColor;
-        RenderSettings.fogColor = Color.Lerp(new Color(.025f, .045f, .10f), originalFog, daylight);
+        RenderSettings.ambientSkyColor = Color.Lerp(new Color(.10f, .14f, .26f), new Color(.68f, .76f, .86f), daylight);
+        RenderSettings.ambientEquatorColor = Color.Lerp(new Color(.08f, .10f, .18f), new Color(.51f, .51f, .48f), daylight);
+        RenderSettings.ambientGroundColor = Color.Lerp(new Color(.05f, .06f, .10f), new Color(.32f, .27f, .21f), daylight);
+        RenderSettings.fogColor = Color.Lerp(new Color(.025f, .045f, .10f), Color.Lerp(new Color(.65f, .73f, .79f), new Color(.79f, .67f, .52f), golden), daylight);
         if (seasons != null) seasons.Apply();
     }
     private void OnDestroy()
     {
+        Shader.SetGlobalFloat("_ForestSunShaftStrength", 0f);
         if (!captured) return;
         RenderSettings.ambientMode = originalMode; RenderSettings.ambientLight = originalAmbient;
         RenderSettings.fogColor = originalFog;
+        RenderSettings.ambientSkyColor = originalSky; RenderSettings.ambientEquatorColor = originalEquator; RenderSettings.ambientGroundColor = originalGround;
+        if (runtimeSkybox != null) { RenderSettings.skybox = originalSkybox; Destroy(runtimeSkybox); }
         if (sun != null) { sun.transform.rotation = originalRotation; sun.intensity = originalSunIntensity; sun.color = originalSunColor; }
     }
 }
