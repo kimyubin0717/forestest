@@ -82,7 +82,8 @@ public sealed class ForestWorldClock : MonoBehaviour
         RenderSettings.ambientSkyColor = Color.Lerp(new Color(.10f, .14f, .26f), new Color(.78f, .85f, .94f), daylight);
         RenderSettings.ambientEquatorColor = Color.Lerp(new Color(.08f, .10f, .18f), new Color(.63f, .64f, .61f), daylight);
         RenderSettings.ambientGroundColor = Color.Lerp(new Color(.05f, .06f, .10f), new Color(.42f, .38f, .30f), daylight);
-        RenderSettings.fogColor = Color.Lerp(new Color(.025f, .045f, .10f), Color.Lerp(new Color(.65f, .73f, .79f), new Color(.77f, .76f, .69f), golden), daylight);
+        // 낮 안개색 = 하늘 지평선색(화면 측정 189,228,242). 멀리 안개에 묻힌 원경 잔디가 하늘과 이어져 외곽 끝(회색 띠)이 보이지 않게 한다.
+        RenderSettings.fogColor = Color.Lerp(new Color(.025f, .045f, .10f), Color.Lerp(new Color(.74f, .89f, .95f), new Color(.77f, .76f, .69f), golden), daylight);
         if (seasons != null) seasons.Apply();
     }
     private void OnDestroy()
