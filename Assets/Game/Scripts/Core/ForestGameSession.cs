@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -6,7 +7,7 @@ using UnityEngine.Serialization;
 [DisallowMultipleComponent]
 public sealed class ForestGameSession : MonoBehaviour
 {
-    public enum ScreenState { Title, Help, Playing, Pause, Shop, Success, Inventory, Dialogue, Sleeping, Record, Journal, Settlement, Worlds, Narrative }
+    public enum ScreenState { Title, Help, Playing, Pause, Shop, Success, Inventory, Dialogue, Sleeping, Record, Journal, Settlement, Worlds, Narrative, Production }
     public ScreenState State { get; private set; } = ScreenState.Title;
 
     [Header("드래그 연결 — Hierarchy의 ForestPlayer")]
@@ -29,6 +30,7 @@ public sealed class ForestGameSession : MonoBehaviour
     public ForestStoryQuests story;
     public ForestExpedition expedition;
     public ForestFarmProgress farm;
+    public ForestProduction production;
     public ForestQuestProgress quests;
     public ForestNarrative narrative;
     public Transform newGameSpawn;
@@ -62,6 +64,7 @@ public sealed class ForestGameSession : MonoBehaviour
     private Vector3 spawn;
     private Quaternion spawnRotation;
     private float noticeUntil;
+    public bool NoticeImportant { get; private set; }
 
     // 기존 씬의 설정을 한 번 이전하기 위한 데이터. 실제 편집 위치는 Inventory/Wallet입니다.
     [SerializeField, HideInInspector, FormerlySerializedAs("toolModels")] private GameObject[] savedModels = new GameObject[8];
@@ -69,7 +72,7 @@ public sealed class ForestGameSession : MonoBehaviour
     [SerializeField, HideInInspector, FormerlySerializedAs("prices")] private int[] savedPrices = { 0, 300, 300, 250, 250, 500, 0, 0 };
     [SerializeField, HideInInspector, FormerlySerializedAs("efficiencies")] private int[] savedEfficiencies = { 1, 1, 1, 1, 1, 2, 0, 0 };
     [SerializeField, HideInInspector, FormerlySerializedAs("initialMoney")] private int savedMoney;
-    [SerializeField, HideInInspector, FormerlySerializedAs("initialDebt")] private int savedDebt = 500000;
+    [SerializeField, HideInInspector, FormerlySerializedAs("initialDebt")] private int savedDebt = 1000000;
     [SerializeField, HideInInspector] private bool settingsTransferred;
 
     // 기존 생성 도구의 접근 경로를 유지합니다. 실제 데이터와 상태는 담당 컴포넌트가 소유합니다.
@@ -125,6 +128,12 @@ public sealed class ForestGameSession : MonoBehaviour
     public void Resume() { if(State==ScreenState.Dialogue&&DialogueLine<dialogueLines.Length)quests?.MarkDialogue(dialogueLines[DialogueLine]); SetScreen(ScreenState.Playing); }
     public void BeginSleep() { if (IsPlaying) SetScreen(ScreenState.Sleeping); }
     public void Pause() { SetScreen(ScreenState.Pause); }
+    public void OpenProduction()
+    {
+        if (!CanControl || production == null) return;
+        SetScreen(ScreenState.Production);
+        ForestSounds.Play(ForestSoundId.UISelect, pitchJitter: 0f);
+    }
     private ScreenState helpReturnState = ScreenState.Title;
     public bool HelpReturnsToPause => helpReturnState == ScreenState.Pause;
     public void ShowHelp()
@@ -138,9 +147,23 @@ public sealed class ForestGameSession : MonoBehaviour
     public void OpenShop()
     {
         var merchant=ForestMerchant.Focused(this);
-        if(IsPlaying&&merchant!=null){ActiveMerchant=merchant;SetScreen(ScreenState.Shop);}
+        if(IsPlaying&&merchant!=null)
+        {
+            ActiveMerchant=merchant;
+            SetScreen(ScreenState.Shop);
+            ForestSounds.Play(ForestSoundId.UISelect, pitchJitter: 0f);
+        }
         else Notify("상인을 가까이서 바라보고 E를 누르세요");
     }
+    public void OpenShopFromDialogue()
+    {
+        if (State != ScreenState.Dialogue || ActiveNpc == null) return;
+        var merchant = ActiveNpc.GetComponent<ForestMerchant>();
+        if (merchant == null || !merchant.CanTrade(this)) return;
+        ActiveMerchant = merchant;
+        SetScreen(ScreenState.Shop);
+    }
+
     public void ToggleInventory()
     {
         if(State==ScreenState.Inventory)Resume();
@@ -148,7 +171,11 @@ public sealed class ForestGameSession : MonoBehaviour
     }
     public void ReturnToTitle() { SetScreen(ScreenState.Title); }
     public void ShowWorlds(){if(State==ScreenState.Title)SetScreen(ScreenState.Worlds);}
-    public void ShowRecord() { SetScreen(ScreenState.Record); }
+    public void ShowRecord()
+    {
+        ClearNotice();
+        SetScreen(ScreenState.Record);
+    }
     public void ShowSettlement() { SetScreen(ScreenState.Settlement); }
     public void ToggleJournal() { if (State == ScreenState.Journal) Resume(); else if (IsPlaying && expedition != null) SetScreen(ScreenState.Journal); }
     public void ShowSuccess() { SetScreen(ScreenState.Success); narrative?.Ending(); }
@@ -158,7 +185,12 @@ public sealed class ForestGameSession : MonoBehaviour
         if(npc.displayName.Contains("나루"))quests?.Record("leader");
         DiscussingRecord=false; ActiveNpc = npc; DialogueLine = 0;
         dialogueLines = quests != null ? quests.Unheard(npc.DialogueLines(this)) : npc.DialogueLines(this);
-        if (dialogueLines.Length == 0) dialogueLines = new[] { "이미 나눈 이야기는 생활 과제에서 확인할 수 있어요." }; SetScreen(ScreenState.Dialogue);
+        if (dialogueLines.Length == 0)
+            dialogueLines = new[] { quests != null && ForestQuestProgress.Ids.Any(id => quests.AvailableTo(id, npc))
+                ? "생활 과제에서 부탁과 진행 상황을 확인할 수 있어요."
+                : "오늘도 들러 주셨네요. 마을에서 천천히 쉬어 가세요." };
+        SetScreen(ScreenState.Dialogue);
+        ForestSounds.Play(ForestSoundId.UISelect, pitchJitter: 0f);
     }
     public void MarkCurrentDialogue(){if(State==ScreenState.Dialogue&&DialogueLine<dialogueLines.Length)quests?.MarkDialogue(dialogueLines[DialogueLine]);}
     public void PreviousDialogue(){if(State==ScreenState.Dialogue&&DialogueLine>0)DialogueLine--;}
@@ -209,11 +241,12 @@ public sealed class ForestGameSession : MonoBehaviour
         else inventory.GrantTool(1);
         if (market != null) market.ResetMarket(unchecked(System.Environment.TickCount ^ System.Guid.NewGuid().GetHashCode()));
         if (clock != null) clock.ResetClock();
-        Notice = null;
+        ClearNotice();
         if (pickup != null) pickup.ResetPickup();
         if (trees != null)
             foreach (var target in trees) if (target != null) target.ResetWork();
         farm.ResetProgress();quests.ResetProgress();
+        production?.Restore(null);
         player.ResetPosition(newGameSpawn!=null?newGameSpawn.position:spawn, newGameSpawn!=null?newGameSpawn.rotation:spawnRotation);
         view.pitch = 6f;
         view.ApplyLookDelta(Vector2.zero);
@@ -223,7 +256,7 @@ public sealed class ForestGameSession : MonoBehaviour
     public void GrantTool(int slot) { if (inventory != null) inventory.GrantTool(slot); }
     public bool CanWork(ForestWorkTree.WorkKind kind) => inventory != null && inventory.CanWork(kind);
     public bool BuyTool(int slot) => shop != null && shop.BuyTool(slot);
-    public int Repay(int requested) => shop != null ? shop.Repay(requested) : 0;
+    public int Repay(int requested) => expedition != null ? expedition.RepayAtLedger(requested) : 0;
 
     public bool SelectSlot(int slot)
     {
@@ -238,13 +271,29 @@ public sealed class ForestGameSession : MonoBehaviour
     {
         if (!IsPlaying || wallet == null) return;
         wallet.RecordCompletedJob();
-        Notify(jobName + (story != null ? " 완료 · 아이템을 주워 주민에게 전달하세요" : " 완료 · 아이템을 주워 상인에게 판매하세요"));
+    }
+
+    private void ClearNotice()
+    {
+        Notice = null;
+        NoticeImportant = false;
+        noticeUntil = 0f;
     }
 
     public void Notify(string message)
     {
+        if (Time.unscaledTime < noticeUntil && (NoticeImportant || Notice == message)) return;
+        NoticeImportant = false;
         Notice = message;
         noticeUntil = Time.unscaledTime + 3f;
+    }
+
+    public void NotifyImportant(string message, float seconds = 4f)
+    {
+        if (Time.unscaledTime < noticeUntil && NoticeImportant && Notice == message) return;
+        NoticeImportant = true;
+        Notice = message;
+        noticeUntil = Time.unscaledTime + seconds;
     }
 }
 

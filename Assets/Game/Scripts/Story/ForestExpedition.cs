@@ -37,7 +37,7 @@ public sealed class ForestExpedition : MonoBehaviour
         var mounted = ForestVehicle.Mounted(game);
         if (mounted != null) return mounted.TryDismount();
         var selected = SelectedVehicle;
-        if (selected == null) { game.Notify("가방의 탈것칸에서 보유 탈것을 선택하세요"); return false; }
+        if (selected == null) { game.Notify("가방에서 자전거 또는 미니 굴착기를 선택하세요"); return false; }
         return selected.TrySummon();
     }
     public int ActiveRecord { get; private set; } = -1;
@@ -55,14 +55,39 @@ public sealed class ForestExpedition : MonoBehaviour
     {
         if (index < 0 || index >= 4 || (!physical && !Found[index])) return;
         if (physical && (game == null || !game.CanControl || !records.Any(r => r.index == index && r.InRange(game)))) return;
-        if(physical&&index==3)game.quests?.ArriveRoom();
+        if (physical && index == 3)
+        {
+            if (mine != null && mine.continuousTerrain != null && !mine.continuousTerrain.InsideTruthRoom(game.player.transform.position)) return;
+            game.quests?.ArriveRoom();
+        }
         Found[index] = true; ActiveRecord = index; readingInRoom = physical && index == 3; ReadingVersion++;
         game.ShowRecord();
+        ForestSounds.Play(ForestSoundId.BookOpen, pitchJitter: 0f);
     }
     public void OpenLedger(ForestRecord source)
     {
-        if (source != null && source.index == -1 && game.CanControl && source.InRange(game)) { game.quests?.Record("ledger");game.ShowSettlement(); }
+        if (source == null || source.index != -1 || !game.CanControl || !records.Contains(source) || !source.InRange(game)) return;
+        game.quests?.Record("ledger");
+        game.ShowSettlement();
+        ForestSounds.Play(ForestSoundId.BookOpen, pitchJitter: 0f);
     }
+    public bool CanRepayAtLedger => game != null && game.wallet != null &&
+        game.State == ForestGameSession.ScreenState.Settlement &&
+        records.Any(record => record != null && record.index == -1 && record.InRange(game));
+
+    public int RepayAtLedger(int requested)
+    {
+        if (!CanRepayAtLedger || requested <= 0) return 0;
+        int amount = game.wallet.Repay(requested);
+        if (amount > 0)
+        {
+            ForestSounds.Play(ForestSoundId.TradeComplete);
+            game.Notify(game.Debt == 0 ? "빚을 모두 갚았습니다. 이 장부에서 정착을 선택할 수 있습니다." :
+                "$" + amount.ToString("N0") + " 상환했습니다");
+        }
+        return amount;
+    }
+
     public bool CompleteRecord()
     {
         int index = ActiveRecord;

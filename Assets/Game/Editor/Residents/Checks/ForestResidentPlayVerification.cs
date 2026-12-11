@@ -26,8 +26,14 @@ public static class ForestResidentPlayVerification
     static void Check(bool value,string message){if(!value)throw new Exception(message);checks.Add(message);}
     static void Visit(ForestNpc npc)
     {
-        game.Resume();game.player.ResetPosition(npc.transform.position+Vector3.back*2.4f,Quaternion.identity);game.view.pitch=12;game.view.ApplyLookDelta(Vector2.zero);Physics.SyncTransforms();
-        Check(ForestNpc.Focused(game)==npc,"Moving resident can be focused: "+npc.displayName);game.OpenDialogue(npc);Check(game.ActiveNpc==npc,"Resident dialogue opens: "+npc.displayName);
+        // 돌아다니던 주민이 벽 옆에 서면 한쪽 방향은 막힐 수 있다. 실제 플레이어처럼 네 방향 중 열린 쪽에서 접근한다.
+        bool focused=false;
+        foreach(var dir in new[]{Vector3.back,Vector3.forward,Vector3.left,Vector3.right})
+        {
+            game.Resume();game.player.ResetPosition(npc.transform.position+dir*2.4f,Quaternion.LookRotation(-dir));game.view.pitch=12;game.view.ApplyLookDelta(Vector2.zero);Physics.SyncTransforms();
+            if(ForestNpc.Focused(game)==npc){focused=true;break;}
+        }
+        Check(focused,"Moving resident can be focused: "+npc.displayName);game.OpenDialogue(npc);Check(game.ActiveNpc==npc,"Resident dialogue opens: "+npc.displayName);
     }
     static void Finish(Exception error)
     {

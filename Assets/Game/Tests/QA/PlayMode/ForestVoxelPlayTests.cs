@@ -295,4 +295,74 @@ public class ForestVoxelPlayTests
         yield return cleanup;
     }
 
+    [UnityTest]public IEnumerator ExcavatorUpdatesMeshesAcrossFramesAndResetClearsPendingWork()
+    {
+        var scene=SceneManager.CreateScene("Bucket mesh budget "+Guid.NewGuid().ToString("N"),new CreateSceneParameters(LocalPhysicsMode.Physics3D));
+        AsyncOperation unload=null;
+        try
+        {
+            var root=new GameObject("Bucket world");SceneManager.MoveGameObjectToScene(root,scene);
+            var world=root.AddComponent(T("ForestVoxelWorld"));((Behaviour)world).enabled=false;
+            Set(world,"cells",new Vector3Int(32,24,32));Set(world,"spacing",.5f);Set(world,"loadDistance",24f);
+            Call(world,"Initialize");
+            int before=(int)world.GetType().GetProperty("RebuildCount").GetValue(world);
+            Assert.That(Call(world,"Dig",new Vector3(8,6,8),4f,5),Is.EqualTo(true));
+            Assert.That(world.GetType().GetProperty("RebuildCount").GetValue(world),Is.EqualTo(before),"Bucket input must not rebuild dozens of meshes synchronously");
+            var pending=world.GetType().GetProperty("PendingGeometryCount");
+            Assert.That((int)pending.GetValue(world),Is.GreaterThan(0));
+            var update=world.GetType().GetMethod("UpdateEditedMeshes",BindingFlags.Instance|BindingFlags.NonPublic);
+            var visible = root.GetComponentsInChildren<MeshFilter>().ToDictionary(filter => filter, filter => filter.sharedMesh);
+            var collisions = root.GetComponentsInChildren<MeshCollider>().ToDictionary(collider => collider, collider => collider.sharedMesh);
+            int waitingFrames = 0;
+            for(int frame=0;frame<200&&(int)pending.GetValue(world)>0;frame++)
+            {
+                update.Invoke(world,null);
+                if ((int)pending.GetValue(world) > 0)
+                {
+                    waitingFrames++;
+                    Assert.That(visible.All(entry => entry.Key.sharedMesh == entry.Value), Is.True, "Old walls stay visible until the whole cut is ready");
+                    Assert.That(collisions.All(entry => entry.Key.sharedMesh == entry.Value), Is.True, "Old collision stays in place while the new geometry is built");
+                }
+                yield return null;
+            }
+            Assert.That(waitingFrames, Is.GreaterThan(0), "The brush is still prepared across frames");
+            Assert.That((int)pending.GetValue(world),Is.EqualTo(0));
+            Physics.SyncTransforms();
+            Assert.That(scene.GetPhysicsScene().Raycast(new Vector3(8,6,8),Vector3.down,out var floor,6),Is.True,"Budgeted collision must leave a real floor");
+            Assert.That(floor.point.y,Is.InRange(1.5f,3f));
+            Call(world,"Dig",new Vector3(11,6,8),4f,5);
+            Assert.That((int)pending.GetValue(world),Is.GreaterThan(0));
+            Call(world,"Initialize");
+            Assert.That((int)pending.GetValue(world),Is.EqualTo(0),"New runs cannot consume mesh work from the old density field");
+        }
+        finally{unload=SceneManager.UnloadSceneAsync(scene);}
+        yield return unload;
+    }
+
+    [UnityTest]public IEnumerator SecretRoomPresentationDoesNotImplicitlySkipAndRestoresThePlayerCamera()
+    {
+        var scene=SceneManager.CreateScene("Discovery film "+Guid.NewGuid().ToString("N"));AsyncOperation unload=null;
+        var cinematic=T("ForestMineCinematic");
+        try
+        {
+            var root=new GameObject("Player camera");SceneManager.MoveGameObjectToScene(root,scene);
+            var player=root.AddComponent<Camera>();player.transform.position=new Vector3(1,2,3);
+            var film=(Camera)cinematic.GetMethod("Begin").Invoke(null,new object[]{player});
+            SceneManager.MoveGameObjectToScene(film.gameObject,scene);
+            Assert.That(cinematic.GetProperty("Active").GetValue(null),Is.EqualTo(true));
+            Assert.That(cinematic.GetProperty("SkipRequested").GetValue(null),Is.EqualTo(false),"Reduced motion must never mean skip the discovery story");
+            Assert.That((float)cinematic.GetField("Letterbox").GetValue(null),Is.GreaterThan(0));
+            cinematic.GetMethod("ShowFilm").Invoke(null,null);Assert.That(player.enabled,Is.False);Assert.That(film.enabled,Is.True);
+            cinematic.GetMethod("Shake").Invoke(null,new object[]{1f});
+            bool reduced=(bool)T("ForestAccessibility").GetProperty("ReducedMotion").GetValue(null);
+            if(reduced)Assert.That(film.transform.position,Is.EqualTo(player.transform.position),"Accessibility disables shaking, while retaining the scene");
+            cinematic.GetMethod("RequestSkip").Invoke(null,null);Assert.That(cinematic.GetProperty("SkipRequested").GetValue(null),Is.EqualTo(true));
+            cinematic.GetMethod("End").Invoke(null,null);Assert.That(player.enabled,Is.True);
+            Assert.That(cinematic.GetProperty("Active").GetValue(null),Is.EqualTo(false));yield return null;
+            Assert.That(film==null,Is.True);
+        }
+        finally{cinematic.GetMethod("End").Invoke(null,null);unload=SceneManager.UnloadSceneAsync(scene);}
+        yield return unload;
+    }
+
 }

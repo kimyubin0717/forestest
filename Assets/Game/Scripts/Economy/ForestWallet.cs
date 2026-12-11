@@ -6,7 +6,7 @@ public sealed class ForestWallet : MonoBehaviour
 {
     [Header("시작 금액 — 숫자 입력")]
     [Min(0)] public int initialMoney;
-    [Min(0)] public int initialDebt = 500000;
+    [Min(0)] public int initialDebt = 1000000;
     public int Money { get; private set; }
     public int Debt { get; private set; }
     public int CompletedJobs { get; private set; }

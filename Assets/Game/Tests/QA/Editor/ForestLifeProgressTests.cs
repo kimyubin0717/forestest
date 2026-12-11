@@ -89,15 +89,24 @@ public class ForestLifeProgressTests
         string json=JsonUtility.ToJson(saved);Call(farm,"Restore",new object[]{null});Call(farm,"Restore",JsonUtility.FromJson(json,saved.GetType()));
         Assert.That(JsonUtility.ToJson(Call(farm,"Capture")),Is.EqualTo(json),"Hidden growth must not vanish from saves");
     }
-    [Test]public void LegacyEmptyFarmSavePreservesSeedsAndInitializesCurrentPlots()
+    [Test]public void LegacyPlantedPlotCanBeWateredWithoutSeeds()
     {
         MakeDiscoverable();
         var farm=game.gameObject.AddComponent(T("ForestFarmProgress"));Set(farm,"game",game);
-        var legacy=Call(farm,"Capture");Set(legacy,"plots",Array.CreateInstance(T("ForestFarmProgress+PlotState"),0));
-        ((int[])Get(legacy,"seeds"))[2]=5;
-        Assert.That(Call(farm,"Matches",legacy),Is.True);Call(farm,"Restore",legacy);
-        Assert.That(((int[])Get(Call(farm,"Capture"),"seeds"))[2],Is.EqualTo(5));
-        Assert.That(((Array)Get(Call(farm,"Capture"),"plots")).Length,Is.EqualTo(1));
+        var legacy=Call(farm,"Capture");
+        var plot=((Array)Get(legacy,"plots")).GetValue(0);
+        Set(plot,"phase",1);Set(plot,"growthVersion",2);
+        string json=JsonUtility.ToJson(legacy).Insert(1,"\"seeds\":[0,0,5],");
+        Call(farm,"Restore",JsonUtility.FromJson(json,legacy.GetType()));
+        Assert.That(JsonUtility.ToJson(Call(farm,"Capture")),Does.Not.Contain("seeds"));
+        Assert.That(Get(Call(plant,"CaptureGrowth"),"phase"),Is.EqualTo(0));
+        game.GetType().GetProperty("State").GetSetMethod(true).Invoke(game, new[]{Enum.Parse(T("ForestGameSession+ScreenState"),"Playing")});
+        Assert.That(Call(plant,"TryProductionWater",game,false),Is.True);
+        Assert.That(Call(plant,"TryProductionWater",game,false),Is.False);
+        Call(plant,"AdvanceSeconds",29f);
+        Assert.That(Get(Call(plant,"CaptureGrowth"),"phase"),Is.EqualTo(2));
+        Call(plant,"AdvanceSeconds",1f);
+        Assert.That(Get(Call(plant,"CaptureGrowth"),"phase"),Is.EqualTo(3));
     }
     [Test]public void GrowingChildCropKeepsParentColliderAvailableForInteraction()
     {

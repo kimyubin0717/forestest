@@ -55,6 +55,12 @@ public sealed class ForestToolStroke : MonoBehaviour
         // A swing through air is silent: tools only sound when they meet a tree, ore/soil or crop (user 2026-11-25).
         if (contact == null || !contact.Blocked || contact.ContactCollider == null) return;
 
+        var giant = contact.ContactCollider.GetComponentInParent<ForestGiantTree>();
+        if (giant != null && giant.Swing(tool, contact.ContactPoint, contact.ContactNormal))
+        {
+            strokeHit = true;
+            return;
+        }
         if (ForestVoxelMining.TryHit(tool.game, contact.ContactCollider, contact.ContactPoint)) { strokeHit = true; return; }
         var cell = contact.ContactCollider.GetComponentInParent<ForestDigCell>();
         if (cell != null)
@@ -68,8 +74,23 @@ public sealed class ForestToolStroke : MonoBehaviour
         ForestWorkTree target = contact.ContactCollider.GetComponentInParent<ForestWorkTree>();
         if (target == null)
         {
+            if (tool.IsPickaxe) ForestVoxelMining.HintDigElsewhere(tool.game);
             strokeHit = true;
             return;
+        }
+
+        // A sweep can overlap a target and the wall in front of it in the same frame.
+        if (tool.viewCamera != null)
+        {
+            Vector3 eye = tool.viewCamera.transform.position;
+            Vector3 towardContact = contact.ContactPoint - eye;
+            if (Physics.Raycast(eye, towardContact.normalized, out var first, towardContact.magnitude + .025f,
+                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) &&
+                first.collider.GetComponentInParent<ForestWorkTree>() != target)
+            {
+                strokeHit = true;
+                return;
+            }
         }
 
         if (!target.CanUseSelectedTool)
@@ -77,6 +98,11 @@ public sealed class ForestToolStroke : MonoBehaviour
             tool.game.Notify(target.DisplayName + "에는 " + target.RequiredTool + "를 사용하세요");
             strokeHit = true;
             EmitFeedback(contact, target, false);
+        }
+        else if (tool.game.SelectedSlot == 2 && target.GetComponent<ForestCropWork>() is ForestCropWork crop &&
+            tool.game.production != null && tool.game.production.HarvestWithHoe(crop.plant))
+        {
+            strokeHit = true;
         }
         else if (target.TryHit(strokeId))
         {

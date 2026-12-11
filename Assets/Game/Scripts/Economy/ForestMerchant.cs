@@ -2,7 +2,19 @@ using UnityEngine;
 
 public sealed class ForestMerchant : MonoBehaviour
 {
-    public string merchantName="도구 상인 · 로빈";
+    public string merchantName="상점";
+
+    private void Awake()
+    {
+        var resident = GetComponent<ForestNpc>();
+        if (resident == null || resident.displayName != "잡화점 로빈") return;
+        merchantName = "상점";
+        resident.displayName = "상점 로빈";
+        var label = resident.GetComponentInChildren<ForestNpcLabel>(true);
+        var text = label != null ? label.GetComponent<TextMesh>() : null;
+        if (text != null) text.text = resident.displayName;
+    }
+
     public bool CanTrade(ForestGameSession game)=>isActiveAndEnabled&&game!=null&&game.player!=null&&Vector3.Distance(game.player.transform.position,transform.position)<3.6f;
     public static ForestMerchant Focused(ForestGameSession game)
     {

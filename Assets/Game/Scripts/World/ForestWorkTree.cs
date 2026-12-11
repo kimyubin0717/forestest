@@ -136,6 +136,19 @@ public sealed class ForestWorkTree : MonoBehaviour
             return true;
         }
 
+        return FinishWork(true);
+    }
+
+    public bool TryProductionHarvest()
+    {
+        if (Completed || game == null || !game.IsPlaying || !(Rules is ForestCropWork crop) ||
+            crop.plant == null || !crop.plant.CanProductionHarvest(game)) return false;
+        return FinishWork(false);
+    }
+
+    private bool FinishWork(bool dropToWorld)
+    {
+        Progress = Mathf.Max(1, requiredHits);
         Completed = true;
         renewTimer = renewDelay;
         SetActive(visual, false);
@@ -144,7 +157,7 @@ public sealed class ForestWorkTree : MonoBehaviour
         if (workCollider != null) workCollider.enabled = false;
         game.CompleteJob(reward, DisplayName);
         var yield=GetComponent<ForestResourceYield>();
-        if(yield!=null)yield.Drop(game);
+        if(dropToWorld && yield!=null)yield.Drop(game);
         if(GetComponent<ForestTreeWork>()!=null){GetComponent<ForestTreeWork>().MarkCut();game.quests?.Record("woodwork");ForestSounds.Play(ForestSoundId.TreeFall,transform.position);}
         var crop=GetComponent<ForestCropPlant>();
         if(crop==null){var cropWork=GetComponent<ForestCropWork>();if(cropWork!=null)crop=cropWork.plant;}

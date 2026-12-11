@@ -34,21 +34,25 @@ public static class ForestNatureQualityVerification
                     Check(!w.workCollider.GetComponent<Renderer>().enabled,"Collision-only bark mesh is invisible");
                 }
             }
-            foreach(var item in new[]{ForestResource.Wood,ForestResource.Stone,ForestResource.Carrot,ForestResource.Corn,ForestResource.Pumpkin,ForestResource.Tomato,ForestResource.Turnip,ForestResource.Eggplant})
+            // 2026-12 계절 농장 작물 7종(FC_Drop_*)과 목재·돌(NQ_Drop_*)
+            foreach(var item in new[]{ForestResource.Wood,ForestResource.Stone,ForestResource.Cabbage,ForestResource.Carrot,ForestResource.Corn,ForestResource.Potato,ForestResource.Strawberry,ForestResource.Tomato,ForestResource.Wheat})
             {
                 var drop=ForestResourcePickup.Spawn(game,item,2,new Vector3(0,1,-18));
-                Check(drop.itemModel.name.StartsWith("NQ_"),"Restored/inventory drop resolves derived asset: "+item);
+                Check(drop.itemModel.name.StartsWith("NQ_")||drop.itemModel.name.StartsWith("FC_Drop_"),"Restored/inventory drop resolves derived asset: "+item);
                 Check(drop.itemModel.GetComponentsInChildren<MeshFilter>().Length>0,"Drop has modeled geometry: "+item);
                 Check(drop.itemModel.GetComponentsInChildren<Renderer>().All(r=>r.sharedMaterials.All(m=>m!=null&&m.shader.name=="Universal Render Pipeline/Lit")),"Drop materials use supported shader: "+item);
             }
             var data=game.checkpoint.Capture("Nature drop save");game.StartGame();Check(game.checkpoint.Apply(data,out string problem),"Checkpoint with asset drops restores: "+problem);
-            Check(UnityEngine.Object.FindObjectsByType<ForestResourcePickup>(FindObjectsSortMode.None).Where(d=>d.game==game&&d.amount>0).All(d=>d.itemModel.name.StartsWith("NQ_")),"Save restoration retains all drop models");
+            Check(UnityEngine.Object.FindObjectsByType<ForestResourcePickup>(FindObjectsSortMode.None).Where(d=>d.game==game&&d.amount>0).All(d=>d.itemModel.name.StartsWith("NQ_")||d.itemModel.name.StartsWith("FC_Drop_")),"Save restoration retains all drop models");
             ForestResourcePickup.ClearFor(game);
             var crop=game.trees.First(w=>w.GetComponent<ForestCropWork>()!=null);game.inventory.SelectSlot(2);int stroke=81000;
             for(int i=0;i<crop.requiredHits;i++)Check(crop.TryHit(++stroke),"Hoe accepts crop hit");
             Check(crop.Completed&&crop.gameObject.activeInHierarchy&&!crop.visual.activeInHierarchy,"Harvest hides crop patch while keeping state owner active");
-            Check(!crop.workCollider.enabled,"Harvest disables the crop work surface");
-            crop.ResetWork();Check(crop.visual.activeInHierarchy&&crop.workCollider.enabled,"Crop reset restores visual and collision");
+            // 12-02 규칙: 수확 후 빈 밭은 물 주기 대상이라 작업면을 유지하고 작물만 빈 상태가 된다.
+            var plant=crop.GetComponent<ForestCropWork>().plant;
+            Check(crop.workCollider.enabled&&plant!=null&&!plant.Mature,"Harvest empties the plot but keeps it targetable for watering");
+            plant.ResetGrowth(false);crop.ResetWork();crop.GetComponent<ForestCropWork>().RefreshSeason();
+            Check(crop.visual.activeInHierarchy&&crop.workCollider.enabled,"Crop reset restores visual and collision");
             var tree=game.trees.First(w=>w.kind==ForestWorkTree.WorkKind.Tree);game.inventory.SelectSlot(0);
             for(int i=0;i<tree.requiredHits;i++)Check(tree.TryHit(++stroke),"Axe accepts asset tree hit");
             Check(tree.Completed&&!tree.visual.activeInHierarchy&&!tree.workCollider.enabled,"Tree canopy and trunk collider disappear together");tree.ResetWork();

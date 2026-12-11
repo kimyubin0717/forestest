@@ -1,4 +1,254 @@
-음원·폰트·Unity 패키지 라이선스 원문은 동봉한 라이선스 폴더를 참고하세요.
-굴착기 음원: "190611_MiniExcavator" by tilllt — https://freesound.org/people/tilllt/sounds/474442/ — CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
-편집: 발췌, 모노 변환, 음량 조절, 반복 재생을 위한 교차 페이드.
-그 외 전체 원본·프로젝트 제작 자료의 출처는 상위 04_출처와라이선스에 정리했습니다.
+효과음 출처 및 편집 기록 / 2026-11-24
+
+38개 파일 중 실제 소리·폴리 기반 29개, 직접 코드 합성 알림/UI 9개.
+Freesound는 공개 HQ MP3 미리듣기를 사용하여 PCM WAV로 변환했습니다. 원본 무손실 WAV는 아닙니다.
+CC0 파일: 원본 페이지와 라이선스 링크를 아래에 기록했습니다.
+굴착기 2개 파일은 CC BY 4.0입니다. 배포 시 아래 크레딧을 포함하세요:
+"190611_MiniExcavator" by tilllt — https://freesound.org/people/tilllt/sounds/474442/ — CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/ — Excerpted, converted to mono, level adjusted and crossfaded for looping.
+CC BY 4.0 원본의 권리는 원작자에게 있습니다. 변경본이라는 표시와 저작자·원본·라이선스 링크를 유지하세요.
+이 목록은 프로젝트 38개 WAV 전부를 포함합니다. 한 파일에 여러 소스를 쓴 경우 여러 행입니다.
+
+Movement/Footstep_Dirt.wav
+  구분: 녹음·폴리 기반 편집 | 원작자: lzmraul | 제목: Footsteps_On_Dirt.wav
+  원본: https://freesound.org/people/lzmraul/sounds/389454/
+  라이선스: CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/
+  편집: 녹음 중 한 걸음 발췌(5.258s부터), 모노, 가장자리 페이드
+
+Movement/Footstep_Grass.wav
+  구분: 녹음·폴리 기반 편집 | 원작자: Adielees9 | 제목: Grass_Footsteps.wav
+  원본: https://freesound.org/people/Adielees9/sounds/331167/
+  라이선스: CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/
+  편집: 녹음 중 한 걸음 발췌(9.958s부터), 모노, 가장자리 페이드
+
+Movement/Footstep_Stone.wav
+  구분: 녹음·폴리 기반 편집 | 원작자: Frigus_XIII | 제목: footsteps on surfaced road in boots
+  원본: https://freesound.org/people/Frigus_XIII/sounds/456428/
+  라이선스: CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/
+  편집: 녹음 중 한 걸음 발췌(18.268s부터), 모노, 가장자리 페이드
+
+Movement/Footstep_Wood.wav
+  구분: 녹음·폴리 기반 편집 | 원작자: mikeask | 제목: wood_step
+  원본: https://opengameart.org/content/steps-in-wood-floor
+  라이선스: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+  편집: 녹음 중 한 걸음 발췌(2.208s부터), 모노, 가장자리 페이드
+
+Movement/Jump.wav
+  구분: 녹음·폴리 기반 편집 | 원작자: lzmraul | 제목: Footsteps_On_Dirt.wav
+  원본: https://freesound.org/people/lzmraul/sounds/389454/
+  라이선스: CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/
+  편집: 흙 바닥을 차고 나가는 짧은 발 마찰음으로 편집; 전자음 제거
+
+Movement/Land.wav
+  구분: 녹음·폴리 기반 편집 | 원작자: lzmraul | 제목: Footsteps_On_Dirt.wav
+  원본: https://freesound.org/people/lzmraul/sounds/389454/
+  라이선스: CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/
+  편집: 실제 발 착지와 잔디 마찰을 겹침
+
+Movement/Land.wav
+  구분: 녹음·폴리 기반 편집 | 원작자: Adielees9 | 제목: Grass_Footsteps.wav
+  원본: https://freesound.org/people/Adielees9/sounds/331167/
+  라이선스: CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/
+  편집: 실제 발 착지와 잔디 마찰을 겹침
+
+Tools/Tool_Equip.wav
+  구분: 녹음·폴리 기반 편집 | 원작자: Rudmer_Rotteveel | 제목: Bicycle Pedalling Rolling Braking_01
+  원본: https://freesound.org/people/Rudmer_Rotteveel/sounds/719482/
+  라이선스: CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/
+  편집: 자전거 기계 접촉 녹음의 짧은 딸깍거림으로 장비 취급 표현
+
+Tools/Tool_Miss.wav
+  구분: 녹음·폴리 기반 편집 | 원작자: qubodup | 제목: Swosh swoosh whoosh air sound, free, high quality
+  원본: https://freesound.org/people/qubodup/sounds/60026/
+  라이선스: CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/
+  편집: 대나무 막대 휘두르기 녹음, 모노, 전자음 없음
+
+Tools/Punch_Impact.wav
+  구분: 녹음·폴리 기반 편집 | 원작자: sound_and_fury | 제목: Punch1.wav
+  원본: https://freesound.org/people/sound_and_fury/sounds/652659/
+  라이선스: CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/
+  편집: 펀치 폴리 녹음에서 충격 한 번 발췌
+
+Tools/Axe_Hit.wav
+  구분: 녹음·폴리 기반 편집 | 원작자: xkeril | 제목: Axe chopping wood
+  원본: https://freesound.org/people/xkeril/sounds/753925/
+  라이선스: CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/
+  편집: 실제 작은 도끼로 마른 가지를 찍는 타격 한 번(11.738s부터); 합성 톤을 섞지 않음
+
+Tools/Tree_Fall.wav
+  구분: 녹음·폴리 기반 편집 | 원작자: kheetor | 제목: tree
+  원본: https://opengameart.org/content/tree-chop-fall-thud
+  라이선스: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+  편집: 나무 갈라짐·쓰러짐 효과음, 원본 흐름 유지, 모노
+
+Tools/Pickaxe_Hit.wav
+  구분: 녹음·폴리 기반 편집 | 원작자: abstraktgeneriert | 제목: Pickaxe #3.wav
+  원본: https://freesound.org/people/abstraktgeneriert/sounds/233629/
+  라이선스: CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/
+  편집: 곡괭이 타격 원본 전체, 모노
+
+Tools/Ore_Break.wav
+  구분: 녹음·폴리 기반 편집 | 원작자: adamgryu | 제목: Rocks.wav
+  원본: https://freesound.org/people/adamgryu/sounds/336023/
+  라이선스: CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/
+  편집: 돌 부딪힘과 부스러기 녹음 발췌, 모노
+
+Tools/Soil_Dig.wav
+  구분: 녹음·폴리 기반 편집 | 원작자: dr19 | 제목: Shovel_dirt.wav
+  원본: https://freesound.org/people/dr19/sounds/353907/
+  라이선스: CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/
+  편집: 작은 삽으로 흙과 풀뿌리를 파는 실제 녹음, 한 번 발췌
+
+Tools/Drill_Loop.wav
+  구분: 녹음·폴리 기반 편집 | 원작자: deleted_user_7146007 | 제목: Cordless Drill Drilling Wood
+  원본: https://freesound.org/people/deleted_user_7146007/sounds/383446/
+  라이선스: CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/
+  편집: 실제 충전 드릴의 연속 작동 구간(8~14초), 반복 접합
+
+Tools/Blast_Drill.wav
+  구분: 녹음·폴리 기반 편집 | 원작자: Rudmer_Rotteveel | 제목: Sharp Explosion Weird_Natural_reverb
+  원본: https://freesound.org/people/Rudmer_Rotteveel/sounds/336009/
+  라이선스: CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/
+  편집: 실제 폭죽 폭발 녹음, 자연 잔향 유지; 굴착 폭발 용도로 사용
+
+Tools/Mine_Section_Clear.wav
+  구분: 직접 코드 합성 | 원작자: 이 프로젝트에서 Codex로 합성 | 제목: 광산 구역 정리 완료
+  원본: 외부 음원 없음
+  라이선스: 외부 음원 사용 없음 
+  편집: 기존 알림·UI 음원 유지
+
+Farming/Till.wav
+  구분: 녹음·폴리 기반 편집 | 원작자: dr19 | 제목: Shovel_dirt.wav
+  원본: https://freesound.org/people/dr19/sounds/353907/
+  라이선스: CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/
+  편집: 삽으로 흙·뿌리를 긁고 뒤집는 녹음 발췌
+
+Farming/Plant.wav
+  구분: 녹음·폴리 기반 편집 | 원작자: dr19 | 제목: Shovel_dirt.wav
+  원본: https://freesound.org/people/dr19/sounds/353907/
+  라이선스: CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/
+  편집: 흙을 헤치고 덮는 마찰 구간을 짧고 부드럽게 편집
+
+Farming/Water.wav
+  구분: 녹음·폴리 기반 편집 | 원작자: guidofm | 제목: Sound of water stream
+  원본: https://freesound.org/people/guidofm/sounds/509174/
+  라이선스: CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/
+  편집: 실제 흐르는 물과 금속 물뿌리개 물 움직임을 짧은 물 붓기 형태로 편집
+
+Farming/Water.wav
+  구분: 녹음·폴리 기반 편집 | 원작자: Nox_Sound | 제목: Foley_Object_Watering_Can_Steel_Water_Movement_Single_Stereo_PCMD100
+  원본: https://freesound.org/people/Nox_Sound/sounds/711528/
+  라이선스: CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/
+  편집: 실제 흐르는 물과 금속 물뿌리개 물 움직임을 짧은 물 붓기 형태로 편집
+
+Farming/Harvest.wav
+  구분: 녹음·폴리 기반 편집 | 원작자: Adielees9 | 제목: Grass_Footsteps.wav
+  원본: https://freesound.org/people/Adielees9/sounds/331167/
+  라이선스: CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/
+  편집: 실제 풀 마찰·짓눌림 소리를 수확 폴리로 편집; 음계 제거
+
+Vehicles/Bicycle_Ride_Loop.wav
+  구분: 녹음·폴리 기반 편집 | 원작자: Rudmer_Rotteveel | 제목: Bicycle Pedalling Rolling Braking_01
+  원본: https://freesound.org/people/Rudmer_Rotteveel/sounds/719482/
+  라이선스: CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/
+  편집: 실제 페달·체인·바퀴 녹음에서 주행 구간, 반복 접합
+
+Vehicles/Excavator_Engine_Loop.wav
+  구분: 녹음·폴리 기반 편집 | 원작자: tilllt | 제목: 190611_MiniExcavator
+  원본: https://freesound.org/people/tilllt/sounds/474442/
+  라이선스: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  편집: 미니 굴착기 현장 녹음에서 엔진 구간, 반복 접합
+
+Vehicles/Excavator_Work_Loop.wav
+  구분: 녹음·폴리 기반 편집 | 원작자: tilllt | 제목: 190611_MiniExcavator
+  원본: https://freesound.org/people/tilllt/sounds/474442/
+  라이선스: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  편집: 미니 굴착기 현장 녹음의 별도 작업 구간, 반복 접합
+
+Life/Door.wav
+  구분: 녹음·폴리 기반 편집 | 원작자: musicandsoundyay | 제목: Door opening and closing.wav
+  원본: https://freesound.org/people/musicandsoundyay/sounds/452754/
+  라이선스: CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/
+  편집: 실제 나무 문 여닫기 녹음, 모노, 원본 순서 유지
+
+Life/Item_Pickup.wav
+  구분: 직접 코드 합성 | 원작자: 이 프로젝트에서 Codex로 합성 | 제목: 아이템 획득
+  원본: 외부 음원 없음
+  라이선스: 외부 음원 사용 없음 
+  편집: 기존 알림·UI 음원 유지
+
+Life/Trade_Complete.wav
+  구분: 직접 코드 합성 | 원작자: 이 프로젝트에서 Codex로 합성 | 제목: 거래 완료
+  원본: 외부 음원 없음
+  라이선스: 외부 음원 사용 없음 
+  편집: 기존 알림·UI 음원 유지
+
+Life/Quest_Accept.wav
+  구분: 직접 코드 합성 | 원작자: 이 프로젝트에서 Codex로 합성 | 제목: 퀘스트 수락
+  원본: 외부 음원 없음
+  라이선스: 외부 음원 사용 없음 
+  편집: 기존 알림·UI 음원 유지
+
+Life/Quest_Complete.wav
+  구분: 직접 코드 합성 | 원작자: 이 프로젝트에서 Codex로 합성 | 제목: 퀘스트 완료
+  원본: 외부 음원 없음
+  라이선스: 외부 음원 사용 없음 
+  편집: 기존 알림·UI 음원 유지
+
+Life/Save_Sleep_Complete.wav
+  구분: 직접 코드 합성 | 원작자: 이 프로젝트에서 Codex로 합성 | 제목: 저장·수면 완료
+  원본: 외부 음원 없음
+  라이선스: 외부 음원 사용 없음 
+  편집: 기존 알림·UI 음원 유지
+
+UI/UI_Select.wav
+  구분: 직접 코드 합성 | 원작자: 이 프로젝트에서 Codex로 합성 | 제목: 선택·클릭
+  원본: 외부 음원 없음
+  라이선스: 외부 음원 사용 없음 
+  편집: 기존 알림·UI 음원 유지
+
+UI/UI_Cancel.wav
+  구분: 직접 코드 합성 | 원작자: 이 프로젝트에서 Codex로 합성 | 제목: 취소·닫기
+  원본: 외부 음원 없음
+  라이선스: 외부 음원 사용 없음 
+  편집: 기존 알림·UI 음원 유지
+
+UI/UI_Denied.wav
+  구분: 직접 코드 합성 | 원작자: 이 프로젝트에서 Codex로 합성 | 제목: 사용 불가
+  원본: 외부 음원 없음
+  라이선스: 외부 음원 사용 없음 
+  편집: 기존 알림·UI 음원 유지
+
+Ambience/Wind_Leaves_Loop.wav
+  구분: 녹음·폴리 기반 편집 | 원작자: kyles | 제목: wind light breeze whips through grass aspen sparse corn gusts rustle.flac
+  원본: https://freesound.org/people/kyles/sounds/454359/
+  라이선스: CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/
+  편집: 녹음 기반 환경음 발췌, 스테레오 유지, 반복 접합
+
+Ambience/Day_Birds_Loop.wav
+  구분: 녹음·폴리 기반 편집 | 원작자: isaiah658 | 제목: birds
+  원본: https://opengameart.org/content/ambient-bird-sounds
+  라이선스: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+  편집: 녹음 기반 환경음 발췌, 스테레오 유지, 반복 접합
+
+Ambience/Night_Insects_Loop.wav
+  구분: 녹음·폴리 기반 편집 | 원작자: Sclolex | 제목: crickets.wav
+  원본: https://freesound.org/people/Sclolex/sounds/210540/
+  라이선스: CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/
+  편집: 녹음 기반 환경음 발췌, 스테레오 유지, 반복 접합
+
+Ambience/Water_Stream_Loop.wav
+  구분: 녹음·폴리 기반 편집 | 원작자: guidofm | 제목: Sound of water stream
+  원본: https://freesound.org/people/guidofm/sounds/509174/
+  라이선스: CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/
+  편집: 녹음 기반 환경음 발췌, 스테레오 유지, 반복 접합
+
+Ambience/Cave_Drips_Loop.wav
+  구분: 녹음·폴리 기반 편집 | 원작자: editor_adp | 제목: Water Dripping (Large Echo)
+  원본: https://freesound.org/people/editor_adp/sounds/162116/
+  라이선스: CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/
+  편집: 녹음 기반 환경음 발췌, 스테레오 유지, 반복 접합
+
+
+## 추가 제작 음원 · 2026-12-11
+탈것 승하차, 광산 포탈 이동, 기록 펼치기, 출하 바구니 효과음 5종은 프로젝트용 합성 음원입니다.

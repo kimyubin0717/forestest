@@ -11,9 +11,31 @@ public sealed class ForestCropPlant : MonoBehaviour
 {
     public const float GrowSeconds = 30f;
     [Min(1)] public int growthDays = 3; // Old scene field, retained for serialized compatibility.
-    private ForestFarmProgress.PlotState growth = new ForestFarmProgress.PlotState();
+    private ForestFarmProgress.PlotState growth = new ForestFarmProgress.PlotState { growthVersion = 1 };
     private float nextGlint;
-    public ForestWorkTree Work => GetComponentInParent<ForestWorkTree>();
+    private ForestWorkTree work;
+    public ForestWorkTree Work => work != null ? work : work = GetComponentInParent<ForestWorkTree>();
+    public bool NeedsProductionWater => growth.phase == 0;
+    public bool ProductionInSeason(ForestGameSession game) =>
+        Work != null && Work.game == game && game != null &&
+        (game.clock?.seasons == null || AllowsSeason(game.clock.seasons.CurrentSeason));
+    public bool CanProductionHarvest(ForestGameSession game) => Mature && ProductionInSeason(game) && !Work.Completed;
+
+    public bool TryProductionWater(ForestGameSession game, bool audible)
+    {
+        if (!ProductionInSeason(game) || !game.IsPlaying || !NeedsProductionWater) return false;
+        growth.phase = 2;
+        growth.remaining = GrowSeconds;
+        growth.growthVersion = 2;
+        Work.ResetWork();
+        string id = ForestCheckpoint.StableId(transform);
+        game.quests?.StartCropCycle(id);
+        game.quests?.CropEvent("water", id);
+        ForestWorkEffects.PlayWateredPlot(Work.workCollider, true);
+        if (audible) ForestSounds.Play(ForestSoundId.Water, transform.position);
+        Work.GetComponent<ForestCropWork>()?.RefreshSeason();
+        return true;
+    }
     public bool Mature => growth.phase == 3;
     public float RemainingSeconds => growth.remaining;
     public string GrowthLabel => Mature ? "수확 가능" : growth.phase == 2 ? "물 준 밭 · " + Mathf.CeilToInt(growth.remaining) + "초 후 성장" : "빈 밭 · 물뿌리개 좌클릭";
@@ -56,27 +78,22 @@ public sealed class ForestCropPlant : MonoBehaviour
         if (game.SelectedSlot != ForestPlayerInventory.WateringCan || !game.HasTool(ForestPlayerInventory.WateringCan) || !game.tool.Equipped)
         { game.Notify(Mature ? "괭이로 작물을 수확하세요" : "물뿌리개를 장착하고 좌클릭하세요"); return false; }
         if (Mature) { game.Notify("먼저 괭이로 작물을 수확하세요"); return false; }
-        if (growth.phase == 2) { game.Notify(GrowthLabel); return false; }
+        if (growth.phase == 2) return false;
         if (game.clock?.seasons != null && !AllowsSeason(game.clock.seasons.CurrentSeason))
         { game.Notify("재배 계절: " + SeasonLabel); return false; }
-        growth.phase = 2; growth.remaining = GrowSeconds; growth.growthVersion = 1;
-        Work.ResetWork();
-        game.quests?.Planted(ForestCheckpoint.StableId(transform));
-        game.quests?.CropEvent("water", ForestCheckpoint.StableId(transform));
-        ForestWorkEffects.PlayWateredPlot(Work.workCollider, true);
-        ForestSounds.Play(ForestSoundId.Water, transform.position);
+        if (!TryProductionWater(game, true)) return false;
         game.tool.presentation?.PourWater();
         Work.GetComponent<ForestCropWork>()?.RefreshSeason();
-        game.Notify("물을 주었어요 · 30초가 지나면 작물이 자라요"); return true;
+        return true;
     }
     public ForestFarmProgress.PlotState CaptureGrowth()
     {
-        return new ForestFarmProgress.PlotState { id = ForestCheckpoint.StableId(transform), phase = growth.phase, remaining = growth.remaining, growthVersion = 1, lastDay = growth.lastDay, wateredDay = growth.wateredDay };
+        return new ForestFarmProgress.PlotState { id = ForestCheckpoint.StableId(transform), phase = growth.phase, remaining = growth.remaining, growthVersion = growth.growthVersion, lastDay = growth.lastDay, wateredDay = growth.wateredDay };
     }
     public void RestoreGrowth(ForestFarmProgress.PlotState state)
     {
-        growth = new ForestFarmProgress.PlotState { id = state.id, phase = state.phase, remaining = state.growthVersion == 0 && state.phase == 2 ? GrowSeconds : state.remaining, growthVersion = 1, lastDay = state.lastDay, wateredDay = state.wateredDay };
-        if (growth.phase == 1) growth.phase = 0;
+        growth = new ForestFarmProgress.PlotState { id = state.id, phase = state.phase, remaining = state.growthVersion == 0 && state.phase == 2 ? GrowSeconds : state.remaining, growthVersion = Mathf.Max(1, state.growthVersion), lastDay = state.lastDay, wateredDay = state.wateredDay };
+        if (growth.phase == 1) { growth.phase = 0; growth.remaining = 0; }
         Work?.GetComponent<ForestCropWork>()?.RefreshSeason();
     }
     public static ForestCropPlant Focused(ForestGameSession game)

@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 
 public sealed class ForestInventoryUI : MonoBehaviour
@@ -62,27 +63,28 @@ public sealed class ForestInventoryUI : MonoBehaviour
         ui.Text(167, 346, 120, 18, "우클릭 · 도구 전환", ui.Label(10, ui.Muted));
         ui.Text(167, 367, 120, 20, "탈것 · X 호출", ui.Label(13, ui.Muted));
         var expedition = game.expedition;
+        var bicycle = OwnedVehicle(ForestVehicle.VehicleKind.Bicycle);
+        bool selectedBicycle = bicycle != null && expedition.SelectedVehicle == bicycle;
         var vehicleRect = new Rect(167, 394, 104, 60);
-        ui.Slot(vehicleRect, expedition != null && expedition.SelectedVehicle != null);
-        ui.Text(170, 394, 98, 60, expedition?.SelectedVehicle != null ? expedition.SelectedVehicle.DisplayName : "미보유", ui.Label(11, ui.Gold, TextAnchor.MiddleCenter));
-        if (expedition != null && GUI.Button(vehicleRect, GUIContent.none, GUIStyle.none))
-        {
-            var owned = System.Array.FindAll(expedition.vehicles, v => v.Owned);
-            if (owned.Length > 0) expedition.SelectVehicle(owned[(System.Array.IndexOf(owned, expedition.SelectedVehicle) + 1) % owned.Length].vehicleId);
-        }
-        ui.Text(167, 459, 126, 18, "클릭 · 보유 탈것 전환", ui.Label(10, ui.Muted));
+        ui.Slot(vehicleRect, selectedBicycle);
+        ui.Text(176, 402, 86, 44, bicycle != null ? bicycle.DisplayName : "자전거 미보유",
+            ui.Label(11, bicycle != null ? ui.Gold : ui.Muted, TextAnchor.MiddleCenter));
+        if (bicycle != null && GUI.Button(vehicleRect, GUIContent.none, GUIStyle.none))
+            expedition.SelectVehicle(bicycle.vehicleId);
+        if (bicycle != null)
+            ui.Text(167, 459, 126, 18, selectedBicycle ? "X 호출 대상" : "클릭 · 자전거 선택", ui.Label(10, ui.Muted));
         if(toolsTab){DrawTools();return;}
         const float width = 75.6667f;
         for (int i = 0; i < bag.slots.Length; i++)
         {
-            var rect = new Rect(299 + i % 6 * (width + 8), 121 + i / 6 * 58, width, 50);
+            var rect = new Rect(299 + i % 6 * (width + 8), 121 + i / 6 * 58, width, 54);
             var stack = bag.slots[i]; bool hover = rect.Contains(Event.current.mousePosition);
             ui.Slot(rect, selected == i, hover);
             if (stack != null)
             {
-                ui.ResourceIcon(new Rect(rect.center.x - 12, rect.y + 4, 24, 24), stack.item);
-                ui.Text(rect.x + 5, rect.y + 31, width - 25, 14, ForestResourceInventory.Name(stack.item), ui.Label(10, ui.White));
-                ui.Text(rect.x + width - 24, rect.y + 31, 19, 14, stack.count.ToString(), ui.Label(10, ui.Gold, TextAnchor.MiddleRight));
+                ui.ResourceIcon(new Rect(rect.x + 8, rect.y + 5, 28, 28), stack.item);
+                ui.Text(rect.x + 7, rect.y + 34, width - 14, 15, ForestResourceInventory.Name(stack.item), ui.Label(11, ui.White, TextAnchor.MiddleCenter, false));
+                ui.Text(rect.x + width - 31, rect.y + 9, 23, 19, stack.count.ToString(), ui.Label(11, ui.Gold, TextAnchor.MiddleRight, false));
                 GUI.Label(rect, new GUIContent("", ForestResourceInventory.Name(stack.item) + " " + stack.count + "개 · 우클릭 1개 내려놓기"), GUIStyle.none);
             }
             if (Event.current.type != EventType.MouseDown || !hover || Event.current.button > 1) continue;
@@ -98,18 +100,35 @@ public sealed class ForestInventoryUI : MonoBehaviour
             Event.current.Use();
         }
     }
+    private ForestVehicle OwnedVehicle(ForestVehicle.VehicleKind kind)
+    {
+        return ui.game.expedition?.vehicles?.FirstOrDefault(vehicle => vehicle != null && vehicle.Owned && vehicle.kind == kind);
+    }
+
     private void DrawTools()
     {
         var game=ui.game;
         ui.Text(299,117,490,26,"보유 도구 · 원하는 번호에 배치하거나 가방에 보관하세요",ui.Label(12,ui.Muted));
-        toolScroll=GUI.BeginScrollView(new Rect(299,150,494,322),toolScroll,new Rect(0,0,472,8*68));
-        int row=0;
+        int ownedCount=0;for(int id=0;id<ForestPlayerInventory.SlotCount;id++)if(game.HasTool(id))ownedCount++;
+        var excavator = OwnedVehicle(ForestVehicle.VehicleKind.Excavator);
+        int row = 0;
+        toolScroll=GUI.BeginScrollView(new Rect(299,150,494,322),toolScroll,new Rect(0,0,472,(ownedCount + (excavator != null ? 1 : 0))*68));
+        if (excavator != null)
+        {
+            bool selectedExcavator = game.expedition.SelectedVehicle == excavator;
+            ui.Slot(new Rect(0,0,465,56), selectedExcavator);
+            ui.Text(13,3,240,24,excavator.DisplayName,ui.Label(15,ui.White));
+            ui.Text(13,29,280,20,"X 호출·승하차 · 좌/우클릭 굴착",ui.Label(11,ui.Muted));
+            if (ui.Button(319,10,132,34,selectedExcavator ? "X 호출 대상" : "호출 대상으로 선택",true,selectedExcavator))
+                game.expedition.SelectVehicle(excavator.vehicleId);
+            row++;
+        }
         for(int id=0;id<ForestPlayerInventory.SlotCount;id++)
         {
             if(!game.HasTool(id))continue;
             float y=row++*68;
             ui.Slot(new Rect(0,y,52,56),game.SelectedSlot==id&&game.tool.Equipped);
-            ui.hotbar?.ToolIcon(new Rect(3,y+4,46,46),id,ui.Gold);
+            ui.hotbar?.ToolIcon(new Rect(3,y+4,46,46),id,ui.Gold,new Rect(toolScroll.x,toolScroll.y,472,322));
             ui.Text(62,y+2,215,24,game.toolNames[id],ui.Label(15,ui.White));
             int assigned=System.Array.IndexOf(game.inventory.CaptureEquipment(),id);
             ui.Text(62,y+29,210,20,assigned<0?"가방에 보관 중":(assigned+1)+"번 도구칸",ui.Label(11,ui.Muted));

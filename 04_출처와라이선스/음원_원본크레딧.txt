@@ -248,3 +248,7 @@ Ambience/Cave_Drips_Loop.wav
   원본: https://freesound.org/people/editor_adp/sounds/162116/
   라이선스: CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/
   편집: 녹음 기반 환경음 발췌, 스테레오 유지, 반복 접합
+
+
+## 추가 제작 음원 · 2026-12-11
+탈것 승하차, 광산 포탈 이동, 기록 펼치기, 출하 바구니 효과음 5종은 프로젝트용 합성 음원입니다.

@@ -23,7 +23,7 @@ public sealed class ForestPlayerPunch : MonoBehaviour
         bool acceptClick = CanPunch && hadControl;
         hadControl = CanPunch;
         if (!acceptClick || Mouse.current == null) return;
-        if (Mouse.current.leftButton.wasPressedThisFrame) TryPunch(true);
+        if (Mouse.current.leftButton.wasPressedThisFrame && ForestGiantTree.AimedWithAxe(rig.tool, out _) == null) TryPunch(true);
         if (Mouse.current.rightButton.wasPressedThisFrame) TryPunch(false);
     }
 
@@ -51,7 +51,7 @@ public sealed class ForestPlayerPunch : MonoBehaviour
             1 - Mathf.SmoothStep(0, 1, (elapsed - ExtensionTime) / (Duration - ExtensionTime));
         float side = left ? -1 : 1;
         var camera = rig.tool.viewCamera.transform;
-        Vector3 guard = new Vector3(side * .27f, -.30f, .42f);
+        Vector3 guard = new Vector3(side * .30f, -.24f, .42f);
         Vector3 extended = new Vector3(side * .10f, -.12f, .98f);
         // Close to a wall, compress the punch toward the camera instead of pulling the fist back,
         // so it still visibly travels forward. Uniform scaling keeps the same screen position.

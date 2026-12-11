@@ -25,23 +25,16 @@ public sealed class ForestPoweredDrill : MonoBehaviour
         const float reach = 1.2f;
         if (!Physics.Raycast(camera.position, direction.normalized, out var hit, Mathf.Min(2.7f, direction.magnitude + reach), Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) return;
         var cell = hit.collider.GetComponentInParent<ForestDigCell>();
-        if (cell == null && hit.collider.GetComponentInParent<ForestVoxelChunk>() == null && hit.collider.GetComponentInParent<ForestVoxelOre>() == null) return;
+        if (cell == null && hit.collider.GetComponentInParent<ForestVoxelChunk>() == null && hit.collider.GetComponentInParent<ForestVoxelOre>() == null)
+        {
+            ForestVoxelMining.HintDigElsewhere(tool.game);
+            return;
+        }
         if (ForestVoxelMining.TryHit(tool.game, hit.collider, hit.point)) return;
         int tier = ForestDigCell.HeldTier(tool.game);
         if (tier < cell.requiredTier) { tool.game.Notify("T" + cell.requiredTier + " 굴착 장비가 필요합니다"); return; }
         // The first solid surface bounds the drill; blasts cannot reach through intact layers.
         if (cell.TryWork(tier, tool.game.SelectedSlot == 7 ? 3 : 1))
             ForestWorkEffects.Play(ForestWorkEffects.Effect.Soil, hit.point, hit.normal, tool.game.SelectedSlot == 7 ? 1.4f : 1f);
-    }
-    private void LateUpdate()
-    {
-        if (tool == null || tool.game == null || !tool.Equipped || !ForestPlayerInventory.IsPoweredTool(tool.game.SelectedSlot)) return;
-        var rig = tool.GetComponent<ForestWhitePlayerAnimation>();
-        if (rig == null) return;
-        foreach (var anchor in tool.heldTool.GetComponentsInChildren<Transform>())
-        {
-            if (anchor.name.EndsWith("Grip_Left")) rig.PoseHand(true, anchor.position, anchor.rotation);
-            if (anchor.name.EndsWith("Grip_Right")) rig.PoseHand(false, anchor.position, anchor.rotation);
-        }
     }
 }

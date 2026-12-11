@@ -221,7 +221,7 @@ public sealed class ForestContinuousMine : MonoBehaviour
     {
         var game = mine != null ? mine.game : null;
         var vehicle = ForestVehicle.Mounted(game);
-        if (game == null || !game.CanControl || Busy || AnyBusy || vehicle == null || !vehicle.Owned || vehicle.kind != ForestVehicle.VehicleKind.Excavator || !SecretRoomExposed(point, radius)) return false;
+        if (game == null || !game.CanControl || Busy || AnyBusy || terrain == null || terrain.PendingGeometryCount != 0 || vehicle == null || !vehicle.Owned || vehicle.kind != ForestVehicle.VehicleKind.Excavator || !SecretRoomExposed(point, radius)) return false;
         StartCoroutine(AutoExcavate()); return true;
     }
     // Retained for existing editor integrations; discovery is still required.
@@ -231,11 +231,79 @@ public sealed class ForestContinuousMine : MonoBehaviour
         return vehicle != null && vehicle.bucket != null && TryRevealSecretRoom(vehicle.bucket.position, ForestVoxelMining.DigRadius(5));
     }
 
+    private ForestTruthRoom truthRoom;
+
+    internal bool InsideTruthRoom(Vector3 position) =>
+        truthRoom != null && truthRoom.isActiveAndEnabled && truthRoom.Contains(position);
+
+    private void UpdateTruthRoom(bool excavated)
+    {
+        if (excavated && truthRoom == null) truthRoom = ForestTruthRoom.Create(mine, RoomBox());
+        if (truthRoom == null) return;
+        truthRoom.gameObject.SetActive(excavated);
+        truthRoom.SetDoor(0f);
+        truthRoom.SetSpill(0f);
+    }
+
+    internal void OpenTruthDoor(ForestTruthRoom room)
+    {
+        if (room != truthRoom || terrain == null || !terrain.Excavated || Busy || AnyBusy ||
+            mine.game.tool.viewCamera == null) return;
+        StartCoroutine(EnterTruthRoom());
+    }
+
+    private System.Collections.IEnumerator EnterTruthRoom()
+    {
+        var game = mine.game;
+        Busy = AnyBusy = true;
+        try
+        {
+            ForestMineCinematic.Begin(game.tool.viewCamera);
+            ForestMineCinematic.Letterbox = 0;
+            ForestMineCinematic.ShowFilm();
+            ForestSounds.Play(ForestSoundId.Door, truthRoom.transform.position);
+            float openingSeconds = ForestAccessibility.ReducedMotion ? 1.7f : 1.2f;
+            for (float time = 0; time < openingSeconds && !ForestMineCinematic.SkipRequested; time += Time.unscaledDeltaTime)
+            {
+                float open = Mathf.SmoothStep(0, 1, time / openingSeconds);
+                truthRoom.SetDoor(open);
+                truthRoom.SetSpill(Mathf.Lerp(.12f, 1, open));
+                ForestMineCinematic.White = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.52f, 1, time / openingSeconds));
+                yield return null;
+            }
+
+            if (!ForestMineCinematic.SkipRequested)
+            {
+                ForestMineCinematic.White = 1;
+                yield return new WaitForSecondsRealtime(.18f);
+            }
+
+            truthRoom.Enter(game);
+            truthRoom.SetDoor(0f);
+            truthRoom.SetSpill(0f);
+            ForestMineCinematic.ReturnToPlayer();
+
+            const float fade = 1.15f;
+            for (float time = 0; time < fade && !ForestMineCinematic.SkipRequested; time += Time.unscaledDeltaTime)
+            {
+                ForestMineCinematic.White = 1 - Mathf.SmoothStep(0, 1, time / fade);
+                yield return null;
+            }
+        }
+        finally
+        {
+            ForestMineCinematic.End();
+            Busy = AnyBusy = false;
+        }
+        game.NotifyImportant("온통 하얗다. 바닥의 일지를 읽어보자.", 5f);
+    }
+
     private const string CavernLights = "Excavated cavern lights";
     /// <summary>Tunnel kit pieces only make sense inside soil; after the auto-dig they would float, so swap them for cavern lights.</summary>
     public void ShowExcavatedLayout(bool excavated)
     {
         if (mine == null) return;
+        UpdateTruthRoom(excavated);
         foreach (Transform module in mine.transform)
             if (module.name.StartsWith("SM14_Slope") || module.name.StartsWith("MG14_Bend") || module.name.StartsWith("MG14_Passing")) module.gameObject.SetActive(!excavated);
         var old = transform.Find(CavernLights);
@@ -246,8 +314,6 @@ public sealed class ForestContinuousMine : MonoBehaviour
         void Add(Vector3 position, float range, float intensity, Color color)
         { var l = new GameObject("Light").AddComponent<Light>(); l.transform.SetParent(root, false); l.transform.position = position; l.type = LightType.Point; l.range = range; l.intensity = intensity; l.color = color; l.shadows = LightShadows.None; }
         for (int i = 4; i < mine.route.Length - 4; i += 8) Add(mine.route[i].position + Vector3.up * 3.5f, 24, 14f, new Color(1f, .78f, .5f));
-        var room = mine.route[mine.route.Length - 1].position;
-        Add(room + Vector3.up * 2f, 11, 3.5f, new Color(.75f, .9f, 1f));   // the secret room glows cooler than the warm ramp lamps
         if (wallLantern != null) StartCoroutine(HangWallLanterns(root));
     }
     /// <summary>Hangs lanterns on the soil walls beside the ramp. A reload builds chunks over time, so unplaced slots retry until their wall exists.</summary>
@@ -295,10 +361,12 @@ public sealed class ForestContinuousMine : MonoBehaviour
         var pending = new List<Vector3Int>();
         try
         {
+            // Put the closed door behind the breaking soil before the chamber can be seen.
+            UpdateTruthRoom(true);
             var camera = game.tool != null ? game.tool.viewCamera : null;
             ForestMineCinematic.Begin(camera);
             ForestMineCinematic.ShowFilm();
-            ForestMineCinematic.Caption = "비밀의 방 발견 · 지진으로 흙이 무너지고 있습니다";
+            ForestMineCinematic.Caption = "흙 사이에 이상한 문이 있다.";
             ForestMineCinematic.CaptionAlpha = 1;
             float began = Time.unscaledTime;
             var grid = (field.Size - Vector3Int.one) / terrain.chunkSize + Vector3Int.one;
@@ -336,6 +404,8 @@ public sealed class ForestContinuousMine : MonoBehaviour
             float chunk = cs * field.Spacing;
             pending.Sort((a, b) => (terrain.transform.position + ((Vector3)a + Vector3.one * .5f) * chunk - eye).sqrMagnitude.CompareTo(
                 (terrain.transform.position + ((Vector3)b + Vector3.one * .5f) * chunk - eye).sqrMagnitude));
+            // Preparation must not consume the visible earthquake's duration.
+            float collapsing=Time.unscaledTime;
             int next = 0; float nextDust = 0;
             while (next < pending.Count)
             {
@@ -343,7 +413,7 @@ public sealed class ForestContinuousMine : MonoBehaviour
                 budget.Restart();
                 do { terrain.RebuildChunk(pending[next++]); } while (next < pending.Count && budget.Elapsed.TotalMilliseconds < BuildMs);
                 Physics.SyncTransforms();
-                ForestMineCinematic.Shake(Time.unscaledTime - began);
+                ForestMineCinematic.Shake(Time.unscaledTime - collapsing);
                 if (!ForestMineCinematic.SkipRequested && Time.unscaledTime >= nextDust)
                 {
                     var at = terrain.transform.position + ((Vector3)pending[next - 1] + Vector3.one * .5f) * chunk;
@@ -352,16 +422,18 @@ public sealed class ForestContinuousMine : MonoBehaviour
                 }
                 yield return null;
             }
-            while (!ForestMineCinematic.SkipRequested && Time.unscaledTime - began < CinematicSeconds)
-            { ForestMineCinematic.Shake(Time.unscaledTime - began); yield return null; }
+            while (!ForestMineCinematic.SkipRequested && Time.unscaledTime - collapsing < CinematicSeconds)
+            { ForestMineCinematic.Shake(Time.unscaledTime - collapsing); yield return null; }
             terrain.SetExcavated(true); complete = true;
             ForestSounds.Play(ForestSoundId.MineSectionClear, null, .4f, 0);
         }
         finally
         {
+            if (!complete) UpdateTruthRoom(false);
             ForestMineCinematic.End(); Busy = AnyBusy = false; terrain.HoldStreaming = false;
         }
-        if (complete) game.Notify("비밀의 방이 드러났습니다 · E로 하차해 안을 살펴보세요");
+        if (complete && truthRoom != null)
+            game.NotifyImportant("이상한 문이 있다. 다가가 E로 열어보자.", 6f);
     }
 
     /// <summary>Target density (positive = solid) after the auto-dig; never above the cell's original density.</summary>

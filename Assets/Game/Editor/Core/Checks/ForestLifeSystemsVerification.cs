@@ -63,7 +63,8 @@ public static class ForestLifeSystemsVerification
                 for (int i = 0; i < ForestMarket.ItemCount; i++)
                 {
                     int n = game.market.Percentage((ForestResource)i);
-                    bounded &= n >= 60 && n <= 160; up |= n > before.percentages[i]; down |= n < before.percentages[i];
+                    // 2026-12-01: 작물 40~200%, 나머지 60~160%
+                    bounded &= n >= ForestMarket.MinimumFor((ForestResource)i) && n <= ForestMarket.MaximumFor((ForestResource)i); up |= n > before.percentages[i]; down |= n < before.percentages[i];
                 }
             }
             check(bounded && up && down, "400 market days stay within bounds and include rises and falls");
@@ -71,7 +72,7 @@ public static class ForestLifeSystemsVerification
             game.market.Restore(quote); game.market.AdvanceDay();
             check(future.percentages.SequenceEqual(game.market.Capture().percentages), "Restored market keeps future random sequence");
             game.clock.Restore(3, 12f); check(!game.clock.IsNight, "Noon is daytime");
-            check(game.shop.SalePrice(ForestResource.Wood) == game.market.Price(ForestResource.Wood, 35), "Shop uses the current quote for actual sale prices");
+            check(game.shop.SalePrice(ForestResource.Wood) == game.market.Price(ForestResource.Wood, Mathf.RoundToInt(game.shop.sellPrices[0] * game.shop.woodPriceMultiplier)), "Shop uses the current quote for actual sale prices");
             check(game.shop.SalePrice((ForestResource)(-1)) == 0 && game.shop.SalePrice((ForestResource)999) == 0, "Invalid resources cannot be priced");
 
             game.pickup.Collect(game.tool); game.GrantTool(1); game.GrantTool(0);

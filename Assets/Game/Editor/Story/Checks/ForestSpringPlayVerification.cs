@@ -27,7 +27,12 @@ public static class ForestSpringPlayVerification
     }
     static void Visit(ForestNpc npc)
     {
-        game.Resume();game.player.ResetPosition(npc.transform.position+Vector3.back*2.4f,Quaternion.identity);game.view.pitch=12;game.view.ApplyLookDelta(Vector2.zero);Physics.SyncTransforms();
+        // 돌아다니는 주민은 벽 옆에 설 수 있으므로 네 방향 중 열린 쪽에서 접근한다.
+        foreach(var dir in new[]{Vector3.back,Vector3.forward,Vector3.left,Vector3.right})
+        {
+            game.Resume();game.player.ResetPosition(npc.transform.position+dir*2.4f,Quaternion.LookRotation(-dir));game.view.pitch=12;game.view.ApplyLookDelta(Vector2.zero);Physics.SyncTransforms();
+            if(ForestNpc.Focused(game)==npc)break;
+        }
         Check(npc.CanInteract(game),"Resident reachable: "+npc.displayName);
         Check(ForestNpc.Focused(game)==npc,"Resident can be focused by actual camera ray: "+npc.displayName);
         game.OpenDialogue(npc);Check(game.ActiveNpc==npc,"Dialogue opens: "+npc.displayName);
@@ -64,16 +69,18 @@ public static class ForestSpringPlayVerification
             {
                 game=UnityEngine.Object.FindFirstObjectByType<ForestGameSession>();Check(game!=null&&game.story!=null,"Story session connected");
                 game.player.enabled=false;game.view.enabled=false;game.tool.enabled=false;game.StartGame();
-                Check(game.IsPlaying&&game.HasTool(0)&&game.HasTool(2)&&game.HasTool(4),"New story starts with axe, hoe and shovel");
-                Check(!game.HasTool(3)&&!game.HasTool(1),"Hammer and T2 pickaxe remain purchasable");
-                Check(game.trees.Length==272&&game.zones.Length==4,"Only three work districts and central village remain");
+                // MINEFIX-01: 삽은 곡괭이로 통합되어 새 이야기는 도끼·곡괭이·괭이로 시작한다.
+                Check(game.IsPlaying&&game.HasTool(0)&&game.HasTool(1)&&game.HasTool(2)&&!game.HasTool(4),"New story starts with axe, pickaxe and hoe");
+                Check(!game.HasTool(3),"Hammer remains purchasable");
+                Check(game.trees.Length==272&&game.zones.Length==5&&game.zones.Count(z=>z!=null&&z.name=="Free Mining Region")==1,"Three work districts, central village and the free mining region (2026-11-15)");
                 Check(!UnityEngine.Object.FindObjectsByType<ForestWorkTree>(FindObjectsSortMode.None).Any(x=>x.kind==ForestWorkTree.WorkKind.Carpentry||x.kind==ForestWorkTree.WorkKind.Digging),"No construction/excavation interaction remains");
                 Check(UnityEngine.Object.FindObjectsByType<ForestMerchant>(FindObjectsSortMode.None).Length>0,"Merchant remains for equipment and repayment");
                 Check(game.checkpoint.SavePath.EndsWith(game.expedition!=null?"forest-spring-story-v2.json":"forest-spring-story-v1.json"),"Legacy checkpoint remains separate from expanded saves");stage++;return;
             }
             if(stage==1)
             {
-                Walk(new Vector2(0,-19),new Vector2(0,-150));Walk(new Vector2(-7,0),new Vector2(-150,0));Walk(new Vector2(7,0),new Vector2(150,0));
+                // 남쪽 길은 이전된 플레이어 집 현관에서 끝난다(그 남쪽은 외곽 경계). 현관 앞 길까지 걸어간다.
+                Walk(new Vector2(0,-19),new Vector2(0,-94));Walk(new Vector2(-7,0),new Vector2(-150,0));Walk(new Vector2(7,0),new Vector2(150,0));
                 Walk(new Vector2(0,8),new Vector2(0,153));Walk(new Vector2(0,153),new Vector2(0,191));stage++;return;
             }
             if(stage==2)
@@ -113,7 +120,11 @@ public static class ForestSpringPlayVerification
                 var story=game.story;var chapter=story.Current;Visit(chapter.resident);Check(story.Act(chapter.resident),"Farm story quest accepted");
                 foreach(var carrot in game.trees.Where(x=>x.GetComponent<ForestCropWork>()!=null&&x.GetComponent<ForestResourceYield>().item==ForestResource.Carrot))
                 {if(game.resources.Count(ForestResource.Carrot)>=chapter.amount)break;Harvest(carrot,2);}
-                Visit(chapter.resident);Check(story.Act(chapter.resident)&&story.Complete&&game.State==ForestGameSession.ScreenState.Playing,"Final farm delivery completes festival without ending");
+                Check(game.resources.Count(ForestResource.Carrot)>=chapter.amount,"Farm yields enough carrots for the festival");
+                Visit(chapter.resident);Check(story.Act(chapter.resident)&&story.Complete,"Final farm delivery completes festival");
+                // 완료 시 '함께 만드는 식탁' 이야기 화면이 먼저 뜬다 → 닫으면 엔딩 없이 플레이로 돌아온다.
+                game.narrative.Finish();if(game.State!=ForestGameSession.ScreenState.Playing)game.Resume();
+                Check(game.State==ForestGameSession.ScreenState.Playing&&!(game.expedition!=null&&(game.expedition.EndingASeen||game.expedition.EndingBSeen)),"Festival story returns to play without ending");
                 Check(!story.Act(chapter.resident),"Ending cannot be claimed twice");
                 var save=game.checkpoint.Capture("Ending test");game.StartGame();Check(game.checkpoint.Apply(save,out string error)&&story.Complete&&game.State==ForestGameSession.ScreenState.Playing,"Completed festival restores without automatic ending: "+error);
                 game.StartGame();Check(story.Step==0&&!story.Accepted&&game.resources.Count(ForestResource.Wood)==0,"New game clears quest and resource progress");

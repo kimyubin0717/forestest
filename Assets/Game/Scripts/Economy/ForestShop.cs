@@ -1,6 +1,6 @@
 using UnityEngine;
 
-/// <summary>도구 구매, 자원 판매와 빚 상환 거래를 담당합니다.</summary>
+/// <summary>도구 구매와 자원 판매 거래를 담당합니다.</summary>
 [DisallowMultipleComponent]
 public sealed class ForestShop : MonoBehaviour
 {
@@ -23,6 +23,15 @@ public sealed class ForestShop : MonoBehaviour
         int basePrice = sellPrices != null && index < sellPrices.Length ? Mathf.Max(0, sellPrices[index]) : 0;
         foreach (var world in ForestVoxelWorld.For(game)) { int price = world.SalePrice(item); if (price >= 0) { basePrice = price; break; } }
         float multiplier = item == ForestResource.Wood ? woodPriceMultiplier : ForestFarmProgress.IsCrop(item) ? cropPriceMultiplier : index >= (int)ForestResource.Coal ? mineralPriceMultiplier : 1f;
+        var production = game != null ? game.production : null;
+        if (item == ForestResource.Wood && production != null && production.Ready)
+            multiplier = production.Catalog.woodPriceMultiplier;
+        if (production != null && production.Ready && index >= (int)ForestResource.Coal)
+        {
+            var scales = production.Catalog.oreSaleMultipliers;
+            int ore = index - (int)ForestResource.Coal;
+            if (scales != null && ore < scales.Length) multiplier *= Mathf.Max(0, scales[ore]);
+        }
         basePrice = Mathf.RoundToInt(basePrice * multiplier);
         return index >= 13 ? basePrice : game != null && game.market != null ? game.market.Price(item, basePrice) : basePrice;
     }
@@ -45,11 +54,24 @@ public sealed class ForestShop : MonoBehaviour
         return (int)proceeds;
     }
 
+    public int SellProduction(ForestResource item, int amount)
+    {
+        if (game == null || wallet == null || !game.IsPlaying || amount <= 0 ||
+            item != ForestResource.Wood && !ForestFarmProgress.IsCrop(item)) return 0;
+        int price = SalePrice(item);
+        if (price <= 0) return 0;
+        int count = Mathf.Min(amount, (int.MaxValue-wallet.Money)/price);
+        if (count <= 0 || !wallet.CreditSale(count*price)) return 0;
+        wallet.RecordSale(item,count*price);
+        if (item == ForestResource.Wood) game.quests?.Record("woodsale");
+        return count;
+    }
+
     public bool BuyTool(int slot)
     {
         if (game == null || inventory == null || wallet == null ||
             game.State != ForestGameSession.ScreenState.Shop || game.ActiveMerchant==null || !game.ActiveMerchant.CanTrade(game) || slot <= 0 ||
-            !inventory.HasModel(slot) || inventory.HasTool(slot)) return false;
+            slot == ForestPlayerInventory.Chainsaw || !inventory.HasModel(slot) || inventory.HasTool(slot)) return false;
         if (!wallet.TrySpend(inventory.prices[slot]))
         {
             game.Notify("돈이 부족합니다");
@@ -60,19 +82,8 @@ public sealed class ForestShop : MonoBehaviour
         return true;
     }
 
-    public int Repay(int requested)
-    {
-        if (game == null || wallet == null || game.State != ForestGameSession.ScreenState.Shop || game.ActiveMerchant==null || !game.ActiveMerchant.CanTrade(game) || requested <= 0)
-            return 0;
-        int amount = wallet.Repay(requested);
-        if (amount == 0) game.Notify("상환할 돈이 없습니다");
-        else
-        {
-            game.Notify("$" + amount.ToString("N0") + " 상환했습니다"); ForestSounds.Play(ForestSoundId.TradeComplete);
-            if (wallet.Debt == 0) game.Notify("빚을 모두 갚았습니다. 마을 광장에서 정착을 선택할 수 있습니다.");
-        }
-        return amount;
-    }
+    public int Repay(int requested) => game != null ? game.Repay(requested) : 0;
+
     private void Update()
     {
         if(game!=null&&game.State==ForestGameSession.ScreenState.Shop&&(game.ActiveMerchant==null||!game.ActiveMerchant.CanTrade(game)))game.Resume();

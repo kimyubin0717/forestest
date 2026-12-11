@@ -15,268 +15,334 @@ MonoBehaviour:
   entries:
   - id: 0
     clip: {fileID: 8300000, guid: 66d8929945f1f9243b50fb4e7bb17943, type: 3}
-    gain: 1.0864701
+    gain: 0.8783193
     trim: 0
     loop: 0
     ambience: 0
     music: 0
     limit: 0
+    pitch: 1
+    toneCutoff: 0
   - id: 1
     clip: {fileID: 8300000, guid: 5321358ae470aff4ab739f5e98b0e1e8, type: 3}
-    gain: 1.539029
+    gain: 0.8421379
     trim: 0
     loop: 0
     ambience: 0
     music: 0
     limit: 0
+    pitch: 1
+    toneCutoff: 0
   - id: 2
     clip: {fileID: 8300000, guid: 69e8fd93e19897f4683b472d261a2786, type: 3}
-    gain: 2.2358491
+    gain: 0.9564153
     trim: 0
     loop: 0
     ambience: 0
     music: 0
-    limit: 1
+    limit: 0
+    pitch: 1
+    toneCutoff: 0
   - id: 3
     clip: {fileID: 8300000, guid: 96612be5a5f1ea444aca9bcfb3c633c9, type: 3}
-    gain: 1.0915904
+    gain: 0.78532094
     trim: 0
     loop: 0
     ambience: 0
     music: 0
     limit: 0
+    pitch: 1
+    toneCutoff: 0
   - id: 4
     clip: {fileID: 8300000, guid: ca173bffd654e70488128708393cf6be, type: 3}
-    gain: 1.295889
+    gain: 0.9338219
     trim: 0
     loop: 0
     ambience: 0
     music: 0
     limit: 0
+    pitch: 1
+    toneCutoff: 0
   - id: 5
     clip: {fileID: 8300000, guid: d67e175051337f74f916d72baf1442f7, type: 3}
-    gain: 1.2419221
+    gain: 0.5441109
     trim: 0
     loop: 0
     ambience: 0
     music: 0
     limit: 0
+    pitch: 1
+    toneCutoff: 0
   - id: 6
     clip: {fileID: 8300000, guid: a96344b5a45598a40a6907c47b97a49a, type: 3}
-    gain: 3.643752
+    gain: 1.4001352
     trim: 0
     loop: 0
     ambience: 0
     music: 0
     limit: 1
+    pitch: 1
+    toneCutoff: 0
   - id: 7
     clip: {fileID: 8300000, guid: 93367b471825a3d43b1f3d55b537c10c, type: 3}
-    gain: 0.8880903
+    gain: 0.36481893
     trim: 0
     loop: 0
     ambience: 0
     music: 0
     limit: 0
+    pitch: 1
+    toneCutoff: 0
   - id: 8
     clip: {fileID: 8300000, guid: 0f5f0b20d8a3bf64a9411a62bdbb3b0e, type: 3}
-    gain: 1.5569965
-    trim: 0
-    loop: 0
-    ambience: 0
-    music: 0
-    limit: 1
-  - id: 9
-    clip: {fileID: 8300000, guid: 234d12a477457e54fa731cb8559adc57, type: 3}
-    gain: 0.7249941
+    gain: 0.73753864
     trim: 0
     loop: 0
     ambience: 0
     music: 0
     limit: 0
+    pitch: 1
+    toneCutoff: 0
+  - id: 9
+    clip: {fileID: 8300000, guid: 234d12a477457e54fa731cb8559adc57, type: 3}
+    gain: 0.515415
+    trim: 0
+    loop: 0
+    ambience: 0
+    music: 0
+    limit: 0
+    pitch: 0.95
+    toneCutoff: 2600
   - id: 10
     clip: {fileID: 8300000, guid: 76d6518a1ee2cc6419e480b5900277d3, type: 3}
-    gain: 2.9303076
+    gain: 0.58436966
     trim: 0.026768707
     loop: 0
     ambience: 0
     music: 0
-    limit: 1
+    limit: 0
+    pitch: 1
+    toneCutoff: 0
   - id: 11
     clip: {fileID: 8300000, guid: 8b2daf35f9f667c4cadfc8b3eb613341, type: 3}
-    gain: 0.6859556
-    trim: 0.112460315
+    gain: 0.53548485
+    trim: 0.11314059
     loop: 0
     ambience: 0
     music: 0
     limit: 0
+    pitch: 0.9
+    toneCutoff: 1500
   - id: 12
     clip: {fileID: 8300000, guid: cedd53732091331439885704564e9a3e, type: 3}
-    gain: 1.3773547
+    gain: 0.7676056
     trim: 0
     loop: 0
     ambience: 0
     music: 0
-    limit: 1
+    limit: 0
+    pitch: 0.95
+    toneCutoff: 2600
   - id: 13
     clip: {fileID: 8300000, guid: 4324cbbed56c51b43b6fa7520dc7b94e, type: 3}
-    gain: 1.0412693
+    gain: 0.40623012
     trim: 0
     loop: 0
     ambience: 0
     music: 0
     limit: 0
+    pitch: 1
+    toneCutoff: 0
   - id: 14
     clip: {fileID: 8300000, guid: 262a9a86cadba6f4e9bbc007eaeee4db, type: 3}
-    gain: 0.56891876
+    gain: 0.4869809
     trim: 0
     loop: 1
     ambience: 0
     music: 0
     limit: 0
+    pitch: 0.9
+    toneCutoff: 1450
   - id: 15
     clip: {fileID: 8300000, guid: c966207c2c12637429dca2af40a3df44, type: 3}
-    gain: 1.7249941
+    gain: 0.33886892
     trim: 0
     loop: 0
     ambience: 0
     music: 0
-    limit: 1
+    limit: 0
+    pitch: 1
+    toneCutoff: 0
   - id: 16
     clip: {fileID: 8300000, guid: be17aa557ee1640419cbb9b4ada3ae3a, type: 3}
-    gain: 0.56537044
+    gain: 0.21764052
     trim: 0
     loop: 0
     ambience: 0
     music: 0
     limit: 0
+    pitch: 0.91
+    toneCutoff: 0
   - id: 17
     clip: {fileID: 8300000, guid: 6017510ba892ef14986adef67b10b586, type: 3}
-    gain: 1.2265445
+    gain: 0.4062275
     trim: 0
     loop: 0
     ambience: 0
     music: 0
     limit: 0
+    pitch: 1
+    toneCutoff: 0
   - id: 18
     clip: {fileID: 8300000, guid: 1c1088007ef66fd41a364229eee47bfe, type: 3}
-    gain: 3.981072
+    gain: 1.8503333
     trim: 0
     loop: 0
     ambience: 0
     music: 0
     limit: 1
+    pitch: 1
+    toneCutoff: 0
   - id: 19
     clip: {fileID: 8300000, guid: e79e645172187c548853f263ea4c09c8, type: 3}
-    gain: 2.034176
+    gain: 0.431244
     trim: 0
     loop: 0
     ambience: 0
     music: 0
-    limit: 1
+    limit: 0
+    pitch: 1
+    toneCutoff: 0
   - id: 20
     clip: {fileID: 8300000, guid: 8da384603f2208241a084dc9b9dab2ce, type: 3}
-    gain: 2.0677176
+    gain: 0.85247266
     trim: 0
     loop: 0
     ambience: 0
     music: 0
-    limit: 1
+    limit: 0
+    pitch: 1
+    toneCutoff: 0
   - id: 21
     clip: {fileID: 8300000, guid: 5d89c37d138b0774785c8ef023d5c5e8, type: 3}
-    gain: 2.0554695
+    gain: 3.5436802
     trim: 0
     loop: 1
     ambience: 0
     music: 0
-    limit: 1
+    limit: 0
+    pitch: 0.95
+    toneCutoff: 2050
   - id: 22
     clip: {fileID: 8300000, guid: 37a7f974765df254b9ac6a6293529647, type: 3}
-    gain: 1.1856028
+    gain: 0.83934253
     trim: 0
     loop: 1
     ambience: 0
     music: 0
     limit: 0
+    pitch: 1
+    toneCutoff: 0
   - id: 23
     clip: {fileID: 8300000, guid: 97e2b848a04dda04b8edc402220466bc, type: 3}
-    gain: 1.1550095
+    gain: 0.81768405
     trim: 0
     loop: 1
     ambience: 0
     music: 0
     limit: 0
+    pitch: 1
+    toneCutoff: 0
   - id: 24
     clip: {fileID: 8300000, guid: 0e48ad03bdd507f49b351d56e027d2f0, type: 3}
-    gain: 1.2143741
+    gain: 0.36394954
     trim: 0.077630386
     loop: 0
     ambience: 0
     music: 0
     limit: 0
+    pitch: 1
+    toneCutoff: 0
   - id: 25
     clip: {fileID: 8300000, guid: d964633f97b46e04f99e468a1d425dc9, type: 3}
-    gain: 0.76276755
+    gain: 0.2941473
     trim: 0
     loop: 0
     ambience: 0
     music: 0
     limit: 0
+    pitch: 0.84
+    toneCutoff: 0
   - id: 26
     clip: {fileID: 8300000, guid: acd1a163688b4004ea25c96bc33fc582, type: 3}
-    gain: 0.71494913
+    gain: 0.29124886
     trim: 0
     loop: 0
     ambience: 0
     music: 0
     limit: 0
+    pitch: 0.84
+    toneCutoff: 0
   - id: 27
     clip: {fileID: 8300000, guid: f9281252e4ad91e4a8a37107e4e121ba, type: 3}
-    gain: 0.62445223
+    gain: 0.256486
     trim: 0
     loop: 0
     ambience: 0
     music: 0
     limit: 0
+    pitch: 0.91
+    toneCutoff: 0
   - id: 28
     clip: {fileID: 8300000, guid: ddf10c8088979d9439ed3bae2df4d948, type: 3}
-    gain: 0.54496574
+    gain: 0.2478661
     trim: 0
     loop: 0
     ambience: 0
     music: 0
     limit: 0
+    pitch: 0.91
+    toneCutoff: 0
   - id: 29
     clip: {fileID: 8300000, guid: ddbc54c0a2838dc4c8c158f44cf508b0, type: 3}
-    gain: 0.6883864
+    gain: 0.30133012
     trim: 0
     loop: 0
     ambience: 0
     music: 0
     limit: 0
+    pitch: 1
+    toneCutoff: 0
   - id: 30
     clip: {fileID: 8300000, guid: dec4faa5b11577d47af599e1c3986dd9, type: 3}
-    gain: 0.42847055
+    gain: 0.9702544
     trim: 0
     loop: 0
     ambience: 0
     music: 0
     limit: 0
+    pitch: 1
+    toneCutoff: 0
   - id: 31
     clip: {fileID: 8300000, guid: bf233c4652ebadf4294bdd90b6b718da, type: 3}
-    gain: 0.46062574
+    gain: 1.0522574
     trim: 0
     loop: 0
     ambience: 0
     music: 0
     limit: 0
+    pitch: 1
+    toneCutoff: 0
   - id: 32
     clip: {fileID: 8300000, guid: ac44a9f7a57f2f34e94a31dfbec9db7c, type: 3}
-    gain: 0.47243148
+    gain: 1.0859509
     trim: 0
     loop: 0
     ambience: 0
     music: 0
     limit: 0
+    pitch: 1
+    toneCutoff: 0
   - id: 33
     clip: {fileID: 8300000, guid: ba4168b6463dff840945d68bc852d57c, type: 3}
     gain: 0.6089742
@@ -285,6 +351,8 @@ MonoBehaviour:
     ambience: 1
     music: 0
     limit: 0
+    pitch: 1
+    toneCutoff: 0
   - id: 34
     clip: {fileID: 8300000, guid: 006e0538e6cb0ca4d883829d7f2bb004, type: 3}
     gain: 0.7677927
@@ -293,14 +361,18 @@ MonoBehaviour:
     ambience: 1
     music: 0
     limit: 0
+    pitch: 1
+    toneCutoff: 0
   - id: 35
     clip: {fileID: 8300000, guid: 241fc9e241f8dc74e98f09a14af9acae, type: 3}
-    gain: 0.5556
+    gain: 0.9796423
     trim: 0
     loop: 1
     ambience: 1
     music: 0
     limit: 0
+    pitch: 1
+    toneCutoff: 3100
   - id: 36
     clip: {fileID: 8300000, guid: 1e425dffcca431d43b312eaa9bd66439, type: 3}
     gain: 2.4280398
@@ -309,14 +381,68 @@ MonoBehaviour:
     ambience: 1
     music: 0
     limit: 1
+    pitch: 1
+    toneCutoff: 0
   - id: 37
     clip: {fileID: 8300000, guid: fa4a6693540ea2b41b448fe902066b00, type: 3}
-    gain: 2.0152428
+    gain: 2.7322161
     trim: 0
     loop: 1
     ambience: 1
     music: 0
     limit: 0
+    pitch: 1
+    toneCutoff: 3100
+  - id: 39
+    clip: {fileID: 8300000, guid: 77f947be839d90b49859efc8c83d294c, type: 3}
+    gain: 0.51976854
+    trim: 0
+    loop: 1
+    ambience: 0
+    music: 0
+    limit: 0
+    pitch: 0.94
+    toneCutoff: 1900
+  - id: 40
+    clip: {fileID: 8300000, guid: 6656ad71b3f344f4491a6ec89945d49f, type: 3}
+    gain: 0.5608339
+    trim: 0
+    loop: 1
+    ambience: 0
+    music: 0
+    limit: 0
+    pitch: 1
+    toneCutoff: 0
+  - id: 41
+    clip: {fileID: 8300000, guid: fe97cdb63bb1c384994fbc1355c8ac3c, type: 3}
+    gain: 0.62853456
+    trim: 0
+    loop: 1
+    ambience: 0
+    music: 0
+    limit: 0
+    pitch: 1
+    toneCutoff: 0
+  - id: 42
+    clip: {fileID: 8300000, guid: 0f08f88c7257b824c91ca681b9b71f60, type: 3}
+    gain: 0.5823759
+    trim: 0
+    loop: 0
+    ambience: 0
+    music: 0
+    limit: 0
+    pitch: 1
+    toneCutoff: 0
+  - id: 43
+    clip: {fileID: 8300000, guid: 77f32cf5dc179194497010ff71f39095, type: 3}
+    gain: 0.5478403
+    trim: 0
+    loop: 0
+    ambience: 0
+    music: 0
+    limit: 0
+    pitch: 1
+    toneCutoff: 0
   - id: 38
     clip: {fileID: 8300000, guid: 5a42ea0701fd36e4e8e4a897fd8d9760, type: 3}
     gain: 0.16212285
@@ -325,3 +451,55 @@ MonoBehaviour:
     ambience: 1
     music: 1
     limit: 0
+    pitch: 1
+    toneCutoff: 0
+  - id: 44
+    clip: {fileID: 8300000, guid: eae20837f1a48614096b3f99ecd80e37, type: 3}
+    gain: 0.5341277
+    trim: 0
+    loop: 0
+    ambience: 0
+    music: 0
+    limit: 0
+    pitch: 1
+    toneCutoff: 0
+  - id: 45
+    clip: {fileID: 8300000, guid: 759d79aee4e8928409aeb094b17ce415, type: 3}
+    gain: 0.4993169
+    trim: 0
+    loop: 0
+    ambience: 0
+    music: 0
+    limit: 0
+    pitch: 1
+    toneCutoff: 0
+  - id: 46
+    clip: {fileID: 8300000, guid: 079d1e4500ce72241a510341765b0902, type: 3}
+    gain: 0.43216035
+    trim: 0.03785417
+    loop: 0
+    ambience: 0
+    music: 0
+    limit: 0
+    pitch: 1
+    toneCutoff: 0
+  - id: 47
+    clip: {fileID: 8300000, guid: dce5ec9bfb8be4f4f96a94de48999cfa, type: 3}
+    gain: 0.65257514
+    trim: 0
+    loop: 0
+    ambience: 0
+    music: 0
+    limit: 0
+    pitch: 1
+    toneCutoff: 0
+  - id: 48
+    clip: {fileID: 8300000, guid: 4578528934bf1eb43b5e04278301be5f, type: 3}
+    gain: 0.47377002
+    trim: 0
+    loop: 0
+    ambience: 0
+    music: 0
+    limit: 0
+    pitch: 1
+    toneCutoff: 0

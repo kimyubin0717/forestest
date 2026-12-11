@@ -10501,7 +10501,7 @@ MonoBehaviour:
   item: 12
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 6860211864600202688, guid: bb0d729d72c272b4abbc5f60f3182c7c, type: 3}
 --- !u!114 &115755795
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18027,7 +18027,7 @@ MonoBehaviour:
   item: 9
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 7997071227349229054, guid: 7ed0e88a6075d2545ac5ff2267307ea5, type: 3}
 --- !u!114 &212214013
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40357,7 +40357,7 @@ MonoBehaviour:
   item: 11
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 5044580071892754544, guid: ac79dc9a32faab9439970a63db18e390, type: 3}
 --- !u!114 &448859727
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -43206,7 +43206,7 @@ MonoBehaviour:
   item: 9
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 7997071227349229054, guid: 7ed0e88a6075d2545ac5ff2267307ea5, type: 3}
 --- !u!114 &476368964
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -44804,7 +44804,7 @@ MonoBehaviour:
   item: 5
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 3060732738944224587, guid: 5a149c828f17c824e83c0cd3b87821c3, type: 3}
 --- !u!114 &497298650
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -46403,7 +46403,7 @@ MonoBehaviour:
   item: 2
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 2308961883586262787, guid: 1a609c518e2e0b446a9dacfb90574b0c, type: 3}
 --- !u!114 &518303323
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -55809,7 +55809,7 @@ MonoBehaviour:
   item: 2
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 2308961883586262787, guid: 1a609c518e2e0b446a9dacfb90574b0c, type: 3}
 --- !u!114 &618901394
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -66537,7 +66537,7 @@ MonoBehaviour:
   item: 5
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 3060732738944224587, guid: 5a149c828f17c824e83c0cd3b87821c3, type: 3}
 --- !u!114 &734134670
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -66788,7 +66788,7 @@ MonoBehaviour:
   item: 12
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 6860211864600202688, guid: bb0d729d72c272b4abbc5f60f3182c7c, type: 3}
 --- !u!114 &736138588
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -67479,7 +67479,7 @@ MonoBehaviour:
   item: 11
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 5044580071892754544, guid: ac79dc9a32faab9439970a63db18e390, type: 3}
 --- !u!114 &743441516
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -68049,6 +68049,7 @@ GameObject:
   - component: {fileID: 747699042}
   - component: {fileID: 747699041}
   - component: {fileID: 747699043}
+  - component: {fileID: 747699044}
   m_Layer: 0
   m_Name: Game Systems
   m_TagString: Untagged
@@ -68081,6 +68082,7 @@ MonoBehaviour:
   story: {fileID: 747699037}
   expedition: {fileID: 747699039}
   farm: {fileID: 747699042}
+  production: {fileID: 747699044}
   quests: {fileID: 747699041}
   narrative: {fileID: 0}
   newGameSpawn: {fileID: 1175864827}
@@ -68386,7 +68388,7 @@ MonoBehaviour:
   savedPrices: 000000002c0100002c010000fa000000fa000000f40100000000000000000000
   savedEfficiencies: 0100000001000000010000000100000001000000020000000000000000000000
   savedMoney: 0
-  savedDebt: 500000
+  savedDebt: 1000000
   settingsTransferred: 1
 --- !u!114 &747699030
 MonoBehaviour:
@@ -68462,7 +68464,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestWallet
   initialMoney: 0
-  initialDebt: 500000
+  initialDebt: 1000000
 --- !u!114 &747699034
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -68692,6 +68694,12 @@ MonoBehaviour:
     - {fileID: 2100000, guid: ab51724c1521095418b1fe0ec94c0b46, type: 2}
     - {fileID: 2100000, guid: ab51724c1521095418b1fe0ec94c0b46, type: 2}
     - {fileID: 2100000, guid: 10c95f55b118970479887b09c9756fbc, type: 2}
+  - source: {fileID: 2100000, guid: 3bf5b4d871688e34296aca8d1e5ee3d2, type: 2}
+    seasons:
+    - {fileID: 2100000, guid: 3bf5b4d871688e34296aca8d1e5ee3d2, type: 2}
+    - {fileID: 2100000, guid: 33b9c1b5be7dd984ca9915f4511ca73a, type: 2}
+    - {fileID: 2100000, guid: c081d8ca76e2a5d4eb7c77b0fdc67088, type: 2}
+    - {fileID: 2100000, guid: f77d9232a6692904790527521c1c46c2, type: 2}
 --- !u!114 &747699039
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -68789,7 +68797,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestFarmProgress
   game: {fileID: 747699029}
-  seeds: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
 --- !u!114 &747699043
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -68807,6 +68814,34 @@ MonoBehaviour:
   elderMark: {fileID: 1780612327}
   cameraMark: {fileID: 1437166866}
   lookTarget: {fileID: 264773594}
+--- !u!114 &747699044
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 747699028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59c018aa35695a845a7f89da316361b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestProduction
+  game: {fileID: 747699029}
+  giant: {fileID: 3945532768614879089}
+  timberStation: {fileID: 3945532768614879087}
+  farmStation: {fileID: 3945532768614879079}
+  loadingArea: {fileID: 3945532768614879088}
+  chainsawModel: {fileID: 919132149155446097, guid: 29f5e35de64e1ee429bb498aee668dac, type: 3}
+  logModel: {fileID: 919132149155446097, guid: 867b7dd51161f9d4d9115471d0eaa804, type: 3}
+  droneModel: {fileID: 919132149155446097, guid: 00359c57f42d252419891e4b27213d21, type: 3}
+  timberBuildings:
+  - {fileID: 3945532768614879086}
+  - {fileID: 3945532768614879085}
+  - {fileID: 3945532768614879084}
+  - {fileID: 3945532768614879083}
+  - {fileID: 3945532768614879082}
+  dock: {fileID: 3945532768614879081}
+  farmShipping: {fileID: 3945532768614879080}
 --- !u!1 &748642577
 GameObject:
   m_ObjectHideFlags: 0
@@ -69639,7 +69674,7 @@ MonoBehaviour:
   item: 10
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 2536432358708970397, guid: f63f3fa90b1e3dc4a9f9b301c8cecc25, type: 3}
 --- !u!114 &754967302
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -73319,7 +73354,7 @@ MonoBehaviour:
   item: 11
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 5044580071892754544, guid: ac79dc9a32faab9439970a63db18e390, type: 3}
 --- !u!114 &793184339
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -73424,7 +73459,7 @@ MonoBehaviour:
   item: 9
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 7997071227349229054, guid: 7ed0e88a6075d2545ac5ff2267307ea5, type: 3}
 --- !u!114 &793995930
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -73961,7 +73996,7 @@ MonoBehaviour:
   item: 11
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 5044580071892754544, guid: ac79dc9a32faab9439970a63db18e390, type: 3}
 --- !u!114 &796319872
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -74241,7 +74276,7 @@ MonoBehaviour:
   item: 5
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 3060732738944224587, guid: 5a149c828f17c824e83c0cd3b87821c3, type: 3}
 --- !u!114 &798196815
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -91038,7 +91073,7 @@ MonoBehaviour:
   item: 10
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 2536432358708970397, guid: f63f3fa90b1e3dc4a9f9b301c8cecc25, type: 3}
 --- !u!114 &990372216
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -91763,7 +91798,7 @@ MonoBehaviour:
   item: 12
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 6860211864600202688, guid: bb0d729d72c272b4abbc5f60f3182c7c, type: 3}
 --- !u!114 &998048791
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -92236,7 +92271,7 @@ MonoBehaviour:
   item: 12
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 6860211864600202688, guid: bb0d729d72c272b4abbc5f60f3182c7c, type: 3}
 --- !u!114 &1001019698
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -93096,7 +93131,7 @@ MonoBehaviour:
   item: 10
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 2536432358708970397, guid: f63f3fa90b1e3dc4a9f9b301c8cecc25, type: 3}
 --- !u!114 &1006904348
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -95052,7 +95087,7 @@ MonoBehaviour:
   item: 12
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 6860211864600202688, guid: bb0d729d72c272b4abbc5f60f3182c7c, type: 3}
 --- !u!114 &1022900885
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -95329,7 +95364,7 @@ MonoBehaviour:
   item: 5
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 3060732738944224587, guid: 5a149c828f17c824e83c0cd3b87821c3, type: 3}
 --- !u!114 &1023809014
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -96356,7 +96391,7 @@ MonoBehaviour:
   item: 9
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 7997071227349229054, guid: 7ed0e88a6075d2545ac5ff2267307ea5, type: 3}
 --- !u!114 &1032584471
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -98307,7 +98342,7 @@ MonoBehaviour:
   item: 11
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 5044580071892754544, guid: ac79dc9a32faab9439970a63db18e390, type: 3}
 --- !u!114 &1054288826
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -100591,7 +100626,7 @@ MonoBehaviour:
   item: 2
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 2308961883586262787, guid: 1a609c518e2e0b446a9dacfb90574b0c, type: 3}
 --- !u!114 &1073172280
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -102577,7 +102612,7 @@ MonoBehaviour:
   item: 5
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 3060732738944224587, guid: 5a149c828f17c824e83c0cd3b87821c3, type: 3}
 --- !u!114 &1097429950
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -104431,7 +104466,7 @@ MonoBehaviour:
   item: 2
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 2308961883586262787, guid: 1a609c518e2e0b446a9dacfb90574b0c, type: 3}
 --- !u!114 &1115330493
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -110300,7 +110335,7 @@ MonoBehaviour:
   item: 12
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 6860211864600202688, guid: bb0d729d72c272b4abbc5f60f3182c7c, type: 3}
 --- !u!114 &1182634538
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -111692,7 +111727,7 @@ MonoBehaviour:
   item: 11
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 5044580071892754544, guid: ac79dc9a32faab9439970a63db18e390, type: 3}
 --- !u!114 &1201635166
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -118418,7 +118453,7 @@ MonoBehaviour:
   item: 3
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 2768036778123638094, guid: 15a56241f11a7544fbc2b481e0c0a155, type: 3}
 --- !u!114 &1267840838
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -119795,7 +119830,7 @@ MonoBehaviour:
   item: 3
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 2768036778123638094, guid: 15a56241f11a7544fbc2b481e0c0a155, type: 3}
 --- !u!114 &1285029468
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -120752,7 +120787,7 @@ MonoBehaviour:
   item: 3
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 2768036778123638094, guid: 15a56241f11a7544fbc2b481e0c0a155, type: 3}
 --- !u!114 &1292325072
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -123270,7 +123305,7 @@ MonoBehaviour:
   item: 3
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 2768036778123638094, guid: 15a56241f11a7544fbc2b481e0c0a155, type: 3}
 --- !u!114 &1314191815
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -125662,7 +125697,7 @@ MonoBehaviour:
   item: 11
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 5044580071892754544, guid: ac79dc9a32faab9439970a63db18e390, type: 3}
 --- !u!114 &1344992884
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -127037,7 +127072,7 @@ MonoBehaviour:
   item: 9
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 7997071227349229054, guid: 7ed0e88a6075d2545ac5ff2267307ea5, type: 3}
 --- !u!114 &1361848193
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -128508,7 +128543,7 @@ MonoBehaviour:
   item: 11
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 5044580071892754544, guid: ac79dc9a32faab9439970a63db18e390, type: 3}
 --- !u!114 &1378705337
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -129146,7 +129181,7 @@ MonoBehaviour:
   item: 3
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 2768036778123638094, guid: 15a56241f11a7544fbc2b481e0c0a155, type: 3}
 --- !u!114 &1387310563
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -129686,7 +129721,7 @@ MonoBehaviour:
   item: 11
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 5044580071892754544, guid: ac79dc9a32faab9439970a63db18e390, type: 3}
 --- !u!114 &1393087419
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -132963,7 +132998,7 @@ MonoBehaviour:
   item: 9
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 7997071227349229054, guid: 7ed0e88a6075d2545ac5ff2267307ea5, type: 3}
 --- !u!114 &1429185386
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -134096,7 +134131,7 @@ MonoBehaviour:
   item: 2
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 2308961883586262787, guid: 1a609c518e2e0b446a9dacfb90574b0c, type: 3}
 --- !u!114 &1441417657
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -134729,7 +134764,7 @@ MonoBehaviour:
   item: 11
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 5044580071892754544, guid: ac79dc9a32faab9439970a63db18e390, type: 3}
 --- !u!114 &1448273987
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -136091,7 +136126,7 @@ MonoBehaviour:
   item: 11
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 5044580071892754544, guid: ac79dc9a32faab9439970a63db18e390, type: 3}
 --- !u!114 &1457336633
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -141990,7 +142025,7 @@ MonoBehaviour:
   item: 3
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 2768036778123638094, guid: 15a56241f11a7544fbc2b481e0c0a155, type: 3}
 --- !u!114 &1522395080
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -143758,7 +143793,7 @@ MonoBehaviour:
   item: 10
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 2536432358708970397, guid: f63f3fa90b1e3dc4a9f9b301c8cecc25, type: 3}
 --- !u!114 &1545475766
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -144525,7 +144560,7 @@ MonoBehaviour:
   item: 3
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 2768036778123638094, guid: 15a56241f11a7544fbc2b481e0c0a155, type: 3}
 --- !u!114 &1553891414
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -145638,7 +145673,7 @@ MonoBehaviour:
   item: 5
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 3060732738944224587, guid: 5a149c828f17c824e83c0cd3b87821c3, type: 3}
 --- !u!114 &1567928500
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -146362,7 +146397,7 @@ MonoBehaviour:
   item: 3
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 2768036778123638094, guid: 15a56241f11a7544fbc2b481e0c0a155, type: 3}
 --- !u!114 &1577672940
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -153133,7 +153168,7 @@ MonoBehaviour:
   item: 2
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 2308961883586262787, guid: 1a609c518e2e0b446a9dacfb90574b0c, type: 3}
 --- !u!114 &1660025034
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -154220,7 +154255,7 @@ MonoBehaviour:
   item: 12
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 6860211864600202688, guid: bb0d729d72c272b4abbc5f60f3182c7c, type: 3}
 --- !u!114 &1678881696
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -154979,7 +155014,7 @@ MonoBehaviour:
   item: 12
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 6860211864600202688, guid: bb0d729d72c272b4abbc5f60f3182c7c, type: 3}
 --- !u!114 &1686643629
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -156906,7 +156941,7 @@ MonoBehaviour:
   item: 9
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 7997071227349229054, guid: 7ed0e88a6075d2545ac5ff2267307ea5, type: 3}
 --- !u!114 &1701223470
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -159375,7 +159410,7 @@ MonoBehaviour:
   item: 3
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 2768036778123638094, guid: 15a56241f11a7544fbc2b481e0c0a155, type: 3}
 --- !u!114 &1730244716
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -161155,7 +161190,7 @@ MonoBehaviour:
   item: 11
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 5044580071892754544, guid: ac79dc9a32faab9439970a63db18e390, type: 3}
 --- !u!114 &1748948348
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -165432,7 +165467,7 @@ MonoBehaviour:
   item: 10
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 2536432358708970397, guid: f63f3fa90b1e3dc4a9f9b301c8cecc25, type: 3}
 --- !u!114 &1786885388
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -165940,7 +165975,7 @@ MonoBehaviour:
   item: 2
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 2308961883586262787, guid: 1a609c518e2e0b446a9dacfb90574b0c, type: 3}
 --- !u!114 &1793505388
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -167201,7 +167236,7 @@ MonoBehaviour:
   item: 9
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 7997071227349229054, guid: 7ed0e88a6075d2545ac5ff2267307ea5, type: 3}
 --- !u!114 &1808676182
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -170791,7 +170826,7 @@ MonoBehaviour:
   item: 5
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 3060732738944224587, guid: 5a149c828f17c824e83c0cd3b87821c3, type: 3}
 --- !u!114 &1861670697
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -171041,7 +171076,7 @@ MonoBehaviour:
   item: 5
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 3060732738944224587, guid: 5a149c828f17c824e83c0cd3b87821c3, type: 3}
 --- !u!114 &1863005762
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -172680,7 +172715,7 @@ MonoBehaviour:
   item: 11
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 5044580071892754544, guid: ac79dc9a32faab9439970a63db18e390, type: 3}
 --- !u!114 &1891687954
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -174562,7 +174597,7 @@ MonoBehaviour:
   item: 10
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 2536432358708970397, guid: f63f3fa90b1e3dc4a9f9b301c8cecc25, type: 3}
 --- !u!114 &1916593650
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -175341,7 +175376,7 @@ MonoBehaviour:
   item: 11
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 5044580071892754544, guid: ac79dc9a32faab9439970a63db18e390, type: 3}
 --- !u!114 &1923610721
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -177238,7 +177273,7 @@ MonoBehaviour:
   item: 11
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 5044580071892754544, guid: ac79dc9a32faab9439970a63db18e390, type: 3}
 --- !u!65 &1944103349
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -177613,7 +177648,7 @@ MonoBehaviour:
   item: 11
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 5044580071892754544, guid: ac79dc9a32faab9439970a63db18e390, type: 3}
 --- !u!114 &1945860683
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -177815,7 +177850,7 @@ MonoBehaviour:
   item: 10
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 2536432358708970397, guid: f63f3fa90b1e3dc4a9f9b301c8cecc25, type: 3}
 --- !u!114 &1949896626
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -181642,7 +181677,7 @@ MonoBehaviour:
   item: 11
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 5044580071892754544, guid: ac79dc9a32faab9439970a63db18e390, type: 3}
 --- !u!114 &1994771075
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -184274,7 +184309,7 @@ MonoBehaviour:
   item: 12
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 6860211864600202688, guid: bb0d729d72c272b4abbc5f60f3182c7c, type: 3}
 --- !u!114 &2027532369
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -185257,7 +185292,7 @@ MonoBehaviour:
   item: 2
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 2308961883586262787, guid: 1a609c518e2e0b446a9dacfb90574b0c, type: 3}
 --- !u!114 &2033927555
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -185736,7 +185771,7 @@ MonoBehaviour:
   item: 10
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 2536432358708970397, guid: f63f3fa90b1e3dc4a9f9b301c8cecc25, type: 3}
 --- !u!114 &2040347904
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -191306,7 +191341,7 @@ MonoBehaviour:
   item: 2
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 2308961883586262787, guid: 1a609c518e2e0b446a9dacfb90574b0c, type: 3}
 --- !u!114 &2095428588
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -191501,7 +191536,7 @@ MonoBehaviour:
   item: 9
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 7997071227349229054, guid: 7ed0e88a6075d2545ac5ff2267307ea5, type: 3}
 --- !u!114 &2096306877
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -191756,7 +191791,7 @@ MonoBehaviour:
   item: 5
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 3060732738944224587, guid: 5a149c828f17c824e83c0cd3b87821c3, type: 3}
 --- !u!114 &2097289806
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -193505,7 +193540,7 @@ MonoBehaviour:
   item: 10
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 2536432358708970397, guid: f63f3fa90b1e3dc4a9f9b301c8cecc25, type: 3}
 --- !u!114 &2115726128
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -197059,7 +197094,7 @@ MonoBehaviour:
   item: 11
   amount: 3
   directToInventory: 1
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 5044580071892754544, guid: ac79dc9a32faab9439970a63db18e390, type: 3}
 --- !u!114 &2145649941
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -197391,6 +197426,152 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6536930514987154263, guid: a798b7e8a942b8a49bac011f5fe638b7, type: 3}
   m_PrefabInstance: {fileID: 1099041453315615003}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &3945532768614879078
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3717381868488270609, guid: 3ebf1268e05e47c4f877a0b7a23d27cc, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 168.63
+      objectReference: {fileID: 0}
+    - target: {fileID: 3717381868488270609, guid: 3ebf1268e05e47c4f877a0b7a23d27cc, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 110.53
+      objectReference: {fileID: 0}
+    - target: {fileID: 3717381868488270609, guid: 3ebf1268e05e47c4f877a0b7a23d27cc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 17.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3717381868488270609, guid: 3ebf1268e05e47c4f877a0b7a23d27cc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -10.24
+      objectReference: {fileID: 0}
+    - target: {fileID: 5380864095178800448, guid: 3ebf1268e05e47c4f877a0b7a23d27cc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5380864095178800448, guid: 3ebf1268e05e47c4f877a0b7a23d27cc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 9.68
+      objectReference: {fileID: 0}
+    - target: {fileID: 6091525645166809901, guid: 3ebf1268e05e47c4f877a0b7a23d27cc, type: 3}
+      propertyPath: production
+      value: 
+      objectReference: {fileID: 747699044}
+    - target: {fileID: 6438656041548191996, guid: 3ebf1268e05e47c4f877a0b7a23d27cc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6438656041548191996, guid: 3ebf1268e05e47c4f877a0b7a23d27cc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6438656041548191996, guid: 3ebf1268e05e47c4f877a0b7a23d27cc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6438656041548191996, guid: 3ebf1268e05e47c4f877a0b7a23d27cc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6438656041548191996, guid: 3ebf1268e05e47c4f877a0b7a23d27cc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6438656041548191996, guid: 3ebf1268e05e47c4f877a0b7a23d27cc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6438656041548191996, guid: 3ebf1268e05e47c4f877a0b7a23d27cc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6438656041548191996, guid: 3ebf1268e05e47c4f877a0b7a23d27cc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6438656041548191996, guid: 3ebf1268e05e47c4f877a0b7a23d27cc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6438656041548191996, guid: 3ebf1268e05e47c4f877a0b7a23d27cc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8173478988982701676, guid: 3ebf1268e05e47c4f877a0b7a23d27cc, type: 3}
+      propertyPath: m_Name
+      value: Forest Production World
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3ebf1268e05e47c4f877a0b7a23d27cc, type: 3}
+--- !u!4 &3945532768614879079 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4221607848600171593, guid: 3ebf1268e05e47c4f877a0b7a23d27cc, type: 3}
+  m_PrefabInstance: {fileID: 3945532768614879078}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &3945532768614879080 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 931872929892116853, guid: 3ebf1268e05e47c4f877a0b7a23d27cc, type: 3}
+  m_PrefabInstance: {fileID: 3945532768614879078}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &3945532768614879081 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1257049897205236032, guid: 3ebf1268e05e47c4f877a0b7a23d27cc, type: 3}
+  m_PrefabInstance: {fileID: 3945532768614879078}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &3945532768614879082 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7851051050677097678, guid: 3ebf1268e05e47c4f877a0b7a23d27cc, type: 3}
+  m_PrefabInstance: {fileID: 3945532768614879078}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &3945532768614879083 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5005992665180827786, guid: 3ebf1268e05e47c4f877a0b7a23d27cc, type: 3}
+  m_PrefabInstance: {fileID: 3945532768614879078}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &3945532768614879084 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4873901466839589272, guid: 3ebf1268e05e47c4f877a0b7a23d27cc, type: 3}
+  m_PrefabInstance: {fileID: 3945532768614879078}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &3945532768614879085 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2334391852217687617, guid: 3ebf1268e05e47c4f877a0b7a23d27cc, type: 3}
+  m_PrefabInstance: {fileID: 3945532768614879078}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &3945532768614879086 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2575532796002190730, guid: 3ebf1268e05e47c4f877a0b7a23d27cc, type: 3}
+  m_PrefabInstance: {fileID: 3945532768614879078}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &3945532768614879087 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6206778073769528177, guid: 3ebf1268e05e47c4f877a0b7a23d27cc, type: 3}
+  m_PrefabInstance: {fileID: 3945532768614879078}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &3945532768614879088 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8963987732837057387, guid: 3ebf1268e05e47c4f877a0b7a23d27cc, type: 3}
+  m_PrefabInstance: {fileID: 3945532768614879078}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3945532768614879089 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6091525645166809901, guid: 3ebf1268e05e47c4f877a0b7a23d27cc, type: 3}
+  m_PrefabInstance: {fileID: 3945532768614879078}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6af5bdd6a061b984f985ffca31545f32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestGiantTree
 --- !u!1001 &5757211092734749929
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -197821,3 +198002,4 @@ SceneRoots:
   - {fileID: 1242985505}
   - {fileID: 732464910}
   - {fileID: 362808585}
+  - {fileID: 3945532768614879078}

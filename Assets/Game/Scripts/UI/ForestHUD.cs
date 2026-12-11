@@ -6,6 +6,7 @@ public sealed class ForestHUD : MonoBehaviour
     public ForestGameUI ui;
     private string location;
     private string questNotice;
+    private Texture2D dailySeal;
     private int questStep;
     private ForestSavePoint[] savePoints;
     private float locationUntil, questUntil;
@@ -23,31 +24,28 @@ public sealed class ForestHUD : MonoBehaviour
         var game = ui.game;
         var matrix = GUI.matrix;
         ui.ScaleAt(942, 16);
-        ui.Card(new Rect(722, 16, 220, 42), ui.HudCard);
-        ui.Text(734, 24, 196, 24, game.clock != null ? game.clock.DisplayTime : "숲의 하루", ui.Label(14, ui.White));
+        ui.Card(new Rect(694, 16, 248, 52), ui.HudCard);
+        ui.Text(712, 30, 212, 24, game.clock != null ? game.clock.DisplayTime : "숲의 하루", ui.Label(14, ui.White));
         GUI.matrix = matrix;
-        ui.ScaleAt(942, 58);
-        ui.Card(new Rect(722, 58, 220, 124), ui.HudCard);
-        ui.Text(734, 66, 196, 20, game.quests!=null?game.quests.TrackingTitle:game.story != null ? "봄 축제 · 주민들의 부탁" : "FOREST WORK / 숲의 일꾼", ui.Label(13, ui.Gold));
-        ui.Text(734, 92, 196, 78, game.quests!=null?game.quests.Objective.Replace("E ",""):game.story != null ? game.story.Objective : "보유 " + game.Money.ToString("N0") + "원\n남은 빚 " + game.Debt.ToString("N0") + "원", ui.Label(13, ui.White));
+        ui.ScaleAt(942, 76);
+        ui.Card(new Rect(694, 76, 248, 140), ui.HudCard);
+        ui.Text(712, 94, 212, 20, game.quests!=null?game.quests.TrackingTitle:game.story != null ? "봄 축제 · 주민들의 부탁" : "FOREST WORK / 숲의 일꾼", ui.Label(13, ui.Gold));
+        string objective=game.quests!=null?game.quests.Objective.Replace("E ",""):game.story != null ? game.story.Objective : "보유 " + game.Money.ToString("N0") + "원\n남은 빚 " + game.Debt.ToString("N0") + "원";
+        // Keep the idle objective in two readable phrases instead of leaving one syllable on the next line.
+        objective=objective.Replace("이웃과 이야기하고 숲 생활을 이어가세요","이웃과 이야기하고\n숲 생활을 이어가세요");
+        ui.Text(712, 124, 212, 75, objective, ui.Label(13, ui.White, TextAnchor.UpperLeft));
         GUI.matrix = matrix;
         if (game.expedition != null)
         {
-            ui.WorldText(new Rect(16, 18, 430, 25), "보유 $" + game.Money.ToString("N0") + " · 빚 $" + game.Debt.ToString("N0"), 15);
-            if (game.expedition.mine.Contains(game.player.transform.position)&&!System.Array.Exists(ForestVoxelWorld.For(game),w=>w.Contains(game.player.transform.position))) ui.WorldText(new Rect(16, 48, 430, 25), "깊이 " + game.expedition.mine.Depth.ToString("F1") + "m", 14);
+            ui.Card(new Rect(16, 16, 310, 50), ui.HudCard, false);
+            ui.Text(34, 29, 274, 24, "보유 $" + game.Money.ToString("N0") + " · 빚 $" + game.Debt.ToString("N0"), ui.Label(13, ui.White));
+
             var camera = game.tool.viewCamera.transform;
             if (Physics.Raycast(camera.position, camera.forward, out var hit, 3.5f) && hit.collider.GetComponentInParent<ForestDigCell>() != null)
                 ui.WorldText(new Rect(230, 320, 500, 25), hit.collider.GetComponentInParent<ForestDigCell>().Status, 16);
         }
         var portal=ForestMinePortal.Focused(game);if(portal!=null)ui.WorldText(new Rect(230,320,500,25),portal.Prompt.Replace("E · ",""),16);
-        foreach(var world in ForestVoxelWorld.For(game))if(world.Contains(game.player.transform.position)){var p=world.transform.InverseTransformPoint(game.player.transform.position);var sections=world.GetComponent<ForestMineSections>();string tidy=sections!=null&&sections.Progress(game.player.transform.position,out float share,out string label)?" · 구역 "+label+" 정리 "+Mathf.FloorToInt(Mathf.Min(1,share/ForestMineSections.ClearShare)*100)+"%":"";
-            ui.WorldText(new Rect(16,48,640,25),"깊이 "+world.DepthAt(game.player.transform.position).ToString("F1")+"m"+tidy,14);}
-        if (game.expedition != null && game.expedition.mine.Contains(game.player.transform.position))
-        {
-            int next = !game.HasTool(6) ? 6 : !game.HasTool(7) ? 7 : -1;
-            string upgrade = next >= 0 ? "다음 · " + game.toolNames[next] + " $" + game.prices[next].ToString("N0") + " · 보유 $" + game.Money.ToString("N0") : "다음 · 굴착기 준비 · 단과 탐사 이야기";
-            ui.WorldText(new Rect(16,76,660,24),upgrade,12);
-        }
+        DrawMiningStatus();
         ui.Panel(new Rect(475, 270, 3, 1), Color.white); ui.Panel(new Rect(482, 270, 3, 1), Color.white);
         ui.Panel(new Rect(480, 266, 1, 3), Color.white); ui.Panel(new Rect(480, 273, 1, 3), Color.white);
         if (game.tool != null && game.tool.viewCamera != null && ForestVehicle.Mounted(game) == null &&
@@ -62,13 +60,30 @@ public sealed class ForestHUD : MonoBehaviour
         string prompt = point != null ? point.Prompt : door != null ? door.Prompt : npc != null ? "E · " + npc.displayName + "와 대화" : merchant != null ? "E · " + merchant.merchantName + "와 거래" : null;
         var mounted = ForestVehicle.Mounted(game); var vehicle = ForestVehicle.Focused(game); var record = ForestRecord.Focused(game);
         if (mounted != null) prompt = mounted.DisplayName;
+        else if (prompt == null && ForestTruthRoom.FocusedDoor(game) != null) prompt = ForestTruthRoom.DoorPrompt;
         else if (prompt == null && record != null) prompt = record.Prompt;
         else if (prompt == null && vehicle != null) prompt = vehicle.Owned ? "E · " + vehicle.DisplayName + " 타기" : vehicle.DisplayName + " · 상점 구매 $" + vehicle.price.ToString("N0");
+        if (prompt == null && mounted == null && game.production != null && game.tool != null)
+            prompt = game.production.Hint(game.tool.viewCamera != null ? game.tool.viewCamera.transform : null);
         if (prompt != null) ui.WorldText(new Rect(160, 410, 640, 30), prompt.Replace("E · ",""), 17);
         if (game.view != null && !game.view.CursorCaptured) ui.WorldText(new Rect(260, 210, 440, 30), "화면을 클릭하면 조작을 다시 시작합니다", 17);
-        if(game.resources!=null&&game.resources.RecentAmount>0&&Time.unscaledTime<game.resources.RecentUntil)
-            ui.WorldText(new Rect(280,365,400,25),ForestResourceInventory.Name(game.resources.RecentItem)+" +"+game.resources.RecentAmount,14);
         DrawLocation();
+    }
+    private void DrawMiningStatus()
+    {
+        var game=ui.game;ForestVoxelWorld active=null;
+        foreach(var world in ForestVoxelWorld.For(game))if(world.Contains(game.player.transform.position)){active=world;break;}
+        bool inMine=active!=null||game.expedition!=null&&game.expedition.mine.Contains(game.player.transform.position);
+        if(!inMine)return;
+        float depth=active!=null?active.DepthAt(game.player.transform.position):game.expedition.mine.Depth;
+        ui.Card(new Rect(16,78,310,102),ui.HudCard,false);
+        ui.Text(34,92,150,18,"광산 · 현재 깊이",ui.Label(12,ui.Muted,TextAnchor.MiddleLeft,false));
+        ui.Text(34,114,274,30,depth.ToString("F1")+" m",ui.Label(23,ui.Gold,TextAnchor.MiddleLeft,false));
+        string detail=ForestVehicle.Mounted(game)!=null?"굴착기 작업 중":"도구를 챙겨 안전하게 탐험하세요";
+        var sections=active!=null?active.GetComponent<ForestMineSections>():null;
+        if(sections!=null&&sections.Progress(game.player.transform.position,out float share,out string label))
+            detail="구역 "+label+" · 정리 "+Mathf.FloorToInt(Mathf.Min(1,share/ForestMineSections.ClearShare)*100)+"%";
+        ui.Text(34,150,274,18,detail,ui.Label(11,ui.Muted,TextAnchor.MiddleLeft,false));
     }
     private void DrawLocation()
     {
@@ -92,15 +107,15 @@ public sealed class ForestHUD : MonoBehaviour
         if (current != location) { location = current; locationUntil = Time.unscaledTime + 10; }
         if (location == null || Time.unscaledTime >= locationUntil) return;
         var matrix = GUI.matrix; ui.ScaleAt(480, 16);
-        ui.Card(new Rect(315, 16, 330, 32));
-        ui.Text(327, 16, 306, 32, location, ui.Label(12, ui.Muted, TextAnchor.MiddleCenter));
+        ui.Card(new Rect(340, 16, 300, 40));
+        ui.Text(356, 24, 268, 24, location, ui.Label(12, ui.Muted, TextAnchor.MiddleCenter));
         GUI.matrix = matrix;
     }
     public static Rect NoticeRect(ForestGameSession.ScreenState state)
     {
         // 대화 중에는 얼굴(화면 위 30%)과 대화창(아래 35%) 사이, 대화창 바로 위에 띄운다.
         if(state==ForestGameSession.ScreenState.Dialogue)return new Rect(180,ForestMenuUI.DialogueTop-50,600,42);
-        if(state==ForestGameSession.ScreenState.Playing)return new Rect(245,80,470,56);
+        if(state==ForestGameSession.ScreenState.Playing)return new Rect(338,92,344,44);
         return new Rect(120,486,720,42);
     }
     public void RenderNotice()
@@ -110,16 +125,33 @@ public sealed class ForestHUD : MonoBehaviour
         if(game.State==ForestGameSession.ScreenState.Narrative||game.State==ForestGameSession.ScreenState.Sleeping||game.State==ForestGameSession.ScreenState.Success)return;
         if (game.story != null && game.story.Step < questStep) { questUntil = 0; questNotice = null; }
         string notice=game.Notice;
-        bool controls=game.IsPlaying&&game.quests!=null&&game.quests.NeedsControlsHelp;
-        if(controls)notice="Esc를 눌러 메뉴에서 조작법을 확인해 보세요";
-        bool completed=Time.unscaledTime<questUntil;
-        if(controls)completed=false;
-        else if(completed)notice="퀘스트 완료";
-        else if (string.IsNullOrEmpty(notice) || notice == questNotice || notice.Contains("선택") || notice.Contains("장착") || notice.Contains("획득") || notice.Contains("챙겼") || notice.Contains("퀘스트 수락") || notice.Contains("완료 · 아이템") || notice.StartsWith("유효 타격") || notice.Contains(" +")) return;
+        bool important = !string.IsNullOrEmpty(notice) && game.NoticeImportant;
+        bool controls = !important && game.IsPlaying && game.quests != null && game.quests.NeedsControlsHelp;
+        bool completed = !important && !controls && Time.unscaledTime < questUntil;
+        if (controls) notice = "Esc를 눌러 메뉴에서 조작법을 확인해 보세요";
+        else if (completed) notice = "퀘스트 완료";
+        else if (!important && (string.IsNullOrEmpty(notice) || notice == questNotice || notice.Contains("선택") ||
+            notice.Contains("장착") || notice.Contains("획득") || notice.Contains("챙겼") || notice.Contains("퀘스트 수락") ||
+            notice.Contains("완료 · 아이템") || notice.StartsWith("유효 타격") || notice.Contains(" +"))) return;
         var matrix=GUI.matrix;var rect=NoticeRect(game.State);
+        if (game.State == ForestGameSession.ScreenState.Dialogue && ui.menu != null && ui.menu.ShowingLifeTasks)
+            rect.y = ForestMenuUI.LifeTasksTop - 50f;
         ui.ScaleAt(rect.center.x,rect.center.y);
         ui.Card(rect);
-        ui.Text(rect.x+12,rect.y+4,rect.width-24,rect.height-8,notice,ui.Label(completed?19:14,ui.Gold,TextAnchor.MiddleCenter));
+        bool daily = important && game.IsPlaying && notice.StartsWith(ForestQuestProgress.DailyReceiptPrefix, System.StringComparison.Ordinal);
+        if (daily)
+        {
+            if (dailySeal == null) dailySeal = Resources.Load<Texture2D>("UI/DailyQuestSeal");
+            if (dailySeal != null)
+            {
+                float age = Mathf.Clamp01((Time.unscaledTime - game.quests.DailyReceiptAt) / .28f);
+                float size = ui.reduceMotion ? 34f : Mathf.Lerp(22f, 34f, age) + Mathf.Sin(age * Mathf.PI) * 9f;
+                GUI.DrawTexture(new Rect(rect.x + 34f - size / 2f, rect.center.y - size / 2f, size, size), dailySeal);
+            }
+        }
+        float inset = daily ? 55f : 12f;
+        ui.Text(rect.x + inset, rect.y + 4, rect.width - inset - 12, rect.height - 8,
+            notice, ui.Label(completed ? 19 : 14, ui.Gold, TextAnchor.MiddleCenter));
         GUI.matrix=matrix;
     }
 }

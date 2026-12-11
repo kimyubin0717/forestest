@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -153,6 +153,7 @@ public sealed class ForestVoxelField
     /// <summary>Chunks from the last Carve whose geometry changed (subset of the returned dirty set, which also holds
     /// neighbours that only need shading refreshed).</summary>
     public readonly HashSet<Vector3Int> LastPrimary = new HashSet<Vector3Int>();
+    private byte[] editChunkFlags;
     public HashSet<Vector3Int> Carve(Vector3 center, float radius, int chunkSize,float minimumY=float.NegativeInfinity)
     {
         LastPrimary.Clear();
@@ -160,6 +161,10 @@ public sealed class ForestVoxelField
         if (!Finite(center.x) || !Finite(center.y) || !Finite(center.z) || !Finite(radius) || radius < Spacing || radius > 4 || chunkSize < 1) return dirty;
         var min = Vector3Int.Max(Vector3Int.one, Vector3Int.FloorToInt((center-Vector3.one*radius)/Spacing));
         var max = Vector3Int.Min(Size-Vector3Int.one, Vector3Int.CeilToInt((center+Vector3.one*radius)/Spacing));
+        int chunksX=(Size.x-1)/chunkSize+1,chunksY=(Size.y-1)/chunkSize+1,chunksZ=(Size.z-1)/chunkSize+1;
+        int chunkCount=chunksX*chunksY*chunksZ;
+        if(editChunkFlags==null||editChunkFlags.Length!=chunkCount)editChunkFlags=new byte[chunkCount];
+        else System.Array.Clear(editChunkFlags,0,editChunkFlags.Length);
         for (int z=min.z;z<=max.z;z++) for(int y=min.y;y<=max.y;y++) for(int x=min.x;x<=max.x;x++)
         {
             if(y*Spacing<minimumY)continue;
@@ -190,16 +195,25 @@ public sealed class ForestVoxelField
             }
             if (d >= At(p)) continue;
             Changes[Key(p)] = d;
-            // Chunks whose cells contain this voxel change shape and collision: rebuild them immediately.
-            var pf=Vector3Int.Max(Vector3Int.zero,Vector3Int.FloorToInt(((Vector3)p-Vector3.one)/chunkSize));
-            var pl=Vector3Int.Min((Size-Vector3Int.one)/chunkSize,Vector3Int.FloorToInt((Vector3)p/chunkSize));
-            for(int cz=pf.z;cz<=pl.z;cz++)for(int cy=pf.y;cy<=pl.y;cy++)for(int cx=pf.x;cx<=pl.x;cx++)
-                LastPrimary.Add(new Vector3Int(cx,cy,cz));
-            // Normals and cavity shading sample nearby density, including adjacent chunk faces.
-            var first=Vector3Int.Max(Vector3Int.zero,Vector3Int.FloorToInt(((Vector3)p-Vector3.one*3)/chunkSize));
-            var last=Vector3Int.Min((Size-Vector3Int.one)/chunkSize,Vector3Int.FloorToInt(((Vector3)p+Vector3.one*2)/chunkSize));
-            for(int cz=first.z;cz<=last.z;cz++)for(int cy=first.y;cy<=last.y;cy++)for(int cx=first.x;cx<=last.x;cx++)
-                dirty.Add(new Vector3Int(cx,cy,cz));
+            // Mark dense chunk flags once per voxel; materialize sets once per chunk afterward.
+            // The cube mesher also samples one sub-cell across each seam to decide whether to draw its face.
+            int minX=Mathf.Max(0,x-2)/chunkSize,minY=Mathf.Max(0,y-2)/chunkSize,minZ=Mathf.Max(0,z-2)/chunkSize;
+            int maxX=Mathf.Min(chunksX-1,(x+1)/chunkSize),maxY=Mathf.Min(chunksY-1,(y+1)/chunkSize),maxZ=Mathf.Min(chunksZ-1,(z+1)/chunkSize);
+            for(int cz=minZ;cz<=maxZ;cz++)
+            for(int cy=minY;cy<=maxY;cy++)
+            for(int cx=minX;cx<=maxX;cx++)
+                editChunkFlags[cx+chunksX*(cy+chunksY*cz)]|=1;
+            int ax=Mathf.Max(0,(x-3)/chunkSize),ay=Mathf.Max(0,(y-3)/chunkSize),az=Mathf.Max(0,(z-3)/chunkSize);
+            int bx=Mathf.Min(chunksX-1,(x+2)/chunkSize),by=Mathf.Min(chunksY-1,(y+2)/chunkSize),bz=Mathf.Min(chunksZ-1,(z+2)/chunkSize);
+            for(int cz=az;cz<=bz;cz++)for(int cy=ay;cy<=by;cy++)for(int cx=ax;cx<=bx;cx++)
+                editChunkFlags[cx+chunksX*(cy+chunksY*cz)]|=2;
+        }
+        for(int z=0;z<chunksZ;z++)for(int y=0;y<chunksY;y++)for(int x=0;x<chunksX;x++)
+        {
+            byte flags=editChunkFlags[x+chunksX*(y+chunksY*z)];
+            if(flags==0)continue;var key=new Vector3Int(x,y,z);
+            if((flags&1)!=0)LastPrimary.Add(key);
+            if((flags&2)!=0)dirty.Add(key);
         }
         return dirty;
     }

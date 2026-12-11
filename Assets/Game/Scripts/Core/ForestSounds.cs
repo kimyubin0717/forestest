@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -41,6 +41,7 @@ public static class ForestSounds
         var data = new float[src.samples * src.channels];
         if (src.GetData(data, 0))
         {
+            ForestSoundLibrary.Entry.Soften(data, src.channels, src.frequency, e.toneCutoff, e.loop);
             int skip = Mathf.Clamp(Mathf.RoundToInt(e.trim * src.frequency), 0, src.samples - 1);
             int frames = src.samples - skip; var output = new float[frames * src.channels];
             const float c = ForestSoundLibrary.Entry.Ceiling;
@@ -81,19 +82,24 @@ public static class ForestSounds
         float now = Time.unscaledTime;
         if (lastPlayed.TryGetValue(id, out float last) && now - last < .04f) return true;   // same sound twice in a frame stacks into one loud hit
         lastPlayed[id] = now;
-        Runner().OneShot(Clip(id), at, volume, pitchJitter, IsAmbience(id));
+        var entry = entries[id];
+        float variation = Mathf.Clamp(pitchJitter, 0f, .025f);
+        float pitch = (entry.pitch > 0f ? entry.pitch : 1f) * Random.Range(1f - variation, 1f + variation);
+        Runner().OneShot(Clip(id), at, volume, pitch, entry.ambience);
         return true;
     }
     /// <summary>Keep a looping sound alive this frame. Each owner gets its own voice per sound.</summary>
-    public static void Loop(object owner, ForestSoundId id, Vector3? at = null, float volume = 1f)
+    public static void Loop(object owner, ForestSoundId id, Vector3? at = null, float volume = 1f, float pitch = 1f)
     {
-        if (owner != null && Has(id)) Runner().KeepLoop(owner, id, at, volume);
+        if (owner == null || !Has(id)) return;
+        float basePitch = entries[id].pitch;
+        Runner().KeepLoop(owner, id, at, volume, (basePitch > 0f ? basePitch : 1f) * Mathf.Min(pitch, 1.025f));
     }
 }
 
 internal sealed class ForestSoundRunner : MonoBehaviour
 {
-    private sealed class Voice { public AudioSource source; public int frame; public float target, level; public float duck=1f; public bool ambience; }
+    private sealed class Voice { public AudioSource source; public int frame; public float target, level, pitch = 1f; public float duck=1f; public bool ambience; }
     private readonly List<AudioSource> pool = new List<AudioSource>();
     private readonly Dictionary<(object, ForestSoundId), Voice> loops = new Dictionary<(object, ForestSoundId), Voice>();
     private readonly List<(object, ForestSoundId)> finished = new List<(object, ForestSoundId)>();
@@ -103,29 +109,32 @@ internal sealed class ForestSoundRunner : MonoBehaviour
     {
         var go = new GameObject(name); go.transform.SetParent(transform, false);
         var s = go.AddComponent<AudioSource>(); s.playOnAwake = false; s.minDistance = 1.5f; s.maxDistance = 20f; s.rolloffMode = AudioRolloffMode.Linear;
+        s.dopplerLevel = 0f;
         return s;
     }
-    public void OneShot(AudioClip clip, Vector3? at, float volume, float jitter, bool ambience)
+    public void OneShot(AudioClip clip, Vector3? at, float volume, float pitch, bool ambience)
     {
         AudioSource source = null;
         foreach (var s in pool) if (!s.isPlaying) { source = s; break; }
         if (source == null) { if (pool.Count >= 16) source = pool[0]; else { source = NewSource("One-shot"); pool.Add(source); } }
         source.Stop();
         Place(source, at);
-        source.clip = clip; source.loop = false; source.pitch = 1f + Random.Range(-jitter, jitter);
+        source.clip = clip; source.loop = false; source.pitch = pitch;
         source.volume = Mathf.Clamp01(volume) * (ambience ? ForestAudioSettings.Music : ForestAudioSettings.Effects);
         if (source.volume > 0) source.Play();
     }
-    public void KeepLoop(object owner, ForestSoundId id, Vector3? at, float volume)
+    public void KeepLoop(object owner, ForestSoundId id, Vector3? at, float volume, float pitch)
     {
         if (!loops.TryGetValue((owner, id), out var v))
         {
             v = new Voice { source = NewSource("Loop " + id), ambience = ForestSounds.IsAmbience(id) };
             v.source.clip = ForestSounds.Clip(id); v.source.loop = true; v.source.volume = 0;
+            v.source.pitch = pitch;
             if (ForestSounds.MusicGain(id) == 1f) v.source.time = Random.Range(0f, v.source.clip.length * .9f);   // two voices of one loop never start in phase; music starts at its beginning
             v.source.Play(); loops[(owner, id)] = v;
         }
-        v.frame = Time.frameCount; v.target = Mathf.Clamp01(volume * ForestSounds.MusicGain(id)); Place(v.source, at);
+        v.frame = Time.frameCount; v.target = Mathf.Clamp01(volume * ForestSounds.MusicGain(id));
+        v.pitch = pitch; Place(v.source, at);
     }
     private static void Place(AudioSource source, Vector3? at)
     {
@@ -140,10 +149,13 @@ internal sealed class ForestSoundRunner : MonoBehaviour
         {
             var v = pair.Value; bool alive = v.frame >= Time.frameCount - 1 && !(pair.Key.Item1 is Object o && o == null);
             float goal = alive ? v.target : 0f;
-            v.level = Mathf.MoveTowards(v.level, goal, dt / (alive ? .15f : .3f));   // quick fade-in, slightly longer fade-out
+            float fadeRate = pair.Key.Item2 == ForestSoundId.BackgroundMusic
+                ? v.target / 1.2f : 1f / (alive ? .15f : .3f);
+            v.level = Mathf.MoveTowards(v.level, goal, dt * fadeRate);
             bool reading = game != null && (game.State == ForestGameSession.ScreenState.Dialogue || game.State == ForestGameSession.ScreenState.Narrative || game.State == ForestGameSession.ScreenState.Record || (game.opening != null && game.opening.IsFilm));
             float duck = v.ambience && reading ? .55f : 1f;
             v.duck = Mathf.MoveTowards(v.duck, duck, dt * 2f);
+            v.source.pitch = Mathf.MoveTowards(v.source.pitch, v.pitch, dt * .55f);
             v.source.volume = v.level * (v.ambience ? ForestAudioSettings.Music : ForestAudioSettings.Effects) * v.duck;
             if (!alive && v.level <= 0) finished.Add(pair.Key);
         }
@@ -154,8 +166,9 @@ internal sealed class ForestSoundRunner : MonoBehaviour
     {
         if (game == null && Time.unscaledTime >= nextFind) { game = FindFirstObjectByType<ForestGameSession>(); nextFind = Time.unscaledTime + 2f; }
         if (game == null || game.player == null) return;
-        ForestSounds.Loop(this, ForestSoundId.BackgroundMusic);   // quiet BGM everywhere, title included (level set by the library)
-        if (game.State == ForestGameSession.ScreenState.Title || game.State == ForestGameSession.ScreenState.Worlds) return;
+        bool menu = game.State == ForestGameSession.ScreenState.Title || game.State == ForestGameSession.ScreenState.Worlds;
+        if (menu || game.clock == null || !game.clock.IsNight) ForestSounds.Loop(this, ForestSoundId.BackgroundMusic);
+        if (menu) return;
         if (Time.unscaledTime >= nextPlace)   // FindObjectsByType per frame is too costly; twice a second is plenty
         {
             nextPlace = Time.unscaledTime + .5f; var p = game.opening != null && game.opening.IsFilm ? game.tool.viewCamera.transform.position : game.player.transform.position; underground = p.y < -1f;

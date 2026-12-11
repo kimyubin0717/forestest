@@ -24,13 +24,15 @@ public static class ForestVillageStory
         var game=progress.game;
         if(npc.displayName.Contains("로빈")&&progress.Has("woodsale")&&!progress.Get("Q002").completed)
             return ForestScenario.QuestText("Q002").groups.First(g=>g.label.Contains("첫 판매")).lines;
-        var candidates=ForestScenario.Text.quests.Where(b=>AssignedTo(b.id,npc)&&!progress.Hidden(b.id)&&!progress.Get(b.id).completed).ToArray();
+        var candidates=ForestScenario.Text.quests.Where(b=>progress.AvailableTo(b.id,npc)).ToArray();
         var beat=candidates.FirstOrDefault(b=>progress.Get(b.id).accepted&&progress.CanComplete(b.id))??candidates.FirstOrDefault(b=>progress.Get(b.id).accepted)??candidates.FirstOrDefault();
         if(beat!=null)
         {
+            if (ForestQuestProgress.IsDaily(beat.id))
+                return new[] { $"오늘의 부탁이에요. {progress.Hint(beat.id)} · 보상 {progress.Reward(beat.id)}" };
             if(progress.Get(beat.id).accepted&&progress.CanComplete(beat.id))return new[]{"준비가 끝났군요. 생활 과제에서 완료 확인을 눌러 주세요."};
             if(beat.id=="Q003"&&progress.Has("plant")&&progress.Has("water")&&!progress.CanComplete("Q003"))
-                return beat.groups.Where(g=>g.label.Contains("파종·첫")||g.label.Contains("성장 중")).SelectMany(g=>g.lines).ToArray();
+                return beat.groups.Where(g=>g.label=="성장 중").SelectMany(g=>g.lines).ToArray();
             if(beat.id=="Q002"&&progress.CanComplete("Q002")&&!progress.Get("Q002").accepted)
                 return beat.groups.First(g=>g.label.Contains("이미 판매")).lines;
             if(progress.Get(beat.id).accepted)return (beat.Waiting.Length>0?beat.Waiting:new[]{progress.Hint(beat.id)}).Concat(new[]{"생활 과제에서 진행과 완료를 확인할 수 있어요."}).ToArray();
@@ -61,7 +63,7 @@ public static class ForestVillageStory
         if(game.story!=null&&game.story.Current!=null&&game.story.Current.resident==npc){if(game.story.Ready)return "?";available=!game.story.Accepted;}
         if(game.quests!=null)foreach(var id in ForestQuestProgress.Ids)
         {
-            if(!AssignedTo(id,npc)||game.quests.Hidden(id))continue;var q=game.quests.Get(id);if(q.completed)continue;
+            if(!game.quests.AvailableTo(id,npc))continue;var q=game.quests.Get(id);
             if(q.accepted&&game.quests.CanComplete(id))return "?";if(!q.accepted)available=true;
         }
         return available?"!":"";

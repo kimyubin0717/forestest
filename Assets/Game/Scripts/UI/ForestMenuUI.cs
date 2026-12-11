@@ -15,7 +15,7 @@ public sealed class ForestMenuUI : MonoBehaviour
     {
         if (ui == null || ui.game == null) return;
         if (previousState != ui.game.State || previousNpc != ui.game.ActiveNpc)
-        { confirmRestart = false; confirmLoad = false; confirmQuit = false; questTab = false;lifeTab=false; showSettings = false; }
+        { confirmRestart = false; confirmLoad = false; confirmQuit = false; questTab = false;lifeTab=false; taskScroll=Vector2.zero; showSettings = false; }
         previousState = ui.game.State; previousNpc = ui.game.ActiveNpc;
     }
     public void Render()
@@ -47,32 +47,28 @@ public sealed class ForestMenuUI : MonoBehaviour
     }
     private void TitleScreen()
     {
-        ui.Round(new Rect(65, 53, 284, 32), Color.Lerp(ui.Ink, ui.Wash, .45f));
-        ui.Text(77, 53, 260, 32, "✦   SPRING CHAPTER   /   봄 축제 이야기", ui.Label(11, ui.Gold));
-        var heading = ui.Label(54, ui.White); heading.fontStyle = FontStyle.Bold;
-        ui.Text(65, 112, 465, 71, "숲에서 모으고,", heading);
-        heading = ui.Label(54, ui.Gold); heading.fontStyle = FontStyle.Bold;
-        ui.Text(65, 182, 470, 71, "마을에서 나누다.", heading);
-        ui.Text(67, 269, 436, 31, "도구를 챙기고, 이웃을 만나보세요.", ui.Label(15, ui.Muted));
+        ui.SeasonSeal(new Rect(67, 58, 118, 30));
+        ui.Text(198, 58, 302, 30, "나무와 돌, 그리고 이웃의 이야기", ui.Label(11, ui.Muted));
+        ui.Text(62, 112, 470, 88, "ForRestest", ui.Heading(65, ui.White));
+        ui.Text(67, 205, 450, 42, "숲에 머무는 계절", ui.Heading(29, ui.Gold));
+        ui.Panel(new Rect(68, 258, 42, 2), ui.Secondary);
+        ui.Text(122, 248, 380, 25, "작은 수확을 모아, 나만의 하루를 짓다.", ui.Label(13, ui.Muted));
+        ui.Text(67, 282, 436, 24, "도구를 챙기고, 이웃을 만나보세요.", ui.Label(14, ui.White));
         bool hasSave = ui.game.checkpoint != null && ui.game.checkpoint.HasSave;
         ui.Text(67, 315, 445, 24, hasSave ? ui.game.checkpoint.Summary : "새로운 숲 생활을 시작하세요", ui.Label(11, ui.Muted));
         if (ui.Button(67, 356, 137, 48, "이야기 시작  ↗", true, true)){if(hasSave)confirmRestart=true;else ui.StartWithLoading(ui.game.BeginNewStory);}
         if (ui.Button(213, 356, 137, 48, "이어하기", hasSave)) ui.StartWithLoading(() => ui.game.checkpoint.Load());
         if (ui.Button(359, 356, 137, 48, "조작 안내")) ui.game.ShowHelp();
-        // Spun in the shader, not with GUI.matrix: a rotated IMGUI quad snaps to pixels and the planet shook.
-        float spin = ui.reduceMotion ? 0 : Time.unscaledTime * 9 % 360;
-        ui.SpinIcon(new Rect(534, 64, 400, 400), "planet-" + ui.ThemeIndex, Color.white, spin);
-        ui.SpinIcon(new Rect(534, 64, 400, 400), "planet-" + (ui.ThemeIndex + 1) % 4, new Color(1, 1, 1, ui.ThemeProgress), spin);
-        FloatingLabel(new Rect(770, 88, 150, 67), 6, "EXPLORE", "숲 · 광산 · 농장");
-        FloatingLabel(new Rect(549, 329, 142, 67), -7, "OUR VILLAGE", "이웃과 함께");
-        ui.Icon(new Rect(565, 95, 34, 34), "sparkle", ui.Gold);
-        ui.Icon(new Rect(912, 334, 21, 21), "sparkle", ui.Secondary);
-        ui.Text(668, 417, 260, 20, "WOOD · STONE · HARVEST", ui.Label(9, ui.Muted, TextAnchor.MiddleCenter));
+        ui.Card(new Rect(555, 75, 338, 368), Color.Lerp(ui.Ink, ui.Wash, .15f));
+        ui.Text(580, 95, 288, 27, "숲에서 온 작은 기록", ui.Heading(19, ui.White, TextAnchor.MiddleCenter));
+        float drift = ui.reduceMotion ? 0 : Mathf.Sin(Time.unscaledTime * .45f) * 2;
+        ui.VillageIllustration(new Rect(589, 132 + drift, 270, 270));
+        ui.Text(577, 401, 294, 20, "숲 · 광산 · 농장 · 우리가 사는 마을", ui.Label(11, ui.Muted, TextAnchor.MiddleCenter));
         if(ui.game.checkpoint!=null&&ui.Button(67,410,137,32,"월드 선택")){worldLabels=null;ui.game.ShowWorlds();}
         if(ui.Button(213,410,137,32,"설정"))showSettings=true;
         if(ui.Button(359,410,137,32,"게임 종료",!Application.isEditor))confirmQuit=true;
         ui.Panel(new Rect(65, 461, 45, 1), ui.Edge);
-        ui.Text(120, 452, 620, 20, "CHOP THE WOOD. MINE THE STONE. GROW TOGETHER.", ui.Label(9, ui.Muted));
+        ui.Text(120, 452, 620, 20, "FORRESTEST   /   사계절을 담는 나의 숲 생활", ui.Label(9, ui.Muted));
     }
     private void WorldScreen()
     {
@@ -101,17 +97,21 @@ public sealed class ForestMenuUI : MonoBehaviour
         ui.Text(132,70,650,24,"FIELD GUIDE  /  조작법",ui.Label(11,ui.Muted));
         ui.Text(132,106,650,48,"숲 생활 조작법",ui.Label(32,ui.White));
         ui.Text(132,167,330,28,"이동 · 메뉴",ui.Label(19,ui.Gold));
-        ui.Text(132,207,330,195,"WASD 이동 · Shift 달리기\nSpace 점프 · 마우스 시점\nE 대화·줍기·문·승하차\n1~3 장비 선택 · I 가방\nJ 기록 · M 지도 열기/닫기\nEsc 휴식 메뉴\nHome 광산 안전 귀환\n화면 클릭 · 시점 조작 재개",ui.Label(14,ui.White));
-        ui.Panel(new Rect(479,174,1,228),ui.Edge);
-        ui.Text(507,167,310,28,"작업 · 대화 · 탈것",ui.Label(19,ui.Gold));
-        ui.Text(507,207,310,195,"도끼·곡괭이: 마우스로 휘두르기\n곡괭이: 위로 준비, 아래로 찍기\n드릴: 좌클릭 누르고 채굴\n맨손: 좌/우클릭 펀치\nX 선택한 탈것 호출·승하차\n굴착기: 좌/우클릭 반경 4m 굴착\n비밀의 방 발견 시 지진·전체 붕괴 · R/F·T/G·Q/Z 관절\n대화: E·Space·Enter 읽기/다음\n선택지: 좌우 방향키·Enter",ui.Label(13,ui.White));
+        ui.Text(132,201,330,144,"WASD 이동 · Shift 달리기\nSpace 점프 · 마우스 시점\nE 대화·줍기·문·승하차\n1~3 장비 선택 · I 가방\nJ 기록 · M 지도 열기/닫기\nEsc 휴식 메뉴 · Home 광산 안전 귀환\n화면 클릭 · 시점 조작 재개",ui.Label(14,ui.White));
+        ui.Text(132,348,330,25,"탈것",ui.Label(16,ui.Gold));
+        ui.Text(132,378,330,36,"자전거: 가방의 탈것 칸에서 선택\nX 호출·승하차",ui.Label(13,ui.White));
+        ui.Panel(new Rect(479,174,1,242),ui.Edge);
+        ui.Text(507,167,310,28,"도구",ui.Label(19,ui.Gold));
+        ui.Text(507,201,310,144,"도끼·곡괭이: 마우스로 휘두르기\n곡괭이: 위로 준비, 아래로 찍기\n드릴: 좌클릭 누르고 채굴\n맨손: 좌/우클릭 펀치\n굴착기: 가방 도구 탭에서 선택 · X 호출\n좌/우클릭: 반경 4m 굴착 · R/F·T/G·Q/Z 관절\n비밀의 방 발견 시 지진·전체 붕괴",ui.Label(13,ui.White));
+        ui.Text(507,348,310,25,"대화",ui.Label(16,ui.Gold));
+        ui.Text(507,378,310,36,"E·Space·Enter 읽기/다음\n선택지: 좌우 방향키·Enter",ui.Label(13,ui.White));
         if(ui.Button(132,430,696,40,ui.game.HelpReturnsToPause?"휴식 메뉴로 · Esc":"시작 화면으로 · Esc"))ui.game.CloseHelp();
     }
     private void PauseScreen()
     {
         ui.Card(new Rect(251,34,458,472));
         ui.Text(285,57,390,23,"TAKE A BREATH  /  잠깐의 휴식",ui.Label(11,ui.Muted));
-        ui.Text(285,95,390,49,"숲은 기다려 줍니다",ui.Label(31,ui.White));
+        ui.Text(285,95,390,49,"숲은 기다려 줍니다",ui.Heading(29,ui.White));
         ui.Text(285,152,390,28,"완료한 작업 "+ui.game.CompletedJobs+"회",ui.Small);
         if(ui.Button(285,194,390,36,"계속하기 · Esc",true,true))ui.game.Resume();
         bool needsHelp=ui.game.quests!=null&&ui.game.quests.NeedsControlsHelp;
@@ -194,7 +194,7 @@ public sealed class ForestMenuUI : MonoBehaviour
         var title = ui.Label(32, ui.White, TextAnchor.MiddleCenter);
         title.font = ui.Serif; title.fontStyle = FontStyle.Bold;
         ui.Text(220, 220, 520, 54, (ui.game.expedition != null && ui.game.expedition.ActiveEnding == "B" ? "주어진 목적 너머로" : "이 마을의 이웃"), title);
-        ui.Text(220, 292, 520, 56, "FOREST  ·  이야기와 탐험\n플레이해 주셔서 감사합니다.", ui.Label(17, ui.Muted, TextAnchor.MiddleCenter));
+        ui.Text(220, 292, 520, 56, "ForRestest  ·  숲에 머무는 계절\n플레이해 주셔서 감사합니다.", ui.Label(17, ui.Muted, TextAnchor.MiddleCenter));
         if (ui.Button(220, 383, 253, 45, "계속 살아가기", true, true)) ui.game.Resume();
         if (ui.Button(487, 383, 253, 45, "시작 화면으로")) ui.game.ReturnToTitle();
     }
@@ -206,59 +206,86 @@ public sealed class ForestMenuUI : MonoBehaviour
         ui.Text(340, 258, 280, 40, "잠자는 중" + new string('.', Mathf.FloorToInt(ui.ScreenAge) % 6), ui.Label(24, new Color(.96f, .93f, .86f), TextAnchor.MiddleCenter));
         ui.Text(280, 308, 400, 38, "다음 날 아침을 준비합니다", ui.Label(24, new Color(.96f, .93f, .86f), TextAnchor.MiddleCenter));
     }
-    private void ConversationHeading(ForestNpc npc, float y, string speaker = null)
+    private void ConversationHeading(ForestNpc npc, float y, bool hasLife, bool hasFestival, string speaker = null)
     {
         ui.Text(48, y, 575, 30, string.IsNullOrEmpty(speaker)?npc.displayName:speaker, ui.Label(22, ui.Gold));
-        ui.Round(new Rect(734, y, 178, 30), ui.Neutral);
-        if(ui.game.quests!=null&&ui.Button(636,y,96,30,"생활 과제",true,lifeTab)){lifeTab=true;questTab=false;}
-        if (ui.Button(738, y, 80, 30, "대화", true, !questTab&&!lifeTab)){questTab = false;lifeTab=false;}
-        if (ui.Button(824, y, 84, 30, "축제", true, questTab)){questTab = true;lifeTab=false;}
+        if (!hasLife && !hasFestival) return;
+        float x = 912 - (1 + (hasLife ? 1 : 0) + (hasFestival ? 1 : 0)) * 98;
+        if (ui.Button(x, y, 92, 30, "대화", true, !questTab && !lifeTab)) { questTab = false; lifeTab = false; }
+        x += 98;
+        if (hasLife)
+        {
+            if (ui.Button(x, y, 92, 30, "생활 과제", true, lifeTab)) { lifeTab = true; questTab = false; }
+            x += 98;
+        }
+        if (hasFestival && ui.Button(x, y, 92, 30, "축제 과제", true, questTab)) { questTab = true; lifeTab = false; }
     }
     private void DialogueScreen()
     {
         var game = ui.game; var npc = game.ActiveNpc;
         if (npc == null) return;
-        if(lifeTab){LifeTasks(npc);return;}
-        if (questTab) { QuestScreen(npc); return; }
+        var progress = game.quests;
+        var tasks = progress == null ? System.Array.Empty<string>() :
+            ForestQuestProgress.Ids.Where(id => progress.AvailableTo(id, npc)).ToArray();
+        bool hasLife = tasks.Length > 0;
+        bool hasFestival = game.story?.Current?.resident == npc;
+        if (!hasLife) lifeTab = false;
+        if (!hasFestival) questTab = false;
+        if (lifeTab) { LifeTasks(npc, tasks, hasFestival); return; }
+        if (questTab) { QuestScreen(npc, hasLife); return; }
         string[] lines=game.DialogueLines;
         int count=lines!=null?lines.Length:0,line=Mathf.Clamp(game.DialogueLine,0,Mathf.Max(0,count-1));
         string speaker;string content=ForestDialogueReader.Content(count>0?lines[line]:"숲에서 잠시 쉬어 가세요.",out speaker);
         ui.Card(new Rect(24,DialogueTop,912,524-DialogueTop));
-        ConversationHeading(npc,DialogueTop+12,speaker=="플레이어"?"나":speaker);
+        ConversationHeading(npc, DialogueTop + 12, hasLife, hasFestival, speaker == "플레이어" ? "나" : speaker);
         ui.ReadDialogue("npc:"+npc.GetInstanceID()+":"+line+":"+game.DiscussingRecord,content,new Rect(48,DialogueTop+53,864,64));
         bool next=ui.reader.NextKey();
         if(ui.Button(48,476,76,34,"이전",line>0))game.PreviousDialogue();
         ui.Text(134,476,82,34,(line+1)+" / "+Mathf.Max(1,count),ui.Label(12,ui.Muted));
         var merchant=npc.GetComponent<ForestMerchant>();
-        if(ui.Button(226,476,168,34,merchant!=null?"판매·상환":"생활 과제"))
-        {if(merchant!=null){game.Resume();game.OpenShop();}else{lifeTab=true;questTab=false;}}
+        if (merchant != null && ui.Button(226, 476, 168, 34, "상점 · 구매/판매"))
+            game.OpenShopFromDialogue();
         if(game.expedition!=null&&game.expedition.EndingBSeen&&!game.DiscussingRecord&&ForestVillageStory.RecordDiscussion(npc,game).Length>0&&ui.Button(406,476,218,34,"마지막 기록 이야기"))game.DiscussRecord();
         if(ui.Button(634,476,150,34,!ui.reader.Complete?"모두 보기":line+1<count?"다음 →":"대화 마침",true,true))next=true;
         if(next&&ui.reader.Advance()){if(line+1<count)game.NextDialogue();else game.Resume();}
         if(ui.Button(794,476,118,34,"닫기 · Esc"))game.Resume();
     }
     public const float DialogueTop = 352;
-    private void LifeTasks(ForestNpc npc)
+    internal const float LifeTasksTop = 258;
+    internal bool ShowingLifeTasks => lifeTab;
+    private void LifeTasks(ForestNpc npc, string[] ids, bool hasFestival)
     {
-        var progress=ui.game.quests;ui.Card(new Rect(24,DialogueTop,912,524-DialogueTop));ConversationHeading(npc,DialogueTop+12);
-        var ids=ForestQuestProgress.Ids.Where(id=>!progress.Hidden(id)&&ForestVillageStory.AssignedTo(id,npc)).ToArray();
-        const float row=52;
-        taskScroll=GUI.BeginScrollView(new Rect(48,DialogueTop+50,864,512-(DialogueTop+50)),taskScroll,new Rect(0,0,840,ids.Length*row));
+        const float top = LifeTasksTop;
+        const float row = 78;
+        var progress = ui.game.quests;
+        ui.Card(new Rect(24, top, 912, 524 - top));
+        ConversationHeading(npc, top + 12, true, hasFestival);
+        var rows = new Rect(48, top + 53, 864, 157);
+        ui.Round(rows, ui.Ink);
+        taskScroll = GUI.BeginScrollView(rows, taskScroll, new Rect(0, 0, 840, Mathf.Max(rows.height, ids.Length * row)));
         for(int i=0;i<ids.Length;i++)
         {
             string id=ids[i];var task=progress.Get(id);float y=i*row;
-            ui.Text(0,y,550,24,ForestQuestProgress.Titles[System.Array.IndexOf(ForestQuestProgress.Ids,id)]+(task.completed?" · 완료":task.accepted?" · 진행 중":""),ui.Label(16,ui.White));
-            ui.Text(0,y+24,560,22,progress.Hint(id),ui.Label(11,ui.Muted));
-            if(ui.Button(580,y+8,150,32,task.completed?"완료":!task.accepted?"수락":"완료 확인",!task.completed&&(!task.accepted||progress.CanComplete(id)),true))progress.Act(id);
-            if(task.accepted&&!task.completed&&ui.Button(740,y+8,70,32,"거절"))progress.Cancel(id);
+            bool daily = ForestQuestProgress.IsDaily(id);
+            string title = ForestQuestProgress.Titles[System.Array.IndexOf(ForestQuestProgress.Ids, id)];
+            ui.Text(12, y + 4, 548, 24, title + (task.accepted ? " · 진행 중" : ""), ui.Label(18, ui.White));
+            ui.Text(12, y + 29, 548, 19, progress.Description(id), ui.Label(12, ui.White));
+            ui.Text(12, y + 50, 372, 20, "목표 · " + progress.Hint(id), ui.Label(12, ui.Muted));
+            ui.Text(396, y + 50, 174, 20, "보상 · " + progress.Reward(id), ui.Label(12, ui.Gold));
+            string action = !task.accepted ? "수락" : daily ? "물건 전달" : "완료 확인";
+            if (ui.Button(580, y + 22, 145, 34, action,
+                !task.accepted || progress.CanComplete(id), true)) progress.Act(id);
+            if (task.accepted && ui.Button(735, y + 22, 83, 34, "포기")) progress.Cancel(id);
+            ui.Panel(new Rect(12, y + row - 1, 806, 1), ui.Edge);
         }
         GUI.EndScrollView();
+        if (ui.Button(794, 476, 118, 34, "닫기 · Esc")) ui.game.Resume();
     }
-    private void QuestScreen(ForestNpc npc)
+    private void QuestScreen(ForestNpc npc, bool hasLife)
     {
         var story = ui.game.story;
         var chapter = story != null ? story.Current : null;
-        ui.Card(new Rect(24, DialogueTop, 912, 524 - DialogueTop)); ConversationHeading(npc, DialogueTop + 12);
+        ui.Card(new Rect(24, DialogueTop, 912, 524 - DialogueTop)); ConversationHeading(npc, DialogueTop + 12, hasLife, true);
         bool current = chapter != null && chapter.resident == npc;
         ui.Text(48, DialogueTop + 46, 520, 28, current ? chapter.title : story != null && story.Complete ? "봄 축제 준비 완료" : "주민의 부탁", ui.Label(20, ui.White));
         ui.Text(48, DialogueTop + 76, 864, 44, story != null ? story.Dialogue(npc) : "오늘은 새로운 부탁이 없어요.", ui.Label(14, ui.Muted));

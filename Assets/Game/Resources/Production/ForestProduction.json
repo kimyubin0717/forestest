@@ -1,0 +1,230 @@
+{
+  "axeLogs": 2,
+  "groundCapacity": 240,
+  "farmCapacity": 480,
+  "collectionRange": 3.2,
+  "sawReach": 1.75,
+  "droneSpeed": 8.5,
+  "droneBattery": 64,
+  "chargeTime": 5,
+  "droneWater": 12,
+  "products": [
+    {
+      "name": "전기톱",
+      "levels": [
+        {
+          "name": "마을 전기톱",
+          "effect": "거대 나무에 닿은 채 좌클릭 유지",
+          "price": 14500,
+          "rate": 2,
+          "capacity": 0,
+          "reach": 0
+        },
+        {
+          "name": "강화 전기톱",
+          "effect": "통나무 2 → 5개/초",
+          "price": 39500,
+          "rate": 5,
+          "capacity": 0,
+          "reach": 0
+        },
+        {
+          "name": "고성능 전기톱",
+          "effect": "통나무 5 → 10개/초",
+          "price": 96000,
+          "rate": 10,
+          "capacity": 0,
+          "reach": 0
+        }
+      ]
+    },
+    {
+      "name": "물뿌리개",
+      "levels": [
+        {
+          "name": "대형 물뿌리개",
+          "effect": "한 번에 가까운 빈 밭 최대 3칸 물주기",
+          "price": 3500,
+          "rate": 3,
+          "capacity": 20,
+          "reach": 16
+        },
+        {
+          "name": "강화 물뿌리개",
+          "effect": "한 번에 가까운 빈 밭 최대 5칸 물주기",
+          "price": 11500,
+          "rate": 5,
+          "capacity": 30,
+          "reach": 33
+        },
+        {
+          "name": "거대 물뿌리개",
+          "effect": "한 번에 가까운 빈 밭 최대 7칸 물주기",
+          "price": 28000,
+          "rate": 7,
+          "capacity": 42,
+          "reach": 58
+        }
+      ]
+    },
+    {
+      "name": "광역 수확 도구",
+      "levels": [
+        {
+          "name": "수확용 괭이 날",
+          "effect": "괭이 한 번에 가까운 익은 작물 최대 3칸 수확",
+          "price": 4600,
+          "rate": 3,
+          "capacity": 0,
+          "reach": 16
+        },
+        {
+          "name": "넓은 수확용 괭이 날",
+          "effect": "괭이 한 번에 가까운 익은 작물 최대 5칸 수확",
+          "price": 13500,
+          "rate": 5,
+          "capacity": 0,
+          "reach": 33
+        }
+      ]
+    },
+    {
+      "name": "자동 수집",
+      "levels": [
+        {
+          "name": "통나무 수집기",
+          "effect": "바닥의 통나무를 수집통으로 옮김",
+          "price": 11000,
+          "rate": 6,
+          "capacity": 80,
+          "reach": 0
+        }
+      ]
+    },
+    {
+      "name": "운반",
+      "levels": [
+        {
+          "name": "운반 수레",
+          "effect": "수집통에서 저장고로 자동 운반",
+          "price": 18500,
+          "rate": 18,
+          "capacity": 0,
+          "reach": 0
+        }
+      ]
+    },
+    {
+      "name": "저장",
+      "levels": [
+        {
+          "name": "통나무 저장고",
+          "effect": "80개 수집통에 저장고 480개 추가",
+          "price": 12000,
+          "rate": 0,
+          "capacity": 480,
+          "reach": 0
+        }
+      ]
+    },
+    {
+      "name": "자동 벌목",
+      "levels": [
+        {
+          "name": "자동 벌목기",
+          "effect": "저장 공간이 있으면 통나무 15개/초",
+          "price": 145000,
+          "rate": 15,
+          "capacity": 0,
+          "reach": 0
+        }
+      ]
+    },
+    {
+      "name": "벌목 출하",
+      "levels": [
+        {
+          "name": "목재 출하 바구니",
+          "effect": "들어온 목재를 바로 판매 · 당일 시세",
+          "price": 19500,
+          "rate": 42,
+          "capacity": 0,
+          "reach": 0
+        }
+      ]
+    },
+    {
+      "name": "농업 드론",
+      "levels": [
+        {
+          "name": "물방울 드론",
+          "effect": "충전대에서 이륙 · 수확한 빈 밭에 급수",
+          "price": 12500,
+          "rate": 1,
+          "capacity": 0,
+          "reach": 0
+        },
+        {
+          "name": "수확 드론",
+          "effect": "급수 및 수확 · 저장고로 운반",
+          "price": 27500,
+          "rate": 2,
+          "capacity": 0,
+          "reach": 0
+        },
+        {
+          "name": "강화 수확 드론",
+          "effect": "더 빠른 비행 · 급수 및 수확",
+          "price": 49000,
+          "rate": 3,
+          "capacity": 0,
+          "reach": 0
+        }
+      ]
+    },
+    {
+      "name": "드론 추가",
+      "levels": [
+        {
+          "name": "두 번째 드론",
+          "effect": "예약한 밭을 나눠 작업",
+          "price": 33000,
+          "rate": 2,
+          "capacity": 0,
+          "reach": 0
+        },
+        {
+          "name": "세 번째 드론",
+          "effect": "세 구역을 나눠 작업",
+          "price": 49000,
+          "rate": 3,
+          "capacity": 0,
+          "reach": 0
+        }
+      ]
+    },
+    {
+      "name": "농장 출하",
+      "levels": [
+        {
+          "name": "농산물 출하 바구니",
+          "effect": "가방이나 드론에서 받은 작물을 바로 판매",
+          "price": 9800,
+          "rate": 72,
+          "capacity": 0,
+          "reach": 0
+        }
+      ]
+    }
+  ],
+  "oreSaleMultipliers": [
+    1,
+    1.5,
+    1.8,
+    2.9,
+    3.8,
+    5.5,
+    9
+  ],
+  "woodPriceMultiplier": 3.6
+}

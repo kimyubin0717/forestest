@@ -58,9 +58,17 @@ public sealed class ForestFirstPersonTool : MonoBehaviour
     public Vector3 holdPosition = new Vector3(0f, -.29f, .68f);
     public Vector3 groundToolHoldPosition = new Vector3(0.02f, -0.67f, 1.3f);
     public Vector2 handTravel = new Vector2(0.28f, 0.22f);
-    // Arms and tool keep one screen pose at every pitch (user request 2026-11-23); looking down used to drop
-    // them toward groundToolHoldPosition. Ground is now reached along the tip ray (ForestToolContactLimiter).
-    public Vector3 HoldPosition => holdPosition;
+    // Keep short-handled tools below and beside the centre of the view at every pitch.
+    public Vector3 HoldPosition
+    {
+        get
+        {
+            int slot = game != null ? game.SelectedSlot : 0;
+            return slot < ForestPlayerInventory.WateringCan && !ForestPlayerInventory.IsPoweredTool(slot)
+                ? holdPosition + new Vector3(.10f, -.025f, .055f)
+                : holdPosition;
+        }
+    }
     public bool OwnsAxe => interaction != null && interaction.OwnsAxe;
     public bool Equipped { get; private set; }
     public Vector2 ToolAngles => presentation != null ? presentation.ToolAngles : Vector2.zero;

@@ -15,8 +15,7 @@ public static class ForestVoxelMining
         if(targets.Count>0){foreach(var ore in targets)for(int i=0;i<3;i++)worked|=ore.world.HitOre(ore.id,5);}
         else foreach(var world in worlds)
         {
-            bool dug=world.Dig(point,DigRadius(5),5);worked|=dug;
-            if(dug)world.GetComponent<ForestContinuousMine>()?.TryRevealSecretRoom(point,DigRadius(5));
+            worked |= world.Dig(point, DigRadius(5), 5);
         }
         if(worked)ForestWorkEffects.Play(targets.Count>0?ForestWorkEffects.Effect.Ore:ForestWorkEffects.Effect.Soil,point,Vector3.up,1.6f);
         return worked;
@@ -25,6 +24,15 @@ public static class ForestVoxelMining
     public static float DigRadius(int tier)=>tier==1?.65f:tier==2?.85f:tier==3?1f:tier==4?2f:4f;
     private static readonly Dictionary<int,float> NextHit=new Dictionary<int,float>();
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]private static void Reset(){NextHit.Clear();}
+    public static void HintDigElsewhere(ForestGameSession game)
+    {
+        if (game == null || !game.CanControl || game.player == null) return;
+        Vector3 feet = game.player.transform.position;
+        if (game.expedition?.mine?.Contains(feet) == true ||
+            System.Array.Exists(ForestVoxelWorld.For(game), world => world.Contains(feet)))
+            game.Notify("여기는 팔 수 없는 것 같다. 다른 곳을 파보자.");
+    }
+
     public static bool TryHit(ForestGameSession game,Collider collider,Vector3 point)
     {
         var ore=collider.GetComponentInParent<ForestVoxelOre>();var chunk=collider.GetComponentInParent<ForestVoxelChunk>();

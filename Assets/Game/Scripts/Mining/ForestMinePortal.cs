@@ -37,6 +37,9 @@ public sealed class ForestMinePortal : MonoBehaviour
         {game.Notify("이동 지점이 막혀 있습니다. 주변 공간을 비워 주세요");return false;}
         if(vehicle!=null){var state=vehicle.Capture();state.position=position;state.rotation=destination.rotation;vehicle.Restore(state);game.player.transform.position=vehicle.seat.position;}
         else game.player.ResetPosition(position,destination.rotation);
-        game.tool.contactLimiter?.ResetContact();game.Notify(returning?"기존 광산 입구로 돌아왔습니다":"자유 채굴 구역 · Home으로 안전 귀환");return true;
+        if (!returning) world.LoadAll();
+        game.tool.contactLimiter?.ResetContact();
+        ForestSounds.Play(ForestSoundId.PortalTravel, pitchJitter: 0f);
+        game.Notify(returning?"기존 광산 입구로 돌아왔습니다":"자유 채굴 구역 · Home으로 안전 귀환");return true;
     }
 }

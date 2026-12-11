@@ -107,6 +107,8 @@ public sealed class ForestMineSections : MonoBehaviour
         if (s.cleared) yield break;
         s.cleared = true; s.share = 1;
         var f = terrain.Field; int cs = terrain.chunkSize; var origin = terrain.transform.position;
+        while (terrain.Field == f && terrain.PendingGeometryCount != 0) yield return null;
+        if (terrain.Field != f) yield break;
         var order = new List<int>(s.keys); order.Sort((a, b) => f.Point(b).y.CompareTo(f.Point(a).y));   // top layer first
         var queue = new HashSet<Vector3Int>(); int lastY = int.MinValue; var rng = new System.Random(s.keys[0]);
         if (show && !ForestSounds.Play(ForestSoundId.MineSectionClear)) ForestAudioSettings.PlayEffect(Speaker(), Chime(), .5f);
@@ -118,7 +120,9 @@ public sealed class ForestMineSections : MonoBehaviour
                 Rebuild(queue);
                 var dust = new Vector3(Mathf.Lerp(s.bounds.min.x, s.bounds.max.x, (float)rng.NextDouble()), origin.y + lastY * f.Spacing, Mathf.Lerp(s.bounds.min.z, s.bounds.max.z, (float)rng.NextDouble()));
                 ForestWorkEffects.Play(ForestWorkEffects.Effect.Soil, dust, Vector3.up, 2f);
-                yield return null;
+                do { yield return null; }
+                while (terrain.Field == f && terrain.PendingGeometryCount != 0);
+                if (terrain.Field != f || terrain.Excavated || terrain.HoldStreaming) yield break;
             }
             lastY = p.y;
             float target = mine.ExcavatedDensity(p);
@@ -129,7 +133,7 @@ public sealed class ForestMineSections : MonoBehaviour
             for (int cz = a.z; cz <= b.z; cz++) for (int cy = a.y; cy <= b.y; cy++) for (int cx = a.x; cx <= b.x; cx++) queue.Add(new Vector3Int(cx, cy, cz));
         }
         Rebuild(queue); Physics.SyncTransforms();
-        if (show) mine.mine.game?.Notify("구역 " + s.label + " 정리 완료 · 통로가 밝아졌습니다");
+        if (show) mine.mine.game?.NotifyImportant("구역 " + s.label + " 정리 완료 · 통로가 밝아졌습니다");
         StartCoroutine(Light(s, show));
     }
     private void Rebuild(HashSet<Vector3Int> queue)

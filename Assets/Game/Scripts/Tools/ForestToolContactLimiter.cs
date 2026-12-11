@@ -51,6 +51,7 @@ public sealed class ForestToolContactLimiter : MonoBehaviour
             var other=nearby[i];if(other==null||other.transform.IsChildOf(transform))continue;
             foreach(var shape in shapes)
             {
+                if (shape == null || !shape.enabled || !shape.gameObject.activeInHierarchy) continue;
                 Vector3 push;float distance;
                 if(Physics.ComputePenetration(shape,shape.transform.position,shape.transform.rotation,
                     other,other.transform.position,other.transform.rotation,out push,out distance)&&distance>depth)
@@ -69,6 +70,14 @@ public sealed class ForestToolContactLimiter : MonoBehaviour
         float targetPitch = Mathf.Clamp(pitch - degrees.y, -view.pitchLimit, view.pitchLimit);
         int steps = Mathf.Clamp(Mathf.CeilToInt(Mathf.Max(Mathf.Abs(degrees.x), Mathf.Abs(targetPitch - pitch)) / angleStep), 1, 96);
         float accepted = 0f;
+        PoseLook(view, yaw, pitch, targetPitch, degrees.x, 0f);
+        if (Penetration(out _, out _, out _))
+        {
+            // Up close the grip is already retracted. Allow looking away from the obstacle.
+            PoseLook(view, yaw, pitch, targetPitch, degrees.x, 1f);
+            Resolve(tool.toolPivot.position, tool.toolPivot.rotation);
+            return;
+        }
         // Sweep the camera itself so the arms and tool never leave their screen pose.
         for (int i = 1; i <= steps; i++)
         {
@@ -109,21 +118,86 @@ public sealed class ForestToolContactLimiter : MonoBehaviour
         tool.MountHeldTool();
     }
 
-    public void Resolve(Vector3 desiredPosition,Quaternion desiredRotation)
+    public void Resolve(Vector3 desiredPosition, Quaternion desiredRotation)
     {
-        if(tool.heldTool==null)return;
-        if(model!=tool.heldTool){Bind();ready=false;}
-        AcceptedFraction=1f;
-        // View prediction, gesture handling and LateUpdate all resolve in one frame.
-        // Keep the first contact available to the stroke even after the camera is clamped.
-        if (contactFrame != Time.frameCount) { Blocked=false;ContactCollider=null;contactFrame=Time.frameCount; }
-        // The arms and tool stay in their screen pose (user request 2026-11-23): never push the pose out of
-        // the ground, only report the contact so the stroke digs. Pushing made the arms jump to the floor.
-        acceptedPosition=desiredPosition;acceptedRotation=desiredRotation;ready=true;
-        Pose(desiredPosition,desiredRotation);
-        Vector3 push;float depth;Collider obstacle;
-        if(Penetration(out push,out depth,out obstacle))Record(obstacle,push);
-        else if(!Blocked)AimContact();
+        if (tool.heldTool == null) return;
+        if (model != tool.heldTool) { Bind(); ready = false; }
+        AcceptedFraction = 1f;
+        // Keep the first contact in this frame available to the gesture that triggered it.
+        if (contactFrame != Time.frameCount) { Blocked = false; ContactCollider = null; contactFrame = Time.frameCount; }
+        Pose(desiredPosition, desiredRotation);
+
+        if (Penetration(out Vector3 push, out float depth, out Collider obstacle))
+        {
+            if (!Blocked) Record(obstacle, push);
+            var camera = tool.viewCamera.transform;
+            if (!Retract(desiredPosition, desiredRotation, -camera.forward) &&
+                !Retract(desiredPosition, desiredRotation, push))
+            {
+                // A pose can start inside geometry when a door closes or a tool is first equipped.
+                Vector3 clear = desiredPosition + push * (depth + separation);
+                Pose(clear, desiredRotation);
+                for (int i = 0; i < 4 && Penetration(out push, out depth, out _); i++)
+                {
+                    clear += push * (depth + separation);
+                    Pose(clear, desiredRotation);
+                }
+            }
+        }
+        else if (ready)
+        {
+            // Walking across a thin obstacle can leave clear end poses on either side.
+            Vector3 travel = desiredPosition - acceptedPosition;
+            if (travel.sqrMagnitude > movementStep * movementStep && travel.sqrMagnitude < .16f &&
+                Quaternion.Angle(acceptedRotation, desiredRotation) < angleStep * 2f)
+            {
+                int steps = Mathf.CeilToInt(travel.magnitude / movementStep);
+                Vector3 lastClear = acceptedPosition;
+                for (int i = 1; i <= steps; i++)
+                {
+                    Vector3 next = acceptedPosition + travel * (i / (float)steps);
+                    Pose(next, desiredRotation);
+                    if (Penetration(out push, out depth, out obstacle))
+                    {
+                        if (!Blocked) Record(obstacle, push);
+                        Pose(lastClear, desiredRotation);
+                        AcceptedFraction = (i - 1f) / steps;
+                        break;
+                    }
+                    lastClear = next;
+                }
+            }
+        }
+
+        acceptedPosition = tool.toolPivot.position;
+        acceptedRotation = desiredRotation;
+        ready = true;
+        if (!Blocked) AimContact();
+    }
+
+    // Pull the grip toward the player first. Fall back to the contact normal for side walls.
+    private bool Retract(Vector3 start, Quaternion rotation, Vector3 direction)
+    {
+        const float sample = .08f;
+        const float maximum = 1.28f;
+        float blocked = 0f;
+        for (float clear = sample; clear <= maximum + .001f; clear += sample)
+        {
+            Pose(start + direction * clear, rotation);
+            if (Penetration(out _, out _, out _)) { blocked = clear; continue; }
+            float nearest = clear;
+            for (int i = 0; i < 7; i++)
+            {
+                float middle = (blocked + nearest) * .5f;
+                Pose(start + direction * middle, rotation);
+                if (Penetration(out _, out _, out _)) blocked = middle;
+                else nearest = middle;
+            }
+            Pose(start + direction * Mathf.Min(clear, nearest + separation), rotation);
+            AcceptedFraction = Mathf.Clamp01(1f - nearest / maximum);
+            return true;
+        }
+        return false;
     }
     // Like ForestPoweredDrill: the work point lies on the ray from the eye through the tool tip, a little past the tip.
     private void AimContact()

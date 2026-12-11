@@ -48,8 +48,7 @@ public sealed class ForestResourcePickup : MonoBehaviour
         if(game==null||game.resources==null||amount<=0)return 0;
         int accepted=game.resources.Add(item,amount);amount-=accepted;
         if(accepted>0&&item==ForestResource.Wood)game.quests?.Record("woodcollected");
-        if(accepted>0)game.Notify(ForestResourceInventory.Name(item)+" +"+accepted+" · I 가방");
-        else if(Time.unscaledTime>nextNotice){game.Notify("가방이 가득 찼습니다 · I로 정리하세요");nextNotice=Time.unscaledTime+2;}
+        if(accepted==0&&Time.unscaledTime>nextNotice){game.Notify("가방이 가득 찼습니다 · I로 정리하세요");nextNotice=Time.unscaledTime+2;}
         if(amount==0){gameObject.SetActive(false);if(Application.isPlaying)Destroy(gameObject);else DestroyImmediate(gameObject);}
         return accepted;
     }

@@ -33,10 +33,16 @@ public sealed class ForestToolInteraction : MonoBehaviour
         }
         if (tool.game != null && tool.game.SelectedSlot == ForestPlayerInventory.WateringCan && tool.Equipped && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
         {
+            if (tool.game.production != null && tool.game.production.ToolWater()) return;
             var crop = ForestCropPlant.Focused(tool.game);
             if (crop != null) crop.InteractGrowth(tool.game);
             else tool.game.Notify("빈 밭을 가까이서 바라보고 좌클릭하세요");
             return;
+        }
+        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            var giant = ForestGiantTree.AimedWithAxe(tool, out RaycastHit treeHit);
+            if (giant != null && giant.Swing(tool, treeHit.point, treeHit.normal)) return;
         }
         FocusedPickup = null;
         if (tool.viewCamera != null && Physics.Raycast(
@@ -54,6 +60,8 @@ public sealed class ForestToolInteraction : MonoBehaviour
             if (point != null) { point.Interact(tool.game); return; }
             var door = ForestDoor.Focused(tool.game);
             if (door != null) { door.Interact(tool.game); return; }
+            var hiddenDoor = ForestTruthRoom.FocusedDoor(tool.game);
+            if (hiddenDoor != null) { hiddenDoor.Interact(); return; }
             var record = ForestRecord.Focused(tool.game);
             if (record != null) { record.Interact(); return; }
             var portal=ForestMinePortal.Focused(tool.game);if(portal!=null){portal.Interact();return;}
@@ -62,6 +70,7 @@ public sealed class ForestToolInteraction : MonoBehaviour
             var npc = ForestNpc.Focused(tool.game);
             if (npc != null) { tool.game.OpenDialogue(npc); return; }
             if(tool.game!=null&&ForestMerchant.Focused(tool.game)!=null){tool.game.OpenShop();return;}
+            if (tool.game != null && tool.game.production != null && tool.game.production.Interact(tool.viewCamera != null ? tool.viewCamera.transform : null)) return;
             var plant=ForestCropPlant.Focused(tool.game);if(plant!=null){plant.InteractGrowth(tool.game);return;}
             if (FocusedPickup != null)
             {

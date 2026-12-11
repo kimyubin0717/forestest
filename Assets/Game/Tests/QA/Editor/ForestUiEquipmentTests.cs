@@ -35,14 +35,14 @@ public class ForestUiEquipmentTests
         }
         Assert.That(meshes,Is.GreaterThan(0),"Missing tool mesh asset");
     }
-    // 2026-12-02: watering can is tool id 8, so new saves hold 9 owned IDs; 8-ID saves still restore (see Legacy test).
-    [Test]public void InitialEquipmentHasThreeSlotsAndNineSaveIds()
+    // Watering can keeps ID 8; chainsaw uses 9. Both older save lengths remain accepted.
+    [Test]public void InitialEquipmentHasThreeSlotsAndTenSaveIds()
     {
         Assert.That(inventory.GetType().GetField("EquipmentSlotCount").GetRawConstantValue(),Is.EqualTo(3));
-        Assert.That(inventory.GetType().GetField("SlotCount").GetRawConstantValue(),Is.EqualTo(9));
+        Assert.That(inventory.GetType().GetField("SlotCount").GetRawConstantValue(),Is.EqualTo(10));
         Call("GrantTool",0);Call("GrantTool",1);Call("GrantTool",2);
         Assert.That(new[]{Tool(0),Tool(1),Tool(2)},Is.EqualTo(new[]{0,1,2}));Assert.That(Tool(3),Is.EqualTo(-1));
-        Assert.That(((bool[])Call("CaptureOwned")).Length,Is.EqualTo(9));
+        Assert.That(((bool[])Call("CaptureOwned")).Length,Is.EqualTo(10));
     }
     [Test]public void DiggingUpgradesReplaceOnlyTheMiningSlot()
     {
@@ -55,7 +55,7 @@ public class ForestUiEquipmentTests
     {
         foreach(int id in new[]{0,1,6,2,3})Call("GrantTool",id);
         var owned=(bool[])Call("CaptureOwned");
-        Assert.That(Call("NextEquipmentTool",1),Is.EqualTo(1));Call("SelectSlot",1);
+        Assert.That(Call("NextEquipmentTool",1),Is.EqualTo(1));Call("AssignEquipment",1,1);
         Assert.That(Call("NextEquipmentTool",1),Is.EqualTo(6));Assert.That(Call("NextEquipmentTool",2),Is.EqualTo(2));
         Assert.That((bool[])Call("CaptureOwned"),Is.EqualTo(owned));
         Assert.That(Call("NextEquipmentTool",-1),Is.EqualTo(-1));
@@ -66,12 +66,33 @@ public class ForestUiEquipmentTests
         Assert.That(inventory.GetType().GetProperty("SelectedSlot").GetValue(inventory),Is.EqualTo(1));
         Assert.That(new[]{Tool(0),Tool(1),Tool(2)},Is.EqualTo(new[]{5,1,2}));
         Call("Restore",owned,0,true,null);Assert.That(Tool(1),Is.EqualTo(7));
-        owned[4]=false;var expected=new bool[9];Array.Copy(owned,expected,8);Assert.That((bool[])Call("CaptureOwned"),Is.EqualTo(expected));
+        owned[4]=false;var expected=new bool[10];Array.Copy(owned,expected,8);Assert.That((bool[])Call("CaptureOwned"),Is.EqualTo(expected));
     }
     [Test]public void ResetClearsUpgradesAndRestoresThreeInitialEquipmentPositions()
     {
         foreach(int id in new[]{0,1,2,5,6,7})Call("GrantTool",id);Call("ResetInventory");
         Assert.That(new[]{Tool(0),Tool(1),Tool(2)},Is.EqualTo(new[]{0,1,2}));
-        Assert.That((bool[])Call("CaptureOwned"),Is.EqualTo(new bool[9]));
+        Assert.That((bool[])Call("CaptureOwned"),Is.EqualTo(new bool[10]));
     }
+    [Test]public void RetiredHammerCannotBeEquippedAndLegacySaveIdsStayCompatible()
+    {
+        foreach(int id in new[]{0,1,2})Call("GrantTool",id);
+        Call("GrantTool",3);
+        Assert.That(Call("HasModel",3),Is.False);
+        Assert.That(Call("HasTool",3),Is.False);
+        Assert.That(Call("SelectSlot",3),Is.False);
+        Assert.That(Call("AssignEquipment",0,3),Is.False);
+        var legacy=new[]{true,true,true,true,false,false,false,false};
+        Assert.That(inventory.GetType().GetMethod("ValidEquipment").Invoke(null,new object[]{new[]{0,1,3},legacy}),Is.True,"Old hammer layouts must still be readable");
+        Call("Restore",legacy,3,true,new[]{0,1,3});
+        Assert.That(inventory.GetType().GetProperty("SelectedSlot").GetValue(inventory),Is.EqualTo(2));
+        for(int slot=0;slot<3;slot++)
+        {
+            Assert.That(Tool(slot),Is.Not.EqualTo(3));
+            Assert.That(Call("NextEquipmentTool",slot),Is.Not.EqualTo(3));
+        }
+        Assert.That(((bool[])Call("CaptureOwned")).Length,Is.EqualTo(10));
+        Assert.That(((bool[])Call("CaptureOwned"))[3],Is.True,"Reserved historical ownership bit is retained");
+    }
+
 }

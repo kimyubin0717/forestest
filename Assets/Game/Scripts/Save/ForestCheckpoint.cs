@@ -46,6 +46,7 @@ public sealed class ForestCheckpoint : MonoBehaviour
         public ForestVoxelWorld.State[] voxelWorlds;
         public ForestWallet.History economy;
         public ForestFarmProgress.State farming;
+        public ForestProduction.State production;
         public ForestQuestProgress.State quests;
     }
 
@@ -144,6 +145,7 @@ public sealed class ForestCheckpoint : MonoBehaviour
     {
         return new Data {
             storyChapterIds=game.story!=null?game.story.CaptureIds():null,worldId=WorldId,
+            production=game.production != null ? game.production.Capture() : null,
             economy=game.wallet.CaptureHistory(),farming=game.farm!=null?game.farm.Capture():null,quests=game.quests!=null?game.quests.Capture():null,
             voxelWorlds = ForestVoxelWorld.For(game).Select(w => w.Capture()).ToArray(),
             version = game.expedition != null ? 2 : 1, expedition = game.expedition != null ? game.expedition.Capture() : null,
@@ -181,11 +183,13 @@ public sealed class ForestCheckpoint : MonoBehaviour
         var savedIds = new HashSet<string>(data.work.Select(w => w.id));
         if (data.work.Any(w => !targets.ContainsKey(w.id)) || targets.Any(t => !t.Value.optionalInOlderSaves && !savedIds.Contains(t.Key)))
         { error = "월드 구성이 저장 시점과 달라 불러올 수 없습니다"; return false; }
+        // Retired hammer ownership stays readable; all active tools still require their models.
         for (int i = 0; i < data.owned.Length; i++)
-            if (data.owned[i] && !game.inventory.HasModel(i)) { error = "저장된 도구 모델이 없습니다"; return false; }
+            if (data.owned[i] && i != 3 && !game.inventory.HasModel(i)) { error = "저장된 도구 모델이 없습니다"; return false; }
         if (data.version == 2 && (game.expedition == null || !game.expedition.Valid(data.expedition))) { error = "광산/차량 저장 구성이 다릅니다"; return false; }
         if (!ForestVoxelWorld.Matches(game, data.voxelWorlds)) { error = "자유 채굴 월드 구성이 다릅니다"; return false; }
         if(data.farming!=null&&(game.farm==null||!game.farm.Matches(data.farming))){error="농장 저장 구성이 다릅니다";return false;}
+        if (data.production != null && game.production == null) { error = "생산 시설 구성이 다릅니다"; return false; }
         // Everything above is checked before touching the current run.
         game.StartGame();
         bool mineReset = false;
@@ -210,6 +214,7 @@ public sealed class ForestCheckpoint : MonoBehaviour
         game.market.Restore(data.market); game.clock.Restore(data.day, data.hour);
         if (game.story != null) game.story.Restore(data.storyStep, data.storyAccepted);
         game.farm.Restore(data.farming);game.quests.Restore(data.quests);
+        game.production?.Restore(data.production);
         if(game.expedition!=null){if(game.expedition.EndingASeen)game.quests.CompleteEnding("A105");if(game.expedition.EndingBSeen)game.quests.CompleteEnding("B206");}
         game.tool.contactLimiter?.ResetContact(); game.tool.ResetGesture();
         Physics.SyncTransforms();
@@ -238,12 +243,12 @@ public sealed class ForestCheckpoint : MonoBehaviour
     private static bool ValidPosition(Vector3 v) => Finite(v.x) && Finite(v.y) && Finite(v.z) && v.sqrMagnitude < 100000000f;
     public static bool Validate(Data d)
     {
-        return d != null && d.optionalData>=0 && d.optionalData<=31 && (d.storyChapterIds==null||(d.storyChapterIds.Length<=1000&&d.storyChapterIds.All(id=>!string.IsNullOrEmpty(id))&&d.storyChapterIds.Distinct().Count()==d.storyChapterIds.Length)) && (string.IsNullOrEmpty(d.worldId)||d.worldId=="forest-world-0"||d.worldId=="forest-world-1"||d.worldId=="forest-world-2") && ForestWallet.ValidHistory(d.economy) && ForestFarmProgress.Valid(d.farming) && ForestQuestProgress.Valid(d.quests) && (d.voxelWorlds == null || (d.voxelWorlds.Length <= 32 && d.voxelWorlds.All(ForestVoxelWorld.ValidState) && d.voxelWorlds.Select(s => s.worldId).Distinct().Count() == d.voxelWorlds.Length)) && (d.version == 1 || d.version == 2) && (d.version == 1 || ForestExpedition.ValidState(d.expedition)) && !string.IsNullOrEmpty(d.scene) && !string.IsNullOrEmpty(d.checkpointName) &&
+        return d != null && d.optionalData>=0 && d.optionalData<=31 && (d.storyChapterIds==null||(d.storyChapterIds.Length<=1000&&d.storyChapterIds.All(id=>!string.IsNullOrEmpty(id))&&d.storyChapterIds.Distinct().Count()==d.storyChapterIds.Length)) && (string.IsNullOrEmpty(d.worldId)||d.worldId=="forest-world-0"||d.worldId=="forest-world-1"||d.worldId=="forest-world-2") && ForestWallet.ValidHistory(d.economy) && ForestFarmProgress.Valid(d.farming) && ForestProduction.Valid(d.production) && ForestQuestProgress.Valid(d.quests) && (d.voxelWorlds == null || (d.voxelWorlds.Length <= 32 && d.voxelWorlds.All(ForestVoxelWorld.ValidState) && d.voxelWorlds.Select(s => s.worldId).Distinct().Count() == d.voxelWorlds.Length)) && (d.version == 1 || d.version == 2) && (d.version == 1 || ForestExpedition.ValidState(d.expedition)) && !string.IsNullOrEmpty(d.scene) && !string.IsNullOrEmpty(d.checkpointName) &&
             ValidPosition(d.position) && Finite(d.rotation.x) && Finite(d.rotation.y) && Finite(d.rotation.z) && Finite(d.rotation.w) &&
             Mathf.Abs(Quaternion.Dot(d.rotation, d.rotation) - 1f) < .01f && Finite(d.pitch) && Mathf.Abs(d.pitch) <= 80f &&
             d.storyStep >= 0 && d.money >= 0 && d.debt >= 0 && d.jobs >= 0 && d.day >= 1 && Finite(d.hour) && d.hour >= 0f && d.hour < 24f &&
             d.selectedSlot >= 0 && d.selectedSlot < ForestPlayerInventory.SlotCount &&
-            d.owned != null && (d.owned.Length == 8 || d.owned.Length == ForestPlayerInventory.SlotCount) && d.selectedSlot < d.owned.Length && ForestPlayerInventory.ValidEquipment(d.equipmentTools,d.owned) && (!d.equipped || d.owned[d.selectedSlot]) &&
+            d.owned != null && ForestPlayerInventory.ValidSavedToolCount(d.owned.Length) && d.selectedSlot < d.owned.Length && ForestPlayerInventory.ValidEquipment(d.equipmentTools,d.owned) && (!d.equipped || d.owned[d.selectedSlot]) &&
             d.bag != null && d.bag.Length == ForestResourceInventory.Capacity &&
             d.bag.All(s => s == null || ((int)s.item >= 0 && (int)s.item < ForestMarket.ItemCount && s.count >= 0 && s.count <= ForestResourceInventory.StackLimit)) &&
             d.work != null && d.work.All(w => w != null && !string.IsNullOrEmpty(w.id) && w.progress >= 0 && w.regrowDay>=0 && Finite(w.renewRemaining) && w.renewRemaining >= 0f) &&

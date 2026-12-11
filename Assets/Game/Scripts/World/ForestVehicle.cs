@@ -57,7 +57,8 @@ public sealed class ForestVehicle : MonoBehaviour
             !game.ActiveMerchant.CanTrade(game) || price < 0 || !game.wallet.TrySpend(price)) return false;
         Owned = true; ForestSounds.Play(ForestSoundId.TradeComplete);
         game.expedition?.SelectVehicle(vehicleId);
-        game.Notify(DisplayName + " 구매 · 가방 탈것칸에 등록 · X 호출/탑승");
+        string tab = kind == VehicleKind.Bicycle ? "탈것 칸" : "도구 탭";
+        game.Notify(DisplayName + " 구매 · 가방 " + tab + "에 등록 · X 호출/탑승");
         return true;
     }
     public bool TrySummon()
@@ -96,7 +97,9 @@ public sealed class ForestVehicle : MonoBehaviour
         riderHands = rig != null && rig.firstPersonAnimator != null ? rig.firstPersonAnimator.GetComponentsInChildren<Renderer>() : new Renderer[0];
         handsVisible = riderHands.Select(r => r.enabled).ToArray();
         foreach (var hand in riderHands) hand.enabled = false;
-        FollowRider(); return true;
+        FollowRider();
+        if (controlled) ForestSounds.Play(ForestSoundId.VehicleMount);
+        return true;
     }
     public bool TryDismount()
     {
@@ -112,6 +115,7 @@ public sealed class ForestVehicle : MonoBehaviour
                 .Any(c => !c.transform.IsChildOf(game.player.transform))) continue;
             ReleaseRider(true);
             game.player.ResetPosition(candidate, game.player.transform.rotation);
+            ForestSounds.Play(ForestSoundId.VehicleDismount);
             return true;
         }
         game.Notify("하차 공간이 막혀 있습니다. 조금 이동한 뒤 E를 누르세요."); return false;
@@ -217,6 +221,7 @@ public sealed class ForestVehicle : MonoBehaviour
         foreach (var cell in hits.Select(c => c.GetComponentInParent<ForestDigCell>()).Where(c => c != null).Distinct())
             hit |= cell.TryWork(5, 3);
         hit |= ForestVoxelMining.WorkBucket(game, hits, bucket.position);
+        if (!hit && hits.Any(Other)) ForestVoxelMining.HintDigElsewhere(game);
         if (bucketPivot != null) bucketPivot.localRotation = Quaternion.Euler(hit ? 18 : 0, 0, 0);
         return hit;
     }

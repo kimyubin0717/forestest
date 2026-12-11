@@ -20,6 +20,7 @@ public sealed class ForestWorldClock : MonoBehaviour
     private Color originalAmbient, originalFog, originalSunColor, originalSky, originalEquator, originalGround;
     private Material originalSkybox, runtimeSkybox;
     private float skyExposure;
+    private bool skyUsesDaylight;
     private AmbientMode originalMode;
     private Quaternion originalRotation;
     private float originalSunIntensity;
@@ -55,7 +56,12 @@ public sealed class ForestWorldClock : MonoBehaviour
         originalSky = RenderSettings.ambientSkyColor; originalEquator = RenderSettings.ambientEquatorColor; originalGround = RenderSettings.ambientGroundColor;
         originalSkybox = RenderSettings.skybox;
         if (Application.isPlaying && originalSkybox != null && originalSkybox.HasProperty("_Exposure"))
-        { runtimeSkybox = new Material(originalSkybox); skyExposure = originalSkybox.GetFloat("_Exposure"); RenderSettings.skybox = runtimeSkybox; }
+        {
+            runtimeSkybox = new Material(originalSkybox);
+            skyExposure = originalSkybox.GetFloat("_Exposure");
+            skyUsesDaylight = runtimeSkybox.HasProperty("_Daylight");
+            RenderSettings.skybox = runtimeSkybox;
+        }
         if (sun != null)
         {
             originalRotation = sun.transform.rotation; originalSunColor = sun.color;
@@ -65,25 +71,39 @@ public sealed class ForestWorldClock : MonoBehaviour
     public void ApplyLighting()
     {
         CaptureLighting();
-        float elevation = Mathf.Max(0f, Mathf.Sin((Hour - 6f) / 24f * Mathf.PI * 2f));
+        float solarAngle = (Hour - 6f) * (Mathf.PI / 12f);
+        float orbit = Mathf.Sin(solarAngle);
+        float elevation = Mathf.Max(0f, orbit);
         float golden = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.15f, .8f, elevation));
-        float daylight = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(Mathf.Sin((Hour - 6f) / 24f * Mathf.PI * 2f) * 3f));
+        float daylight = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(orbit * 3f));
+        // Tilt the orbit so daylight still casts readable shadows around noon.
+        var towardSun = Quaternion.Euler(0f, -30f, 0f) *
+            new Vector3(-Mathf.Cos(solarAngle), orbit * .81f, -orbit * .5864f);
         if (sun != null)
         {
-            sun.transform.rotation = Quaternion.Euler((Hour - 6f) * 15f, -30f, 0f);
+            sun.transform.rotation = Quaternion.LookRotation(-towardSun, Vector3.up);
             sun.intensity = originalSunIntensity * daylight;
-            sun.color = Color.Lerp(new Color(1f, .96f, .88f), new Color(1f, .83f, .63f), golden);
+            sun.color = Color.Lerp(new Color(1f, .943f, .81f), new Color(1f, .83f, .65f), golden);
         }
-        if (runtimeSkybox != null) runtimeSkybox.SetFloat("_Exposure", skyExposure * Mathf.Lerp(.08f, 1f, daylight));
+        if (runtimeSkybox != null)
+        {
+            if (skyUsesDaylight)
+            {
+                runtimeSkybox.SetFloat("_Daylight", daylight);
+                runtimeSkybox.SetFloat("_WarmHorizon", golden);
+                runtimeSkybox.SetVector("_SunDirection", towardSun);
+            }
+            else runtimeSkybox.SetFloat("_Exposure", skyExposure * Mathf.Lerp(.08f, 1f, daylight));
+        }
         if (moon != null) moon.intensity = .3f * (1f - daylight);
         // Cooler sky fill and restrained ground bounce preserve a clear warm-sun / cool-shadow separation.
-        Shader.SetGlobalFloat("_ForestSunShaftStrength", daylight * Mathf.Lerp(.3f, 1f, golden));
+        Shader.SetGlobalFloat("_ForestSunShaftStrength", daylight * Mathf.Lerp(.47f, 1f, golden));
         RenderSettings.ambientMode = AmbientMode.Trilight;
-        RenderSettings.ambientSkyColor = Color.Lerp(new Color(.10f, .14f, .26f), new Color(.78f, .85f, .94f), daylight);
-        RenderSettings.ambientEquatorColor = Color.Lerp(new Color(.08f, .10f, .18f), new Color(.63f, .64f, .61f), daylight);
-        RenderSettings.ambientGroundColor = Color.Lerp(new Color(.05f, .06f, .10f), new Color(.42f, .38f, .30f), daylight);
-        // 낮 안개색 = 하늘 지평선색(화면 측정 189,228,242). 멀리 안개에 묻힌 원경 잔디가 하늘과 이어져 외곽 끝(회색 띠)이 보이지 않게 한다.
-        RenderSettings.fogColor = Color.Lerp(new Color(.025f, .045f, .10f), Color.Lerp(new Color(.74f, .89f, .95f), new Color(.77f, .76f, .69f), golden), daylight);
+        RenderSettings.ambientSkyColor = Color.Lerp(new Color(.10f, .14f, .26f), new Color(.68f, .78f, .92f), daylight);
+        RenderSettings.ambientEquatorColor = Color.Lerp(new Color(.08f, .10f, .18f), new Color(.55f, .60f, .65f), daylight);
+        RenderSettings.ambientGroundColor = Color.Lerp(new Color(.05f, .06f, .10f), new Color(.40f, .35f, .27f), daylight);
+        // Match the sky shader horizon to keep distant terrain and sky joined.
+        RenderSettings.fogColor = Color.Lerp(new Color(.025f, .045f, .10f), Color.Lerp(new Color(.73f, .88f, .94f), new Color(.78f, .80f, .80f), golden), daylight);
         if (seasons != null) seasons.Apply();
     }
     private void OnDestroy()

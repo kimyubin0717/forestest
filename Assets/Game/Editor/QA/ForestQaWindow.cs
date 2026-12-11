@@ -99,6 +99,12 @@ public sealed class ForestQaWindow : EditorWindow
             using (new EditorGUI.DisabledScope(game == null || game.story == null || game.story.Complete))
                 if (GUILayout.Button("현재 봄 축제 퀘스트 스킵")) message = SkipQuestForQa(game) ? "현재 단계만 넘겼습니다. 납품 아이템과 보상은 변경하지 않았습니다." : "넘길 퀘스트가 없습니다.";
             EditorGUILayout.Space();
+            EditorGUILayout.LabelField("빠른 진행", EditorStyles.boldLabel);
+            EditorGUILayout.BeginHorizontal();
+            if (GUILayout.Button("모든 퀘스트 한번에 완료")) message = CompleteAllQuestsForQa(game, out int done) ? "퀘스트 " + done + "개를 완료 처리했습니다. (봄 축제 + 생활·탐험 과제)" : "완료할 퀘스트가 없습니다.";
+            if (GUILayout.Button("돈 $1,000,000 지급")) message = GrantMoneyForQa(game, 1000000) ? "$1,000,000을 지급했습니다. 보유 $" + game.Money.ToString("N0") : "지급하지 못했습니다.";
+            EditorGUILayout.EndHorizontal();
+            EditorGUILayout.Space();
             if(game!=null&&game.quests!=null)
             {
                 taskIndex=EditorGUILayout.Popup("생활·탐험 과제",taskIndex,ForestQuestProgress.Titles);
@@ -138,6 +144,29 @@ public sealed class ForestQaWindow : EditorWindow
     {
         if (target == null || target.story == null || target.story.Complete || (!target.IsPlaying && target.State != ForestGameSession.ScreenState.Pause)) return false;
         target.story.Restore(target.story.Step + 1, false);
+        return true;
+    }
+
+    // 봄 축제 단계와 생활·탐험 과제를 모두 완료 상태로 만든다. 완료 보상 도구(물뿌리개 등)는 기존 규칙대로 이어서 지급된다.
+    internal static bool CompleteAllQuestsForQa(ForestGameSession target, out int completed)
+    {
+        completed = 0;
+        if (target == null || (!target.IsPlaying && target.State != ForestGameSession.ScreenState.Pause)) return false;
+        if (target.story != null)
+            for (int guard = 0; guard < 64 && !target.story.Complete; guard++)
+                if (SkipQuestForQa(target)) completed++; else break;
+        if (target.quests != null)
+            foreach (var id in ForestQuestProgress.Ids)
+                if (target.quests.SkipForQa(id)) completed++;
+        if (target.quests != null) target.quests.EnsureWateringReward();
+        return completed > 0;
+    }
+
+    internal static bool GrantMoneyForQa(ForestGameSession target, int amount)
+    {
+        if (target == null || target.wallet == null || amount <= 0 || (!target.IsPlaying && target.State != ForestGameSession.ScreenState.Pause)) return false;
+        long total = (long)target.wallet.Money + amount;
+        target.wallet.Restore((int)Math.Min(int.MaxValue, total), target.wallet.Debt, target.wallet.CompletedJobs);
         return true;
     }
 

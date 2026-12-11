@@ -11,7 +11,12 @@ public sealed class ForestVillageOverlay : MonoBehaviour
     private ForestNpc[] residents=new ForestNpc[0];
     private float nextRefresh;
     private Texture2D map,arrow;
-    public void ToggleMap(){if(ui!=null&&ui.game!=null&&ui.game.IsPlaying)MapOpen=!MapOpen;}
+    public void ToggleMap()
+    {
+        if (ui == null || ui.game == null || !ui.game.IsPlaying) return;
+        MapOpen = !MapOpen;
+        ForestSounds.Play(MapOpen ? ForestSoundId.BookOpen : ForestSoundId.UICancel, pitchJitter: 0f);
+    }
     private void Update()
     {
         if(ui==null||ui.game==null)return;

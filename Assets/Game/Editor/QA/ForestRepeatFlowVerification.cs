@@ -157,23 +157,29 @@ public static class ForestRepeatFlowVerification
             typeof(ForestQuestProgress).GetMethod("Update",Flags).Invoke(g.quests,null);Check(g.quests.CanComplete("Q001"),"leader ledger equip lead to first quest report");Task("Q001");Task("Q002");
             var tree=g.trees.First(t=>t!=null&&t.GetComponent<ForestTreeWork>()!=null&&t.GetComponent<ForestResourceYield>()!=null);Work(tree,0);
             Shop();int wood=g.resources.Count(ForestResource.Wood),cash=g.Money,price=g.shop.SalePrice(ForestResource.Wood);Check(wood>0&&g.shop.Sell(ForestResource.Wood,int.MaxValue)==wood*price,"sale follows actual work and collection");Check(g.shop.Sell(ForestResource.Wood,1)==0&&g.Money==cash+wood*price,"empty repeated sale does not mint money");
-            Check(g.farm.BuySeed(ForestResource.Carrot),"first sale buys a seed");g.Resume();Check(g.quests.CanComplete("Q002"),"wood work collection sale complete Q002");Task("Q002");Task("Q003");
-            var crop=g.farm.Plants.First(p=>p.item==ForestResource.Carrot);Work(crop.Work,2);
-            Move(crop.transform.position+Vector3.right*1.5f,Quaternion.identity);g.SelectSlot(2);g.view.CaptureCursor();
-            Check(crop.InteractGrowth(g)&&crop.InteractGrowth(g)&&crop.InteractGrowth(g),"till plant and water use real crop actions");Check(!crop.InteractGrowth(g),"same-day repeat watering rejected");
+            // 2026-12-02 농사 규칙: 씨앗 없음. 익은 작물 괭이 수확 → 빈 밭에 물뿌리개 → 30초 후 재성장 → 괭이 수확.
+            g.Resume();Check(g.quests.CanComplete("Q002"),"wood work collection sale complete Q002");Task("Q002");
+            typeof(ForestQuestProgress).GetMethod("Update",Flags).Invoke(g.quests,null);Check(g.HasTool(ForestPlayerInventory.WateringCan),"Q002 report gives the watering can");Task("Q003");
+            int season=g.clock.seasons.CurrentSeason;var crop=g.farm.Plants.First(p=>p.Mature&&p.AllowsSeason(season));Work(crop.Work,2);
+            Check(!crop.Mature,"hoe harvest empties the plot");
+            Move(crop.transform.position+Vector3.right*1.5f,Quaternion.identity);g.SelectSlot(ForestPlayerInventory.WateringCan);g.view.CaptureCursor();
+            Check(crop.InteractGrowth(g),"watering can waters the harvested plot");Check(!crop.InteractGrowth(g),"repeat watering rejected while growing");
             Check(!g.quests.Hidden("Q004"),"first watering unlocks mine task before harvest");Task("Q004");
-            for(int day=0;day<crop.growthDays;day++){g.clock.Restore(g.clock.Day+1,8);crop.AdvanceGrowth();if(!crop.Mature){g.view.CaptureCursor();Check(crop.InteractGrowth(g),"next-day crop watering");}}
-            Check(crop.Mature,"watered crop matures");Work(crop.Work,2);Check(g.quests.CanComplete("Q003"),"own planting growth and harvest complete Q003");Task("Q003");
-            Shop();Check(g.shop.Sell(ForestResource.Carrot,int.MaxValue)>0,"grown crop sale creates second income kind");g.Resume();
+            crop.AdvanceSeconds(ForestCropPlant.GrowSeconds-1);Check(!crop.Mature,"crop is not ready before 30 seconds");
+            crop.AdvanceSeconds(1.5f);Check(crop.Mature,"watered crop regrows after 30 seconds");Work(crop.Work,2);Check(g.quests.CanComplete("Q003"),"water regrow and harvest complete Q003");Task("Q003");
+            Shop();Check(g.shop.Sell(crop.item,int.MaxValue)>0,"grown crop sale creates second income kind");g.Resume();
             var spot=g.expedition.mine.route.First(point=>g.expedition.mine.entrance.position.y-point.position.y>=3.5f).position+Vector3.up*.12f;var terrain=g.expedition.mine.continuousTerrain.terrain;terrain.Carve(spot+Vector3.up*1.1f,1.3f);terrain.PrepareLanding(spot);Move(spot,Quaternion.identity);typeof(ForestQuestProgress).GetMethod("Update",Flags).Invoke(g.quests,null);
             Move(g.newGameSpawn.position,g.newGameSpawn.rotation);typeof(ForestQuestProgress).GetMethod("Update",Flags).Invoke(g.quests,null);Check(g.quests.CanComplete("Q004"),"mine depth and return complete Q004");Task("Q004");SaveLoad("early work farming mine return");
             // Seed only the later economy branch; this run does not measure time needed to earn upgrades.
             g.wallet.CreditSale(g.Debt+g.inventory.prices.Sum()+g.expedition.vehicles.Sum(v=>v.price)+1000);Shop();
-            if(cycle==2){Check(g.shop.Repay(int.MaxValue)>0&&g.Debt==0,"debt-first branch pays debt before upgrades");}
-            foreach(int slot in new[]{3,5,6,7}){int before=g.Money;Check(g.BuyTool(slot)&&g.HasTool(slot)&&g.Money==before-g.inventory.prices[slot],"purchase equips tool "+slot);Check(!g.BuyTool(slot)&&g.Money==before-g.inventory.prices[slot],"repeat purchase cannot charge again");}
+            if(cycle==2){g.Resume();VisitRecord(ledger);g.expedition.OpenLedger(ledger);Check(g.Repay(int.MaxValue)>0&&g.Debt==0,"debt-first branch pays at the ledger before upgrades");g.Resume();Shop();}
+            Check(!g.BuyTool(3)&&!g.HasTool(3),"retired hammer cannot be purchased or equipped");
+            foreach(int slot in new[]{5,6,7}){int before=g.Money;Check(g.BuyTool(slot)&&g.HasTool(slot)&&g.Money==before-g.inventory.prices[slot],"purchase equips tool "+slot);Check(!g.BuyTool(slot)&&g.Money==before-g.inventory.prices[slot],"repeat purchase cannot charge again");}
             foreach(var v in g.expedition.vehicles){if(!v.Owned){int before=g.Money;Check(v.Buy()&&v.Owned&&g.Money==before-v.price,"vehicle purchase "+v.vehicleId);Check(!v.Buy(),"vehicle repeat purchase rejected");}}
-            if(cycle!=2)Check(g.shop.Repay(int.MaxValue)>0&&g.Debt==0,"equipment-first branch can then repay");
-            Check(g.shop.Repay(int.MaxValue)==0,"fully repaid debt cannot charge twice");g.Resume();SaveLoad("purchases and repayment");
+            Check(g.Repay(int.MaxValue)==0,"shop rejects debt repayment");
+            g.Resume();VisitRecord(ledger);g.expedition.OpenLedger(ledger);
+            if(cycle!=2)Check(g.Repay(int.MaxValue)>0&&g.Debt==0,"equipment-first branch can then repay at the ledger");
+            Check(g.Repay(int.MaxValue)==0,"fully repaid debt cannot charge twice");g.Resume();SaveLoad("purchases and repayment");
             foreach(string id in new[]{"A101","A102","A103","A104"}){Task(id);Check(g.quests.CanComplete(id),"story condition satisfied: "+id);Task(id);}
             Check(!g.expedition.EndingASeen,"settlement conversation does not start A");
             DepthAndReturn(6.5f);Task("B201");Check(g.quests.CanComplete("B201"),"six-metre exploration and return");Task("B201");
@@ -184,9 +190,21 @@ public static class ForestRepeatFlowVerification
             if(cycle==3)foreach(var chapter in g.story.chapters){Talk(chapter.resident);Check(g.story.Act(chapter.resident),"festival accept");g.narrative.Finish();g.resources.Add(chapter.item,chapter.amount);Talk(chapter.resident);int step=g.story.Step;Check(g.story.Act(chapter.resident)&&g.story.Step==step+1,"festival delivery advances one chapter");Check(!g.story.Act(chapter.resident),"same delivery cannot consume twice");g.narrative.Finish();}
             if(cycle==3)foreach(string id in new[]{"S301","S302","S303"})
             {
-                Task(id);var item=id=="S301"?ForestResource.Wood:id=="S302"?ForestResource.Carrot:ForestResource.Crystal;int amount=id=="S301"?20:id=="S302"?5:3;
-                g.resources.Add(item,amount);int before=g.resources.Count(item);Check(g.quests.CanComplete(id),"optional delivery ready "+id);Task(id);Check(g.resources.Count(item)==before-amount,"optional delivery consumes exact amount "+id);
-                Talk(Npc(ForestVillageStory.Owner(id)));int remaining=g.resources.Count(item);Check(!g.quests.Act(id)&&g.resources.Count(item)==remaining,"optional repeated report cannot consume again "+id);g.Resume();
+                var resident = Npc(ForestVillageStory.Owner(id));
+                Talk(resident);
+                Check(g.quests.Act(id), "daily request accepted " + id);
+                var item = id == "S301" ? ForestResource.Wood : id == "S302" ? ForestResource.Carrot : ForestResource.Stone;
+                g.resources.Clear();
+                g.resources.Add(item, 2);
+                int moneyBefore = g.Money;
+                int reward = g.quests.DailyReward(id);
+                Check(g.quests.CanComplete(id) && g.quests.Act(id), "daily delivery " + id);
+                Check(g.resources.Count(item) == 1 && g.Money == moneyBefore + reward, "one item and displayed reward " + id);
+                SaveLoad("daily delivery " + id);
+                Talk(resident);
+                Check(!g.quests.Act(id) && g.resources.Count(item) == 1 && g.Money == moneyBefore + reward,
+                    "daily delivery cannot pay twice " + id);
+                g.Resume();
             }
             foreach(bool b in cycle==2?new[]{true,false}:new[]{false,true}){var ending=Ending(b);while(ending.MoveNext())yield return ending.Current;}
             Check(g.expedition.EndingASeen&&g.expedition.EndingBSeen,"both endings survive in one world");

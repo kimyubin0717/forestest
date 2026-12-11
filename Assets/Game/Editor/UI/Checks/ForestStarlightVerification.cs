@@ -31,7 +31,8 @@ public static class ForestStarlightVerification
             ui.inventoryPanel = Child<ForestInventoryUI>(root, "Inventory");
             Invoke(ui, "Awake");
             Check(ui.hud.ui == ui && ui.hotbar.ui == ui && ui.menu.ui == ui && ui.shop.ui == ui && ui.inventoryPanel.ui == ui, "기존 자식 UI 자동 연결", passed);
-            var expected = new[] { new Color32(185,83,131,255), new Color32(45,132,182,255), new Color32(171,91,44,255), new Color32(98,120,145,255) };
+            // 계절 강조색(ForestGameUI.Palette, 대비 4.5:1로 개정): 봄 새싹, 여름 숲, 가을 수확, 겨울 소나무
+            var expected = new[] { new Color32(78,124,52,255), new Color32(40,100,76,255), new Color32(156,88,32,255), new Color32(66,92,104,255) };
             for (int i = 0; i < 4; i++)
             {
                 SetClock(game.clock, i * 7 + 1, 0); Invoke(ui, "UpdateTheme");
@@ -67,6 +68,8 @@ public static class ForestStarlightVerification
             var npc = Child<ForestNpc>(root, "Dialogue"); npc.lines = new[] { "인사", "일상", "마지막" };
             typeof(ForestGameSession).GetMethod("SetScreen", BindingFlags.NonPublic | BindingFlags.Instance).Invoke(game, new object[] { ForestGameSession.ScreenState.Dialogue });
             typeof(ForestGameSession).GetProperty("ActiveNpc").SetValue(game, npc);
+            // OpenDialogue가 채우는 현재 대사 목록(DialogueLines)을 직접 연결
+            typeof(ForestGameSession).GetField("dialogueLines", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(game, npc.lines);
             game.NextDialogue(); Check(game.DialogueLine == 1 && game.State == ForestGameSession.ScreenState.Dialogue, "다음 대화는 두 번째 문장까지 유지", passed);
             game.NextDialogue(); Check(game.DialogueLine == 2 && game.State == ForestGameSession.ScreenState.Dialogue, "세 번째 대화도 조기 종료 없음", passed);
             return "PASS " + passed.Count + " Starlight checks: " + string.Join(", ", passed);

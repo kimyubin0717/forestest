@@ -12,7 +12,7 @@ public static class ForestRoundMineVerification
     static ForestGameSession game;static ForestWorkTree[] ores;static int stage,frames,previous=-1;
     static readonly List<string> checks=new List<string>();
     static ForestRoundMineVerification(){EditorApplication.update+=Tick;}
-    public static void Begin(){if(Application.isPlaying)throw new Exception("Edit required");stage=frames=0;previous=-1;checks.Clear();SessionState.SetBool(Key,true);EditorApplication.isPlaying=true;}
+    public static void Begin(){if(Application.isPlaying)throw new Exception("Edit required");stage=frames=0;game=null;previous=-1;checks.Clear();SessionState.SetBool(Key,true);EditorApplication.isPlaying=true;}
     static void Check(bool pass,string text){if(!pass)throw new Exception(text);checks.Add(text);}
     static void Walk(Vector3 target)
     {
@@ -66,7 +66,13 @@ public static class ForestRoundMineVerification
         {
             if(stage==0)
             {
-                if(++frames<20)return;game=UnityEngine.Object.FindFirstObjectByType<ForestGameSession>();game.player.enabled=false;game.view.enabled=false;game.tool.enabled=false;game.StartGame();game.view.CaptureCursor();
+                if(++frames<20)return;
+                // 광산 경사 입구 슬롯은 플레이 중 근처에서 생성되는 복셀 지면이 채운다.
+                // 이 점검은 한 프레임 안에서 걸으므로 먼저 전체 청크를 만들어 둔다.
+                if(game==null){game=UnityEngine.Object.FindFirstObjectByType<ForestGameSession>();game.StartGame();game.player.ResetPosition(new Vector3(0,1.14f,179),Quaternion.identity);foreach(var w in ForestVoxelWorld.For(game))w.LoadAll();frames=0;return;}
+                bool filled=true;for(float sz=185.5f;sz<=241;sz+=1.5f)for(float sx=-4.2f;sx<=4.2f;sx+=1.4f)filled&=Physics.Raycast(new Vector3(sx,4,sz),Vector3.down,out var slot,4f,~0,QueryTriggerInteraction.Ignore)&&slot.point.y>.5f;
+                if(!filled&&frames<600)return;Check(filled,"Voxel ground fills the sloped-mine entrance slot");
+                game.player.enabled=false;game.view.enabled=false;game.tool.enabled=false;game.view.CaptureCursor();
                 ores=game.trees.Where(w=>w.kind==ForestWorkTree.WorkKind.Ore).ToArray();Check(ores.Length==20&&game.trees.Length==272,"Twenty ores and 272 harvest targets connected");
                 Check(UnityEngine.Object.FindObjectsByType<ForestResidentWander>(FindObjectsSortMode.None).Length==14,"Fourteen village residents retained");
                 var original=AssetDatabase.LoadAllAssetsAtPath("Assets/Props/Veresen/BasicTools/Art/Models/pickaxe.fbx").OfType<Mesh>().First();var current=game.inventory.toolModels[1].GetComponent<MeshFilter>().sharedMesh;
@@ -77,12 +83,17 @@ public static class ForestRoundMineVerification
                 foreach(var ore in ores)
                 {
                     var target=ore.workCollider.bounds.center;var toward=ForestRoundMineSetup.Center-target;toward.y=0;toward.Normalize();target+=toward*(ore.workCollider.bounds.extents.magnitude+1.2f);target.y=1.14f;
-                    Walk(target);Walk(new Vector3(0,1.14f,179));Check(ore.workCollider.bounds.min.y>1.0f,"Ore rests on chamber floor: "+ore.name);
+                    Walk(target);Walk(new Vector3(0,1.14f,179));Check(ore.workCollider.bounds.min.y>0.95f,"Ore rests on chamber floor (floor y≈1.05, ≤10cm embed): "+ore.name);
                 }
-                foreach(var direction in new[]{Vector3.right,Vector3.left,Vector3.forward})
+                foreach(var direction in new[]{Vector3.right,Vector3.left})
                 {
                     game.player.ResetPosition(new Vector3(0,1.14f,179),Quaternion.identity);var c=game.player.GetComponent<CharacterController>();for(int i=0;i<180;i++)c.Move(direction*.15f+Vector3.down*.1f);
                     float distance=Vector2.Distance(new Vector2(game.player.transform.position.x,game.player.transform.position.z),new Vector2(0,179));Check(distance<15.5f&&distance>8,"Chamber wall blocks outward walking: "+direction);
+                }
+                // 북쪽은 추가 광석(07~20) 구간으로 z≈245까지 이어진다 → 끝 벽에서 멈춰야 한다.
+                {
+                    game.player.ResetPosition(new Vector3(0,1.14f,179),Quaternion.identity);Physics.SyncTransforms();var c=game.player.GetComponent<CharacterController>();for(int i=0;i<700;i++)c.Move(Vector3.forward*.15f+Vector3.down*.1f);
+                    float z=game.player.transform.position.z;Check(z>235&&z<246&&game.player.transform.position.y>.8f,"Extended north gallery ends at a solid wall: z="+z.ToString("F1"));
                 }
                 stage++;frames=0;return;
             }

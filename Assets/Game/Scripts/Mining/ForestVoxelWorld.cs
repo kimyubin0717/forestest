@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -30,7 +30,13 @@ public sealed class ForestVoxelWorld : MonoBehaviour
     }
     public void RebuildChunk(Vector3Int key) => Rebuild(key);
     public bool HasChunk(Vector3Int key) => chunks.ContainsKey(key);
-    public void LoadAll() { if (baseLoadDistance < 0) baseLoadDistance = GetComponent<ForestContinuousMine>() != null ? Mathf.Max(loadDistance, MainMineLoadDistance) : loadDistance; loadDistance = Mathf.Max(baseLoadDistance, 64, ((Vector3)cells * spacing).magnitude); }
+    private bool keepAllLoaded;
+    public void LoadAll()
+    {
+        keepAllLoaded = true;
+        streamBacklog = true;
+        nextStreaming = 0;
+    }
     /// <summary>Ores left hanging in open air after the auto-dig are cleared with the soil (no reward).</summary>
     /// <summary>No ore on or in the stone path (user 2026-11-26). Generation stays the same (ore IDs, saves); they are just spent.</summary>
     private void RetireOresOnPath()
@@ -112,7 +118,7 @@ public sealed class ForestVoxelWorld : MonoBehaviour
         if(initialAir==null||initialAir.Length>256||!ForestVoxelField.Finite(surfaceY)||initialAir.Any(a=>!ForestVoxelField.Finite(a.x)||!ForestVoxelField.Finite(a.y)||!ForestVoxelField.Finite(a.z)||!ForestVoxelField.Finite(a.w)||a.w<=0||a.w>32)||string.IsNullOrWhiteSpace(worldId)||worldId.Length>64||worldId.Any(c=>!char.IsLetterOrDigit(c)&&c!='-'&&c!='_')||chunkSize<4||chunkSize>16||
             transform.lossyScale!=Vector3.one||transform.rotation!=Quaternion.identity||oreTypes==null||oreTypes.Any(d=>d==null||!d.Valid)||oreTypes.Select(d=>d.oreId).Distinct().Count()!=oreTypes.Length)
             throw new ArgumentException("Invalid voxel world configuration");
-        ClearInstances();noSurface.Clear();SetExcavated(false);HoldStreaming=false;var continuous=GetComponent<ForestContinuousMine>();
+        ClearInstances();noSurface.Clear();keepAllLoaded=false;SetExcavated(false);HoldStreaming=false;var continuous=GetComponent<ForestContinuousMine>();
         Field=MainFieldKey(out float mainCeiling,out float mainFront,out Rect mainRoof)
             ?FreshMainField(mainCeiling,mainFront,mainRoof)
             :new ForestVoxelField(seed,cells,spacing,initialAir);
@@ -162,19 +168,80 @@ public sealed class ForestVoxelWorld : MonoBehaviour
         }
     }
     private readonly HashSet<Vector3Int> pendingShade=new HashSet<Vector3Int>();
+    private readonly HashSet<Vector3Int> pendingGeometry=new HashSet<Vector3Int>();
+    private readonly Dictionary<Vector3Int, (Mesh Collision, Mesh Visual)> stagedGeometry =
+        new Dictionary<Vector3Int, (Mesh Collision, Mesh Visual)>();
+    private Vector3 editFocus;
+    private Vector3 pendingBucketPoint;
+    private float pendingBucketRadius;
+    public int PendingGeometryCount => pendingGeometry.Count + stagedGeometry.Count;
+    public double LastMeshUpdateMilliseconds { get; private set; }
+    private static readonly Unity.Profiling.ProfilerMarker EditMeshMarker=new Unity.Profiling.ProfilerMarker("Forest.Mining.EditMeshes");
+    // Each mesh and its collider change together; old collision remains until that chunk is ready.
+    private void UpdateEditedMeshes()
+    {
+        LastMeshUpdateMilliseconds=0;
+        if(HoldStreaming||PendingGeometryCount+pendingShade.Count==0)return;
+        using(EditMeshMarker.Auto())
+        {
+            var timer=System.Diagnostics.Stopwatch.StartNew();bool changed=false;
+            while(pendingGeometry.Count>0&&timer.Elapsed.TotalMilliseconds<4)
+            {
+                var nearest=default(Vector3Int);float distance=float.PositiveInfinity;
+                foreach(var key in pendingGeometry)
+                {
+                    float d=(((Vector3)key+Vector3.one*.5f)*chunkSize*spacing-editFocus).sqrMagnitude;
+                    if(d<distance){nearest=key;distance=d;}
+                }
+                pendingGeometry.Remove(nearest);pendingShade.Remove(nearest);
+                if (!chunks.ContainsKey(nearest) && HasNoSurface(nearest))
+                    stagedGeometry.Add(nearest, (null, null));
+                else
+                {
+                    var meshes = BuildMeshes(nearest);
+                    if (meshes.Collision.vertexCount > 0) Physics.BakeMesh(meshes.Collision.GetEntityId(), false);
+                    stagedGeometry.Add(nearest, meshes);
+                }
+            }
+            // Adjacent chunks share faces. Publish the whole brush edit before another frame can render it.
+            if (pendingGeometry.Count == 0 && stagedGeometry.Count != 0)
+            {
+                foreach (var entry in stagedGeometry)
+                {
+                    if (entry.Value.Visual == null) noSurface.Add(entry.Key);
+                    else SwapMeshes(entry.Key, entry.Value);
+                }
+                stagedGeometry.Clear();
+                Physics.SyncTransforms();
+                RefreshOres();
+                float radius = pendingBucketRadius;
+                GetComponent<ForestMineSections>()?.OnDug(pendingBucketPoint, radius);
+                GetComponent<ForestContinuousMine>()?.TryRevealSecretRoom(pendingBucketPoint, radius);
+            }
+            if (pendingGeometry.Count != 0)
+            {
+                LastMeshUpdateMilliseconds = timer.Elapsed.TotalMilliseconds;
+                return;
+            }
+            shadeDone.Clear();
+            foreach(var key in pendingShade)
+            {
+                if(timer.Elapsed.TotalMilliseconds>=4)break;
+                shadeDone.Add(key);if(chunks.ContainsKey(key)){Rebuild(key);changed=true;}
+            }
+            foreach(var key in shadeDone)pendingShade.Remove(key);
+            if(changed)Physics.SyncTransforms();
+            LastMeshUpdateMilliseconds=timer.Elapsed.TotalMilliseconds;
+        }
+    }
     private void Update()
     {
         if(Field==null)return;
-        if(pendingShade.Count>0)
-        {
-            int budget=2;shadeDone.Clear();
-            foreach(var key in pendingShade){if(budget--<=0)break;shadeDone.Add(key);if(chunks.ContainsKey(key))Rebuild(key);}
-            foreach(var key in shadeDone)pendingShade.Remove(key);
-        }
+        UpdateEditedMeshes();
         EscapeGuard();
         bool menu=game!=null&&(game.State==ForestGameSession.ScreenState.Title||game.State==ForestGameSession.ScreenState.Worlds);   // nobody is in the mine
         // A pass that ran out of its time budget continues next frame instead of waiting 0.3 s.
-        if(!menu&&!HoldStreaming&&Time.unscaledTime>=nextStreaming){Stream(false);RefreshOres();nextStreaming=Time.unscaledTime+(streamBacklog?0f:.3f);}
+        if(!menu&&!HoldStreaming&&Time.unscaledTime>=nextStreaming){Stream(false);if(PendingGeometryCount==0)RefreshOres();nextStreaming=Time.unscaledTime+(streamBacklog?0f:.3f);}
         foreach(var ore in ores)
         {
             if(ore.hits<ore.definition.durability||ore.remaining==0||game==null)continue;
@@ -196,8 +263,13 @@ public sealed class ForestVoxelWorld : MonoBehaviour
     public void PrepareLanding(Vector3 point)
     {
         if(Field==null)Initialize();loadingPoint=transform.InverseTransformPoint(point);
-        try{Stream(false);RefreshOres();Physics.SyncTransforms();}
-        finally{loadingPoint=null;}
+        bool wasStreaming = streamBacklog;
+        try{Stream(false);if(PendingGeometryCount==0)RefreshOres();Physics.SyncTransforms();}
+        finally
+        {
+            loadingPoint = null;
+            if (keepAllLoaded) streamBacklog |= wasStreaming;
+        }
     }
     // Safety net (user 2026-11-26: "맵탈출"): if the player ever ends up inside the solid soil outside the dig tube, or
     // under the mine, they go back to the entrance instead of falling below the map.
@@ -227,7 +299,9 @@ public sealed class ForestVoxelWorld : MonoBehaviour
         {game.Notify("귀환 지점이 막혀 있습니다");return false;}
         if(!physics.Raycast(p+Vector3.up*.25f,Vector3.down,out var floor,.8f,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore)||floor.normal.y<.71f)
         {game.Notify("귀환 지점의 안전한 바닥을 찾지 못했습니다");return false;}
-        ForestVehicle.Mounted(game)?.ReleaseRider(false);game.player.ResetPosition(p,returnPoint.rotation);game.tool?.contactLimiter?.ResetContact();return true;
+        ForestVehicle.Mounted(game)?.ReleaseRider(false);game.player.ResetPosition(p,returnPoint.rotation);game.tool?.contactLimiter?.ResetContact();
+        ForestSounds.Play(ForestSoundId.PortalTravel, pitchJitter: 0f);
+        return true;
     }
     public static bool TryReturn(ForestGameSession game)
     {return game!=null&&game.player!=null&&For(game).Any(w=>w.Contains(game.player.transform.position)&&w.ReturnToSafety());}
@@ -236,7 +310,7 @@ public sealed class ForestVoxelWorld : MonoBehaviour
     // The doubled main mine has ~7,800 chunks; an open cavern loads all of them, so creation is also spread over calls.
     private readonly HashSet<Vector3Int> noSurface=new HashSet<Vector3Int>();
     /// <summary>Density changed in this chunk: forget that it had no surface so streaming looks at it again.</summary>
-    public void Invalidate(Vector3Int key)=>noSurface.Remove(key);
+    public void Invalidate(Vector3Int key){if(noSurface.Remove(key))streamBacklog=true;}
     private bool HasNoSurface(Vector3Int key)
     {
         var a=Vector3Int.Max(Vector3Int.zero,key*chunkSize-Vector3Int.one);var b=Vector3Int.Min(Field.Size,(key+Vector3Int.one)*chunkSize+Vector3Int.one);
@@ -253,14 +327,15 @@ public sealed class ForestVoxelWorld : MonoBehaviour
     private const double StreamBudgetMs=5;private bool streamBacklog;
     private HashSet<Vector3Int> openingChunks;private ForestVoxelField openingField;
     /// <summary>No chunk work waiting around the observer (the loading screen waits for this).</summary>
-    public bool Settled=>Field==null||!streamBacklog&&pendingShade.Count==0;
+    public bool Settled=>Field==null||!streamBacklog&&pendingShade.Count==0&&PendingGeometryCount==0;
     private void Stream(bool force)
     {
         using(StreamMarker.Auto())
         {
         var observerPosition=Observer;
         // A landing (load, portal, Home) must have its floor now, but only around the landing point.
-        bool landing=loadingPoint.HasValue;float range=landing?Mathf.Min(loadDistance,24f):loadDistance;
+        bool landing=loadingPoint.HasValue;bool full=keepAllLoaded&&!landing;float range=landing?Mathf.Min(loadDistance,24f):loadDistance;
+        if (full && !force && !streamBacklog) return;
         // Main mine: the soil filling the chamber floor opening is built whole as soon as the player is near the mine.
         TryGetComponent<ForestContinuousMine>(out var tube);bool nearOpening=false;
         if(tube!=null&&tube.mine!=null&&Field.ZoneDistance!=null)
@@ -274,12 +349,13 @@ public sealed class ForestVoxelWorld : MonoBehaviour
             nearOpening=Vector3.Distance(transform.InverseTransformPoint(tube.mine.entrance.position),observerPosition)<ForestContinuousMine.OpeningPreloadDistance;
         }
         chunksToUnload.Clear();
-        if(!landing)
+        if(!landing&&!full)
         {
             foreach(var pair in chunks)
             {
                 var key=pair.Key;
-                if(!(nearOpening&&openingChunks.Contains(key))&&Vector3.Distance(((Vector3)key*chunkSize+Vector3.one*chunkSize*.5f)*spacing,observerPosition)>loadDistance+chunkSize*spacing*2)chunksToUnload.Add(key);
+                if (!pendingGeometry.Contains(key) && !stagedGeometry.ContainsKey(key) &&
+                    !(nearOpening&&openingChunks.Contains(key))&&Vector3.Distance(((Vector3)key*chunkSize+Vector3.one*chunkSize*.5f)*spacing,observerPosition)>loadDistance+chunkSize*spacing*2)chunksToUnload.Add(key);
             }
             foreach(var key in chunksToUnload){DestroyChunk(chunks[key]);chunks.Remove(key);}
         }
@@ -287,7 +363,8 @@ public sealed class ForestVoxelWorld : MonoBehaviour
         for(int z=0;z<cells.z;z+=chunkSize)for(int y=0;y<cells.y;y+=chunkSize)for(int x=0;x<cells.x;x+=chunkSize)
         {
             var c=new Vector3Int(x/chunkSize,y/chunkSize,z/chunkSize);
-            if(Vector3.Distance((new Vector3(x,y,z)+Vector3.one*chunkSize*.5f)*spacing,observerPosition)>range+chunkSize*spacing&&!(nearOpening&&!landing&&openingChunks.Contains(c)))continue;
+            if(!full&&Vector3.Distance((new Vector3(x,y,z)+Vector3.one*chunkSize*.5f)*spacing,observerPosition)>range+chunkSize*spacing&&!(nearOpening&&!landing&&openingChunks.Contains(c)))continue;
+            if (pendingGeometry.Contains(c) || stagedGeometry.ContainsKey(c)) { streamBacklog=true;continue; }
             bool exists=chunks.ContainsKey(c);
             if(exists){if(force)Rebuild(c);continue;}
             if(noSurface.Contains(c))continue;
@@ -301,6 +378,14 @@ public sealed class ForestVoxelWorld : MonoBehaviour
     }
     private void Rebuild(Vector3Int key)
     {
+        SwapMeshes(key, BuildMeshes(key));
+    }
+
+    private (Mesh Collision, Mesh Visual) BuildMeshes(Vector3Int key) =>
+        (ForestVoxelMesher.Build(Field, key, chunkSize), ForestVoxelMesher.BuildCubes(Field, key, chunkSize));
+
+    private void SwapMeshes(Vector3Int key, (Mesh Collision, Mesh Visual) meshes)
+    {
         noSurface.Remove(key);
         if(!chunks.TryGetValue(key,out var go)||go==null)
         {
@@ -309,9 +394,9 @@ public sealed class ForestVoxelWorld : MonoBehaviour
         }
         var filter=go.GetComponent<MeshFilter>();var collider=go.GetComponent<MeshCollider>();var old=filter.sharedMesh;var oldCollision=collider.sharedMesh;
         // Smooth mesh for collision (walkable slopes); small-cube mesh for the visible soil.
-        var mesh=ForestVoxelMesher.Build(Field,key,chunkSize);collider.sharedMesh=null;
-        if(mesh.vertexCount>0)collider.sharedMesh=mesh;else Dispose(mesh);
-        filter.sharedMesh=ForestVoxelMesher.BuildCubes(Field,key,chunkSize);
+        collider.sharedMesh=null;
+        if(meshes.Collision.vertexCount>0)collider.sharedMesh=meshes.Collision;else Dispose(meshes.Collision);
+        filter.sharedMesh=meshes.Visual;
         if(!go.GetComponent<ForestVoxelChunk>().bakedMesh){Dispose(old);if(oldCollision!=old)Dispose(oldCollision);}go.GetComponent<ForestVoxelChunk>().bakedMesh=false;RebuildCount++;
     }
     public float DepthAt(Vector3 point){var local=transform.InverseTransformPoint(point);return Mathf.Max(0,(depthGated?surfaceY:transform.position.y+Field.Surface(local.x,local.z))-point.y);}
@@ -322,27 +407,44 @@ public sealed class ForestVoxelWorld : MonoBehaviour
     }
     public bool Dig(Vector3 point,float radius,int tier)
     {
+        if (PendingGeometryCount != 0) return false;
         if(tier<1||tier>5||tier<RequiredTier(point)){game?.Notify("T"+RequiredTier(point)+" 굴착 장비가 필요합니다");return false;}
         minimumEditY=!depthGated||tier==5?float.NegativeInfinity:surfaceY-new[]{0f,3f,7f,13f,20f}[tier]-transform.position.y;
         // 플레이어 발을 꼭짓점으로 한 출구 원뿔 아래는 남겨, 어떻게 파도 걸어서(캐릭터 경사 한계 45°) 나올 수 있는 경사가 남게 한다.
         if(Field!=null&&game!=null&&game.player!=null&&exitSlopeDegrees>0)
         {Field.ExitApex=transform.InverseTransformPoint(game.player.transform.position);Field.ExitTan=Mathf.Tan(exitSlopeDegrees*Mathf.Deg2Rad);}
         bool dug;
-        try{dug=Carve(point,radius);}finally{minimumEditY=float.NegativeInfinity;if(Field!=null)Field.ExitTan=0;}
-        if(dug&&Application.isPlaying)GetComponent<ForestMineSections>()?.OnDug(point,radius);   // cleanup sections (main mine only)
+        bool deferred = tier == 5 && Application.isPlaying;
+        try{dug=CarveInternal(point,radius,deferred);}finally{minimumEditY=float.NegativeInfinity;if(Field!=null)Field.ExitTan=0;}
+        if (Application.isPlaying)
+        {
+            if (dug && deferred) { pendingBucketPoint = point; pendingBucketRadius = radius; }
+            else if (dug) GetComponent<ForestMineSections>()?.OnDug(point, radius);
+            else ForestVoxelMining.HintDigElsewhere(game);
+        }
         return dug;
     }
     [Tooltip("굴착 후 남는 최대 경사(도). 플레이어 CharacterController 경사 한계(45°)보다 작게 둔다. 0이면 끔.")]
     [Range(0,44)] public float exitSlopeDegrees=28f;
-    public bool Carve(Vector3 world,float radius)
+    public bool Carve(Vector3 world,float radius) => CarveInternal(world,radius,false);
+    private bool CarveInternal(Vector3 world,float radius,bool deferred)
     {
         if(Field==null)Initialize();var timer=System.Diagnostics.Stopwatch.StartNew();
         var dirty=Field.Carve(transform.InverseTransformPoint(world),radius,chunkSize,minimumEditY);
-        // Shape/collision chunks now; shading-only neighbours spread over the next frames to avoid a hitch per hit.
+        editFocus=transform.InverseTransformPoint(world);
+        // A 4m excavator brush touches dozens of chunks; budget their rebuilds across frames.
         foreach(var key in dirty)
-            if(chunks.ContainsKey(key)){if(Field.LastPrimary.Contains(key)||!Application.isPlaying){pendingShade.Remove(key);Rebuild(key);}else pendingShade.Add(key);}
-            else{noSurface.Remove(key);if(Field.LastPrimary.Contains(key))Rebuild(key);}   // a dig into a never-built (all-soil) chunk shows at once
-        if(dirty.Count>0){Physics.SyncTransforms();RefreshOres();}
+        {
+            bool primary=Field.LastPrimary.Contains(key);noSurface.Remove(key);
+            if(primary&&deferred){pendingGeometry.Add(key);pendingShade.Remove(key);}
+            else if(chunks.ContainsKey(key))
+            {
+                if(primary||!Application.isPlaying){pendingShade.Remove(key);Rebuild(key);}
+                else pendingShade.Add(key);
+            }
+            else if(primary)Rebuild(key);
+        }
+        if(dirty.Count>0&&!deferred){Physics.SyncTransforms();RefreshOres();}
         LastEditMilliseconds=timer.Elapsed.TotalMilliseconds;return dirty.Count>0;
     }
     private bool Exposed(Ore ore)
@@ -448,7 +550,8 @@ public sealed class ForestVoxelWorld : MonoBehaviour
     public void Restore(State state)
     {
         if(!CanRestore(state))throw new ArgumentException("Voxel save does not match world");
-        Field.Changes.Clear();noSurface.Clear();
+        DiscardEditedMeshes();
+        Field.Changes.Clear();noSurface.Clear();streamBacklog=true;nextStreaming=0;
         // Digs saved before the tube existed may lie outside it, where nothing is drawn: they showed the void under the
         // map (user 2026-11-26). Only edits inside the dig zone come back.
         foreach(var d in state.density)if(d.density>0||Field.InDigZone(Field.Point(d.key)))Field.Changes.Add(d.key,Mathf.Min(d.density,Field.Original(Field.Point(d.key))));
@@ -469,6 +572,17 @@ public sealed class ForestVoxelWorld : MonoBehaviour
     private static void Remove(Ore ore){if(ore.instance!=null){ore.instance.gameObject.SetActive(false);Dispose(ore.instance.gameObject);ore.instance=null;}}
     private static void Dispose(UnityEngine.Object value){if(value==null)return;if(Application.isPlaying)Destroy(value);else DestroyImmediate(value);}
     private static void DestroyChunk(GameObject go){if(go==null)return;if(!go.GetComponent<ForestVoxelChunk>().bakedMesh){var visual=go.GetComponent<MeshFilter>().sharedMesh;var collision=go.GetComponent<MeshCollider>().sharedMesh;Dispose(visual);if(collision!=visual)Dispose(collision);}go.SetActive(false);Dispose(go);}
-    private void ClearInstances(){foreach(var chunk in GetComponentsInChildren<ForestVoxelChunk>(true))if(chunk.world==this&&!chunks.Values.Contains(chunk.gameObject))DestroyChunk(chunk.gameObject);foreach(var go in chunks.Values)DestroyChunk(go);chunks.Clear();foreach(var ore in ores)Remove(ore);}
+    private void DiscardEditedMeshes()
+    {
+        foreach (var meshes in stagedGeometry.Values)
+        {
+            Dispose(meshes.Collision);
+            Dispose(meshes.Visual);
+        }
+        stagedGeometry.Clear();
+        pendingGeometry.Clear();
+        pendingShade.Clear();
+    }
+    private void ClearInstances(){DiscardEditedMeshes();foreach(var chunk in GetComponentsInChildren<ForestVoxelChunk>(true))if(chunk.world==this&&!chunks.Values.Contains(chunk.gameObject))DestroyChunk(chunk.gameObject);foreach(var go in chunks.Values)DestroyChunk(go);chunks.Clear();foreach(var ore in ores)Remove(ore);}
     private void OnDestroy(){ClearInstances();}
 }

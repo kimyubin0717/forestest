@@ -37,7 +37,8 @@ public static class ForestSeasonsMineVerification
                 {
                     game.clock.Restore(1+7*season,12);Check(game.clock.seasons.CurrentSeason==season,"Calendar selects season "+season);Check(game.clock.DisplayTime.Contains(game.clock.seasons.DisplayName),"Clock displays season "+season);
                     Check(leaves.sharedMaterials.Any(m=>season==0?m.name.StartsWith("NQ_Leaves")&&!m.name.Contains("_Season"):m.name.EndsWith("_Season"+season)),"Existing forest foliage switches in season "+season);
-                    Check(GameObject.Find("COL_MineGrassCover").GetComponent<Renderer>().sharedMaterial.name.Contains(season==0?"NQ_MeadowGrass":"_Season"+season),"Mine ground cover follows season "+season);
+                    Check(GameObject.Find("MineHillCover").GetComponent<Renderer>().sharedMaterial.name.Contains(season==0?"PS_Grass":"_Season"+season),"Mine ground cover follows season "+season);
+                    Check(GameObject.Find("COL_SpringTerrain_2_2").GetComponent<Renderer>().sharedMaterial.name==(season==0?"PS_Grass":"PS_Grass_Season"+season),"Painted village grass follows season "+season);
                     ForestSeasonsMineSetup.Capture("Season"+season+"Forest",new Vector3(-101,5,-18),new Vector3(-154,4,10));ForestSeasonsMineSetup.Capture("Season"+season+"Village",new Vector3(38,22,-49),new Vector3(0,3,0));
                 }
                 game.clock.Restore(7,23.9f);game.clock.Advance(game.clock.secondsPerDay/24*.2f);Check(game.clock.Day==8&&game.clock.seasons.CurrentSeason==1,"Normal midnight advance changes spring to summer");

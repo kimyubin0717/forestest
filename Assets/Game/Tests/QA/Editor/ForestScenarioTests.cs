@@ -27,7 +27,7 @@ public class ForestScenarioTests
     {
         scene=EditorSceneManager.NewPreviewScene();root=new GameObject("Scenario focused QA");SceneManager.MoveGameObjectToScene(root,scene);
         game=Add("ForestGameSession");((Behaviour)game).enabled=false;quests=Add("ForestQuestProgress");Set(game,"quests",quests);Set(quests,"game",game);
-        bag=Add("ForestResourceInventory");Set(game,"resources",bag);Set(game,"wallet",Add("ForestWallet"));
+        bag=Add("ForestResourceInventory");Set(game,"resources",bag);Set(game,"wallet",Add("ForestWallet"));Set(game,"clock",Add("ForestWorldClock"));
         inventory=Add("ForestPlayerInventory");Set(game,"inventory",inventory);var models=new GameObject[8];for(int i=0;i<8;i++){models[i]=new GameObject("model "+i);models[i].transform.SetParent(root.transform);}Set(inventory,"toolModels",models);
         story=Add("ForestStoryQuests");Set(game,"story",story);Set(story,"game",game);
         expedition=Add("ForestExpedition");Set(game,"expedition",expedition);Set(expedition,"game",game);
@@ -44,7 +44,7 @@ public class ForestScenarioTests
     }
     [Test]public void StarterCropAndAnotherPlotsHarvestCannotCompleteOwnCropTutorial()
     {
-        Event("till","grown","harvest");Call(quests,"Planted","plot-own");Assert.That(Call(quests,"Has","grown"),Is.False);Assert.That(Call(quests,"Has","harvest"),Is.False);
+        Event("till","grown","harvest");Call(quests,"StartCropCycle","plot-own");Assert.That(Call(quests,"Has","grown"),Is.False);Assert.That(Call(quests,"Has","harvest"),Is.False);
         foreach(string e in new[]{"water","grown","harvest"})Call(quests,"CropEvent",e,"plot-other");Assert.That(Call(quests,"CanComplete","Q003"),Is.False);
         foreach(string e in new[]{"water","grown","harvest"})Call(quests,"CropEvent",e,"plot-own");Assert.That(Call(quests,"CanComplete","Q003"),Is.True);
         var saved=Call(quests,"Capture");Call(quests,"ResetProgress");Call(quests,"Restore",JsonUtility.FromJson(JsonUtility.ToJson(saved),saved.GetType()));Assert.That(Get(Call(quests,"Capture"),"plantedPlot"),Is.EqualTo("plot-own"));
@@ -55,7 +55,7 @@ public class ForestScenarioTests
     }
     [Test]public void PlantAndFirstWaterUnlockExplorationWhileHarvestRemainsPending()
     {
-        Done("Q001");Done("Q002");Set(Entry("Q003"),"accepted",true);Event("till");Call(quests,"Planted","plot");Assert.That(Call(quests,"Hidden","Q004"),Is.True);
+        Done("Q001");Done("Q002");Set(Entry("Q003"),"accepted",true);Event("till");Call(quests,"StartCropCycle","plot");Assert.That(Call(quests,"Hidden","Q004"),Is.True);
         Call(quests,"CropEvent","water","plot");Assert.That(Call(quests,"Hidden","Q004"),Is.False);Assert.That(Call(quests,"CanComplete","Q003"),Is.False);
         Dialogue("농부 봄");var lines=(string[])Static("ForestVillageStory","Dialogue",quests,npc);Assert.That(string.Join(" ",lines),Does.Contain("하늘"));
     }
@@ -92,7 +92,7 @@ public class ForestScenarioTests
         var normal=(string[])Prop(game,"DialogueLines");Assert.That(string.Join(" ",normal),Does.Not.Contain("이곳에서 우리의 생활"));Call(game,"DiscussRecord");
         var secret=(string[])Prop(game,"DialogueLines");Assert.That(secret.Length,Is.GreaterThanOrEqualTo(5));Assert.That(secret.Any(l=>l.Contains("빠진 부분")),Is.True,"Keep Ruby final reply");Assert.That(secret.Any(l=>l.StartsWith("하늘:")),Is.False);Assert.That(secret[0],Does.Contain("이곳에서 우리의 생활"));Call(game,"NextDialogue");Assert.That(Prop(game,"DialogueLine"),Is.EqualTo(1));
     }
-    [Test]public void FestivalAndOptionalDeliveriesConsumeSeparateExactAmountsOnlyOnce()
+    [Test]public void FestivalAndDailyDeliveriesConsumeSeparateAmountsAndDailyRewardIsPaidOnce()
     {
         var chapters=Array.CreateInstance(T("ForestStoryQuests+Chapter"),3);string[] items={"Wood","Stone","Carrot"};int[] amounts={6,6,3};
         for(int i=0;i<3;i++){var c=Activator.CreateInstance(T("ForestStoryQuests+Chapter"));Set(c,"resident",npc);Set(c,"title","stage "+i);Set(c,"item",Resource(items[i]));Set(c,"amount",amounts[i]);chapters.SetValue(c,i);Call(bag,"Add",Resource(items[i]),amounts[i]);}Set(story,"chapters",chapters);Call(story,"Restore",0,false);Done("Q002");
@@ -102,7 +102,28 @@ public class ForestScenarioTests
             Dialogue("도리");Assert.That(Call(story,"Act",npc),Is.True);Call(narrative,"Finish");Dialogue("도리");Assert.That(Call(story,"Act",npc),Is.True);Assert.That(Call(bag,"Count",Resource(items[i])),Is.EqualTo(0));Call(narrative,"Finish");
         }
         Assert.That(Call(quests,"Hidden","S301"),Is.False);Assert.That(Call(quests,"Hidden","S302"),Is.False);Assert.That(Prop(expedition,"EndingASeen"),Is.False,"Feast is not an ending");
-        Dialogue("목수 도리");Call(bag,"Add",Resource("Wood"),20);Assert.That(Call(quests,"Act","S301"),Is.True);Call(narrative,"Finish");Dialogue("목수 도리");Assert.That(Call(quests,"Act","S301"),Is.True);Assert.That(Call(bag,"Count",Resource("Wood")),Is.EqualTo(0));Call(narrative,"Finish");Dialogue("목수 도리");Assert.That(Call(quests,"Act","S301"),Is.False);
+        Dialogue("목수 도리");
+        int reward = (int)Call(quests, "DailyReward", "S301");
+        Assert.That(Call(quests, "Act", "S301"), Is.True, "take request");
+        Assert.That(Call(quests, "Act", "S301"), Is.False, "missing item");
+        var saved = Call(quests, "Capture");
+        Call(quests, "ResetProgress");
+        Call(quests, "Restore", JsonUtility.FromJson(JsonUtility.ToJson(saved), saved.GetType()));
+        Assert.That(Get(Entry("S301"), "accepted"), Is.True);
+        Assert.That(Call(quests, "DailyReward", "S301"), Is.EqualTo(reward));
+        Call(bag, "Add", Resource("Wood"), 2);
+        Assert.That(Call(quests, "Act", "S301"), Is.True, "deliver once");
+        Assert.That(Call(bag, "Count", Resource("Wood")), Is.EqualTo(1));
+        Assert.That(Prop(game, "Money"), Is.EqualTo(reward));
+        Call(quests, "Restore", Call(quests, "Capture"));
+        Dialogue("목수 도리");
+        Assert.That(Call(quests, "Act", "S301"), Is.False, "no duplicate payout after reload");
+        Call(Get(game, "clock"), "Restore", 2, 8f);
+        Assert.That(Get(Entry("S301"), "accepted"), Is.False, "new day creates a fresh request");
+        Assert.That(Call(quests, "Act", "S301"), Is.True);
+        Assert.That(Call(quests, "Act", "S301"), Is.True);
+        Assert.That(Call(bag, "Count", Resource("Wood")), Is.EqualTo(0));
+        Assert.That(Prop(game, "Money"), Is.EqualTo(reward + (int)Call(quests, "DailyReward", "S301")));
         Assert.That((string[])Call(story,"CaptureIds"),Is.EqualTo(new[]{"SPRING_001","SPRING_002","SPRING_003"}));
     }
     [Test]public void DebtMustBePaidBeforeNaruOffersPaidOffDialogue()

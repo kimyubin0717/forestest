@@ -38,7 +38,7 @@ public static class ForestResourceVerification
             bag.Clear();overflow.TryCollect();Check(bag.Count(ForestResource.Stone)==2,"남겨둔 드롭 다시 줍기",passed);bag.Clear();
             var targets=new List<ForestWorkTree>();
             Type[] behaviours={typeof(ForestTreeWork),typeof(ForestOreWork),typeof(ForestCarpentryWork),typeof(ForestDiggingWork),typeof(ForestCropWork)};
-            int[] slots={0,1,3,4,2};
+            int[] slots={0,1,3,1,2}; // 삽(4)은 곡괭이(1)로 통합됨: 땅 파기도 곡괭이
             for(int n=0;n<behaviours.Length;n++)
             {
                 var target=Target(game,behaviours[n],targets);var yield=target.gameObject.AddComponent<ForestResourceYield>();
@@ -51,8 +51,8 @@ public static class ForestResourceVerification
                 Check(!target.TryHit(21)&&CountDrops(game)==before+1,"완료 후 중복 드롭 없음 "+n,passed);
             }
             var farm=Target(game,typeof(ForestFarmWork),targets);farm.needsShovelPreparation=true;farm.preparedVisual=new GameObject("Prepared");farm.preparedVisual.transform.SetParent(farm.transform);farm.ResetWork();
-            game.GrantTool(2);Check(!farm.TryHit(1),"삽 준비 전 괭이 거부",passed);game.GrantTool(4);int money=game.Money;
-            for(int h=1;h<=20;h++)CheckHit(farm.TryHit(h));Check(farm.Prepared&&!farm.Completed&&game.Money==money,"삽 준비 20회/보상 없음",passed);
+            game.GrantTool(2);Check(!farm.TryHit(1),"곡괭이 준비 전 괭이 거부",passed);game.GrantTool(1);int money=game.Money;
+            for(int h=1;h<=20;h++)CheckHit(farm.TryHit(h));Check(farm.Prepared&&!farm.Completed&&game.Money==money,"곡괭이 준비 20회/보상 없음",passed);
             game.GrantTool(2);for(int h=21;h<=40;h++)CheckHit(farm.TryHit(h));Check(farm.Completed,"준비 후 괭이 20회 경작",passed);
             var merchantObject=new GameObject("Test Merchant");merchantObject.transform.position=game.tool.viewCamera.transform.position+game.tool.viewCamera.transform.forward*1.8f;
             var merchant=merchantObject.AddComponent<ForestMerchant>();merchantObject.AddComponent<BoxCollider>().size=Vector3.one*.3f;Physics.SyncTransforms();

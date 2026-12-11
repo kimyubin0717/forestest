@@ -69,5 +69,6 @@ public sealed class ForestSlopedMine : MonoBehaviour
         if (vehicle != null) vehicle.ReleaseRider(false);
         game.player.ResetPosition(entrance.position + entrance.forward * -3 + Vector3.up * .15f, entrance.rotation);
         game.tool.contactLimiter?.ResetContact(); game.Notify("광산 입구로 돌아왔습니다");
+        ForestSounds.Play(ForestSoundId.PortalTravel, pitchJitter: 0f);
     }
 }

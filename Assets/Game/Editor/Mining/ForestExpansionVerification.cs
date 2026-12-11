@@ -44,7 +44,7 @@ public static class ForestExpansionVerification
         {
             Check(game.CanControl,"Live scene accepts gameplay input");
             if(phase=="vehicles") Vehicles(testScene);
-            else if(phase=="mine") MineAndSave();
+            
             else if(phase=="endings") Endings();
             else if(phase=="tools") ToolsAndShop();
             else throw new ArgumentException("Unknown phase");
@@ -87,61 +87,8 @@ public static class ForestExpansionVerification
         Physics.SyncTransforms();Check(!bike.TryDismount()&&ForestVehicle.Mounted(game)==bike,"Blocked exits keep rider safely mounted");
         foreach(var blocker in blockers)Object.DestroyImmediate(blocker);Physics.SyncTransforms();Check(bike.TryDismount(),"Dismount succeeds after an exit clears");
     }
-    private static void MineAndSave()
-    {
-        var mine=game.expedition.mine;var cells=mine.cells;
-        Check(game.trees.Length==272&&game.trees.Select(t=>ForestCheckpoint.StableId(t.transform)).Distinct().Count()==272,"Existing 272 work IDs remain unique");
-        Check(game.HasTool(0)&&game.HasTool(2)&&game.HasTool(4)&&!game.HasTool(1),"New game starts with axe, hoe and shovel; pickaxe remains purchasable");
-        Check(cells.Length==52&&cells.Select(c=>c.cellId).Distinct().Count()==52,"Stable excavation cell IDs are unique");
-        Check(cells.Select(c=>c.requiredTier).Distinct().OrderBy(n=>n).SequenceEqual(new[]{1,2,3,4,5}),"All five equipment tiers have terrain");
-        foreach(var cell in cells)cell.Restore(cell.requiredHits);Physics.SyncTransforms();
-        game.player.ResetPosition(mine.entrance.position+Vector3.up*.12f,Quaternion.identity);
-        var controller=game.player.GetComponent<CharacterController>();
-        for(int i=1;i<mine.route.Length;i++)
-        {
-            var target=mine.route[i].position;
-            for(int step=0;step<30;step++)
-            {
-                var delta=target-game.player.transform.position;delta.y=0;
-                controller.Move(Vector3.ClampMagnitude(delta,.12f)+Vector3.down*.06f);
-            }
-            Check(new Vector2(target.x-game.player.transform.position.x,target.z-game.player.transform.position.z).magnitude<.45f,"Walk through seam "+i);
-        }
-        Check(game.player.transform.position.y<-15&&mine.Contains(game.player.transform.position),"Deep chamber is recognized below old fall limit");
-        mine.SendMessage("Update");float maxDepth=mine.MaxDepth;Check(maxDepth>20,"Maximum depth records actual vertical depth");
-        var deep=game.player.transform.position;game.player.SendMessage("Update");Check(Vector3.Distance(deep,game.player.transform.position)<1,"Normal underground travel is not reset to spawn");
-        for(int i=mine.route.Length-2;i>=0;i--)
-        {
-            var target=mine.route[i].position;
-            for(int step=0;step<30;step++){var delta=target-game.player.transform.position;delta.y=0;controller.Move(Vector3.ClampMagnitude(delta,.12f)+Vector3.down*.06f);}
-            Check(new Vector2(target.x-game.player.transform.position.x,target.z-game.player.transform.position.z).magnitude<.45f,"Walk back through seam "+i);
-        }
-        var first=cells[0];first.Restore(0);Physics.SyncTransforms();
-        Check(Mathf.Abs(mine.MaxDepth-maxDepth)<.001f,"Returning uphill preserves maximum reached depth");
-        LookAt(first.transform.position-first.transform.forward*1.3f+Vector3.up*.05f,first.transform.position+Vector3.up*1.5f);
-        Check(!first.TryWork(0,1)&&first.Hits==0,"Insufficient equipment cannot change terrain");
-        Check(first.TryWork(1,1)&&first.Hits==1,"Valid excavation retains partial work");
-        for(int i=0;i<game.resources.slots.Length;i++)game.resources.slots[i]=new ForestResourceInventory.Stack{item=ForestResource.Wood,count=64};
-        int before=Object.FindObjectsByType<ForestResourcePickup>(FindObjectsSortMode.None).Count(p=>p.game==game);
-        Check(first.TryWork(1,5)&&first.Completed&&!first.face.activeSelf,"Completing terrain opens an actual passage");
-        Check(!first.TryWork(5,6),"Destroyed terrain cannot reward twice");
-        Check(Object.FindObjectsByType<ForestResourcePickup>(FindObjectsSortMode.None).Count(p=>p.game==game)==before+1,"Full bag leaves exactly one recoverable resource drop");
-        cells[1].Restore(2);
-        var data=game.checkpoint.Capture("Expansion round trip");Check(ForestCheckpoint.Validate(data),"Expanded save validates");
-        ForestCheckpoint.Data read=null;
-        Check(ForestCheckpoint.TryWrite(game.checkpoint.SavePath,data,out var error)&&ForestCheckpoint.TryRead(game.checkpoint.SavePath,out read,out error),"Scoped save writes and reads: "+error);
-        Check(game.checkpoint.Apply(read,out error)&&cells[0].Completed&&cells[1].Hits==2,"Save restores destroyed and partial terrain: "+error);
-        int money=game.Money;read.expedition.cells[0]=999;
-        Check(!game.checkpoint.Apply(read,out error)&&game.Money==money&&cells[0].Completed,"Invalid terrain is rejected before mutating live state");
-        var legacy=game.checkpoint.Capture("Legacy fixture");legacy.version=1;legacy.expedition=null;
-        legacy.market.percentages=legacy.market.percentages.Take(13).ToArray();legacy.market.previous=legacy.market.previous.Take(13).ToArray();legacy.money=321;legacy.debt=0;
-        Check(game.checkpoint.Apply(legacy,out error)&&game.Money==321&&game.Debt==0&&game.IsPlaying&&!game.expedition.EndingASeen,"v1 preserves balances and avoids automatic ending: "+error);
-        legacy.position=cells[0].transform.position+Vector3.up*.05f;
-        Check(game.checkpoint.Apply(legacy,out error)&&game.Money==321&&Vector3.Distance(game.player.transform.position,mine.entrance.position)<4,"Legacy position inside the new mine is recovered without changing balances");
-        var blockedPosition=game.checkpoint.Capture("Blocked saved position");blockedPosition.position=cells[0].transform.position+Vector3.up*.05f;
-        Check(game.checkpoint.Apply(blockedPosition,out error)&&Vector3.Distance(game.player.transform.position,mine.entrance.position)<4,"Loading inside intact terrain returns to the safe entrance");
-        Check(!File.Exists(game.checkpoint.SavePath.Replace("check-mine.json","forest-spring-story-v1.json")),"Verification uses its own save path");
-    }
+    // 2026-12-08: 구(11-14) 셀 방식 광산 점검(MineAndSave)은 연속 복셀 광산으로 대체되어 제거.
+    // 현재 광산은 ForestRoundMineVerification·ForestRepeatFlowVerification·ForestFilm/StoryFilm 점검이 확인한다.
     private static void Visit(ForestRecord record)
     {
         game.Resume();LookAt(record.transform.position+record.transform.forward*-1.4f+Vector3.up*.1f,record.transform.position+Vector3.up*.1f);
@@ -151,31 +98,23 @@ public static class ForestExpansionVerification
         var merchant=Object.FindFirstObjectByType<ForestMerchant>();
         LookAt(merchant.transform.position-merchant.transform.forward*2.2f,merchant.transform.position+Vector3.up*1.2f);game.OpenShop();
         Check(game.State==ForestGameSession.ScreenState.Shop,"Merchant remains reachable");
-        Check(!game.BuyTool(1)&&game.Money==0,"Insufficient money does not grant pickaxe");
+        Check(!game.BuyTool(6)&&game.Money==0&&!game.HasTool(6),"Insufficient money does not grant the drill");
         game.wallet.Restore(100000,10000,0);
-        Check(game.BuyTool(1)&&game.BuyTool(6)&&game.BuyTool(7),"T2, T3 and T4 buy through existing shop");
+        Check(game.HasTool(1)&&game.BuyTool(6)&&game.BuyTool(7),"T2 starter pickaxe owned; T3 and T4 buy through existing shop");
         var excavator=game.expedition.vehicles.First(v=>v.kind==ForestVehicle.VehicleKind.Excavator);
         Check(excavator.Buy()&&excavator.Owned,"T5 vehicle ownership is purchased");
         int money=game.Money;Check(!game.BuyTool(6)&&!excavator.Buy()&&game.Money==money,"Duplicate purchases do not spend money");
         for(int i=13;i<20;i++)Check(!string.IsNullOrEmpty(ForestResourceInventory.Name((ForestResource)i))&&game.shop.SalePrice((ForestResource)i)>0,"Mineral "+i+" is registered and sellable");
         game.resources.Add(ForestResource.Coal,2);money=game.Money;
-        Check(game.shop.Sell(ForestResource.Coal,2)==1000&&game.Money==money+1000&&game.resources.Count(ForestResource.Coal)==0,"New minerals use fixed sale prices and consume inventory");
-        Check(game.Repay(int.MaxValue)==10000&&game.Debt==0&&game.State==ForestGameSession.ScreenState.Shop,"Full repayment unlocks settlement without starting credits");
-        game.Resume();var cell=game.expedition.mine.cells[0];
-        LookAt(cell.transform.position-cell.transform.forward*1.5f+Vector3.up*.1f,cell.transform.position+Vector3.up*1.5f);
-        game.inventory.SelectSlot(6);game.tool.UpdatePresentation();Physics.SyncTransforms();
-        InputSystem.QueueStateEvent(Mouse.current,new MouseState().WithButton(MouseButton.Left));InputSystem.Update();
-        game.player.GetComponent<ForestPoweredDrill>().SendMessage("Update");
-        InputSystem.QueueStateEvent(Mouse.current,new MouseState());InputSystem.Update();
-        Check(cell.Hits==1,"Held drill damages the visible face from its contact tip");
-        game.player.GetComponent<ForestPoweredDrill>().SendMessage("Update");Check(cell.Hits==1,"Released drill input does not add work");
-        var target=game.expedition.mine.cells[47];
-        excavator.Restore(new ForestVehicle.State{id=excavator.vehicleId,owned=true,position=target.transform.position-target.transform.forward*2.4f+Vector3.up*.51f,rotation=target.transform.rotation});
-        LookAt(excavator.transform.position+excavator.transform.right*2.5f,excavator.transform.position+Vector3.up);
-        Check(excavator.TryMount(),"Excavator mounts at deep excavation face");Physics.SyncTransforms();
-        Check(excavator.Dig()&&target.Hits==3,"Bucket contact works on T5 terrain");
-        Check(!excavator.Dig()&&target.Hits==3,"Bucket cooldown prevents duplicate work");
-        excavator.ReleaseRider(false);
+        int coalPrice=game.shop.SalePrice(ForestResource.Coal)*2;Check(game.shop.Sell(ForestResource.Coal,2)==coalPrice&&game.Money==money+coalPrice&&game.resources.Count(ForestResource.Coal)==0,"New minerals use fixed sale prices and consume inventory");
+        Check(game.Repay(int.MaxValue)==0&&game.Debt==10000,"The shop cannot take repayments");
+        game.Resume();
+        var ledger=game.expedition.records.First(r=>r.index==-1);
+        Visit(ledger);game.expedition.OpenLedger(ledger);
+        Check(game.Repay(int.MaxValue)==10000&&game.Debt==0&&game.State==ForestGameSession.ScreenState.Settlement,
+            "Repaying at the square ledger unlocks settlement without starting credits");
+        // 2026-12-08: 구 셀 광산 면(cells)에 대한 드릴·굴착기 접촉 점검은 연속 복셀 광산으로 대체되어 제거(ForestFilmVerification이 굴착기 발굴을 확인).
+        game.Resume();
     }
     private static void Endings()
     {

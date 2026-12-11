@@ -11,6 +11,63 @@ public sealed class ForestWhitePlayerAnimation : MonoBehaviour
     public Transform leftUpperArm, leftForearm, leftHand;
     public Transform rightUpperArm, rightForearm, rightHand;
 
+    private struct ArmSkin
+    {
+        public Transform upper, forearm;
+        public float upperLength, forearmLength;
+
+        public void Reset()
+        {
+            if (upper != null) upper.localScale = Vector3.one;
+            if (forearm != null) forearm.localScale = Vector3.one;
+        }
+    }
+
+    private ArmSkin leftSkin, rightSkin;
+
+    private void Awake()
+    {
+        if (firstPersonAnimator == null) return;
+        foreach (var renderer in firstPersonAnimator.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+        {
+            if (renderer.name.EndsWith("Left_Arm", System.StringComparison.Ordinal))
+                leftSkin = BindArmSkin(renderer, leftUpperArm, leftForearm, leftHand);
+            else if (renderer.name.EndsWith("Right_Arm", System.StringComparison.Ordinal))
+                rightSkin = BindArmSkin(renderer, rightUpperArm, rightForearm, rightHand);
+        }
+    }
+
+    private static ArmSkin BindArmSkin(SkinnedMeshRenderer renderer, Transform upper, Transform forearm, Transform hand)
+    {
+        if (upper == null || forearm == null || hand == null) return default;
+        var bones = renderer.bones;
+        int upperIndex = System.Array.IndexOf(bones, upper);
+        int forearmIndex = System.Array.IndexOf(bones, forearm);
+        float upperLength = forearm.localPosition.magnitude;
+        if (upperIndex < 0 || forearmIndex < 0 || upperLength < .001f) return default;
+
+        var skin = new ArmSkin
+        {
+            upper = CreateSkinBone(upper),
+            forearm = CreateSkinBone(forearm),
+            upperLength = upperLength,
+            // The approved forearm's end extends past the hand pivot in the bind pose.
+            forearmLength = hand.localPosition.magnitude + .082f
+        };
+        bones[upperIndex] = skin.upper;
+        bones[forearmIndex] = skin.forearm;
+        renderer.bones = bones;
+        return skin;
+    }
+
+    private static Transform CreateSkinBone(Transform bone)
+    {
+        // Scale only the rendered arm. The hand stays on the original unscaled bone chain.
+        var skin = new GameObject("Arm skin length").transform;
+        skin.SetParent(bone, false);
+        return skin;
+    }
+
     private void Update()
     {
         if (player == null || tool == null) return;
@@ -33,6 +90,8 @@ public sealed class ForestWhitePlayerAnimation : MonoBehaviour
             firstPersonAnimator.Play(tool != null && tool.Equipped ? "Hold" : "Locomotion", 0, 0f);
             firstPersonAnimator.speed = 0f;
             firstPersonAnimator.Update(0f);
+            leftSkin.Reset();
+            rightSkin.Reset();
         }
     }
 
@@ -41,10 +100,10 @@ public sealed class ForestWhitePlayerAnimation : MonoBehaviour
     public void UpdateGrip()
     {
         if (tool == null || !tool.Equipped || tool.rightHand == null || tool.viewCamera == null) return;
-        if (tool.game != null && tool.game.SelectedSlot == ForestPlayerInventory.WateringCan)
+        if (tool.presentation != null && tool.presentation.TryGetGrip(out var left, out var right))
         {
-            foreach(var anchor in tool.heldTool.GetComponentsInChildren<Transform>())
-            {if(anchor.name.EndsWith("Grip_Left"))PoseHand(true,anchor.position,anchor.rotation);if(anchor.name.EndsWith("Grip_Right"))PoseHand(false,anchor.position,anchor.rotation);}
+            PoseHand(true, left.position, left.rotation);
+            PoseHand(false, right.position, right.rotation);
             return;
         }
         var grip = tool.GetComponent<ForestTwoHandGrip>();
@@ -57,19 +116,24 @@ public sealed class ForestWhitePlayerAnimation : MonoBehaviour
     public void PoseHand(bool left, Vector3 target, Quaternion rotation, float bend = 1f)
     {
         FitArm(left ? leftUpperArm : rightUpperArm, left ? leftForearm : rightForearm,
-            left ? leftHand : rightHand, left ? -1f : 1f, target, rotation, bend);
+            left ? leftHand : rightHand, left ? leftSkin : rightSkin, left ? -1f : 1f, target, rotation, bend);
     }
 
-    private void FitArm(Transform upper, Transform lower, Transform hand, float side, Vector3 target, Quaternion rotation, float bend)
+    private void FitArm(Transform upper, Transform lower, Transform hand, ArmSkin skin, float side, Vector3 target, Quaternion rotation, float bend)
     {
         if (upper == null || lower == null || hand == null) return;
         var camera = tool.viewCamera.transform;
         Vector3 shoulder = camera.TransformPoint(new Vector3(side * .32f, -.43f, .02f));
         Vector3 elbow = Vector3.Lerp(shoulder, target, .48f) + (camera.right * (side * .035f) - camera.up * .04f) * bend;
-        upper.position = shoulder;
-        upper.rotation = Quaternion.FromToRotation(lower.position - upper.position, elbow - shoulder) * upper.rotation;
-        lower.position = elbow;
-        lower.rotation = Quaternion.FromToRotation(hand.position - lower.position, target - elbow) * lower.rotation;
+        Vector3 upperSegment = elbow - shoulder;
+        Vector3 forearmSegment = target - elbow;
+        upper.SetPositionAndRotation(shoulder, Quaternion.FromToRotation(upper.up, upperSegment) * upper.rotation);
+        lower.SetPositionAndRotation(elbow, Quaternion.FromToRotation(lower.up, forearmSegment) * lower.rotation);
         hand.SetPositionAndRotation(target, rotation);
+        if (skin.upper != null)
+        {
+            skin.upper.localScale = new Vector3(1f, upperSegment.magnitude / skin.upperLength, 1f);
+            skin.forearm.localScale = new Vector3(1f, forearmSegment.magnitude / skin.forearmLength, 1f);
+        }
     }
 }

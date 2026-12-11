@@ -4,11 +4,14 @@ using UnityEngine;
 [DisallowMultipleComponent]
 public sealed class ForestPlayerInventory : MonoBehaviour
 {
-    public const int SlotCount = 9;
+    public const int SlotCount = 10;
+    public const int Chainsaw = 9;
     public const int WateringCan = 8;
+    // Slots 3 (retired hammer) and 4 (retired shovel) stay reserved for old save IDs.
+    public static bool IsUsableTool(int id) => id >= 0 && id < SlotCount && id != 3 && id != 4;
     public static bool IsPoweredTool(int id) => id == 6 || id == 7;
     public const int EquipmentSlotCount = 3;
-    private static readonly int[][] EquipmentGroups = { new[] { 0, 5 }, new[] { 1, 6, 7 }, new[] { 3, 2 } };
+    private static readonly int[][] EquipmentGroups = { new[] { 0, 5, Chainsaw }, new[] { 1, 6, 7 }, new[] { 2 } };
     private readonly int[] equipmentTools = { 0, 1, 2 };
     [Header("드래그 연결 — 같은 Player의 도구 제어 컴포넌트")]
     [Tooltip("같은 ForestPlayer의 ForestFirstPersonTool을 드래그하세요.")]
@@ -41,18 +44,22 @@ public sealed class ForestPlayerInventory : MonoBehaviour
         System.Array.Resize(ref prices, SlotCount);
         System.Array.Resize(ref efficiencies, SlotCount);
         toolNames[WateringCan] = "물뿌리개"; prices[WateringCan] = 300; efficiencies[WateringCan] = 1;
+        toolNames[Chainsaw] = "전기톱"; efficiencies[Chainsaw] = 1;
     }
 
     public int EquipmentTool(int slot) => slot >= 0 && slot < EquipmentSlotCount ? equipmentTools[slot] : -1;
     public int NextEquipmentTool(int slot)
     {
         if (slot < 0 || slot >= EquipmentSlotCount) return -1;
-        for (int i = 1; i <= SlotCount; i++)
+        var group = EquipmentGroups[slot];
+        int current = System.Array.IndexOf(group, equipmentTools[slot]);
+        for (int i = 1; i <= group.Length; i++)
         {
-            int next = (equipmentTools[slot] + i + SlotCount) % SlotCount;
+            int next = group[(current + i) % group.Length];
             if (HasTool(next) && HasModel(next)) return next;
         }
-        return -1;
+        // A custom tool can still be kept in any slot.
+        return HasTool(equipmentTools[slot]) ? equipmentTools[slot] : -1;
     }
     public bool AssignEquipment(int slot, int toolId)
     {
@@ -70,8 +77,8 @@ public sealed class ForestPlayerInventory : MonoBehaviour
     public static bool ValidEquipment(int[] slots, bool[] tools) => slots == null ||
         (slots.Length == EquipmentSlotCount && System.Array.TrueForAll(slots, id => id == -1 || id >= 0 && id < tools.Length && id != 4 && tools[id]) &&
          (slots[0] < 0 || slots[0] != slots[1] && slots[0] != slots[2]) && (slots[1] < 0 || slots[1] != slots[2]));
-    public bool HasTool(int slot) => slot >= 0 && slot < SlotCount && owned[slot];
-    public bool HasModel(int slot) => slot != 4 && slot >= 0 && slot < SlotCount && slot < toolModels.Length && toolModels[slot] != null;
+    public bool HasTool(int slot) => IsUsableTool(slot) && owned[slot];
+    public bool HasModel(int slot) => IsUsableTool(slot) && slot < toolModels.Length && toolModels[slot] != null;
 
     public void ResetInventory()
     {
@@ -90,7 +97,16 @@ public sealed class ForestPlayerInventory : MonoBehaviour
     public void GrantTool(int slot)
     {
         if (!HasModel(slot)) return;
+        bool acquired = !owned[slot];
         owned[slot] = true;
+        if (acquired && (slot == 5 || IsPoweredTool(slot)))
+        {
+            var group = EquipmentGroups[slot == 5 ? 0 : 1];
+            int tier = System.Array.IndexOf(group, slot);
+            int equipped = System.Array.FindIndex(equipmentTools, id => System.Array.IndexOf(group, id) >= 0);
+            if (equipped >= 0 && System.Array.IndexOf(group, equipmentTools[equipped]) < tier)
+                AssignEquipment(equipped, slot);
+        }
         if (System.Array.IndexOf(equipmentTools, slot) < 0)
             for (int i = 0; i < EquipmentSlotCount; i++) if (!HasTool(equipmentTools[i])) { AssignEquipment(i, slot); break; }
         SelectSlot(slot);
@@ -98,7 +114,7 @@ public sealed class ForestPlayerInventory : MonoBehaviour
 
     public bool SelectSlot(int slot)
     {
-        if (slot < 0 || slot >= SlotCount || slot == 4) return false;
+        if (!IsUsableTool(slot)) return false;
         // No equip sound when switching or picking up a tool (user 2026-11-26).
         if (tool != null) tool.SetEquipped(false);
         HideModels();
@@ -113,6 +129,7 @@ public sealed class ForestPlayerInventory : MonoBehaviour
     public string UpgradeSummary(int slot)
     {
         if (slot == WateringCan) return "좌클릭 물 주기 · 30초 후 재성장";
+        if (slot == Chainsaw) return "거대 나무 가까이에서 좌클릭 유지";
         if (slot == 1) return "7m까지 · 기본 채굴";
         if (slot == 6) return "13m까지 · 누르고 채굴 · 타격 ×" + efficiencies[slot] + " · 반경 1m";
         if (slot == 7) return "20m까지 · 타격 ×" + efficiencies[slot] + " · 반경 2m";
@@ -140,14 +157,16 @@ public sealed class ForestPlayerInventory : MonoBehaviour
             if (model != null) model.SetActive(false);
     }
 
+    public static bool ValidSavedToolCount(int length) => length == 8 || length == 9 || length == SlotCount;
     public bool[] CaptureOwned() => (bool[])owned.Clone();
     public void Restore(bool[] saved, int selected, bool equipped, int[] slots = null)
     {
         ResetInventory();
-        if (saved == null || saved.Length != 8 && saved.Length != SlotCount) return;
+        if (saved == null || !ValidSavedToolCount(saved.Length)) return;
         System.Array.Copy(saved, owned, saved.Length);
         if(owned[4]){owned[1]=true;owned[4]=false;}
         if(selected==4)selected=1;
+        if(selected==3)selected=owned[2]?2:owned[1]?1:0;
         for (int i = 0; i < EquipmentSlotCount; i++)
         {
             foreach (int id in EquipmentGroups[i]) if (HasTool(id)) equipmentTools[i] = id;
@@ -155,7 +174,7 @@ public sealed class ForestPlayerInventory : MonoBehaviour
             if (System.Array.IndexOf(EquipmentGroups[i], selected) >= 0 && HasTool(selected)) equipmentTools[i] = selected;
         }
         if (slots != null && ValidEquipment(slots, saved)) System.Array.Copy(slots, equipmentTools, EquipmentSlotCount);
-        else for (int i = 0; i < EquipmentSlotCount; i++) if (!HasTool(equipmentTools[i])) equipmentTools[i] = -1;
+        for (int i = 0; i < EquipmentSlotCount; i++) if (!HasTool(equipmentTools[i])) equipmentTools[i] = -1;
         if (tool != null && owned[0]) tool.interaction?.RestoreAxeOwnership(true);
         SelectSlot(Mathf.Clamp(selected, 0, SlotCount - 1));
         if (tool != null) tool.SetEquipped(equipped);

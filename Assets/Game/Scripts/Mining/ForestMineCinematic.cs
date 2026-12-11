@@ -10,18 +10,19 @@ public static class ForestMineCinematic
     public static bool Active { get; private set; }
     public static bool SkipRequested { get; private set; }
     public static void RequestSkip(){if(Active)SkipRequested=true;}
-    public static float Letterbox, Black, CaptionAlpha;
+    public static float Letterbox, Black, White, CaptionAlpha;
     public static string Caption = "";
     private static Camera film, player;
+    private static readonly System.Collections.Generic.List<Renderer> concealed = new System.Collections.Generic.List<Renderer>();
     private static Vector3 quakePosition; private static Quaternion quakeRotation;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetStatics() { Active = false; Letterbox = Black = CaptionAlpha = 0; Caption = ""; film = player = null; }
+    private static void ResetStatics() { Active = false; Letterbox = Black = White = CaptionAlpha = 0; Caption = ""; film = player = null; concealed.Clear(); }
 
     public static Camera Begin(Camera playerCamera)
     {
         End();
-        Active = true; SkipRequested=ForestAccessibility.ReducedMotion; player = playerCamera;
+        Active = true; SkipRequested=false; Letterbox=1; player = playerCamera;
         var go = new GameObject("Auto-dig film camera");
         film = go.AddComponent<Camera>();
         if (player != null) { film.CopyFrom(player); go.transform.SetPositionAndRotation(player.transform.position, player.transform.rotation); }
@@ -44,9 +45,27 @@ public static class ForestMineCinematic
         if (player != null) player.enabled = false;
         film.enabled = true;
     }
+    public static void HideVehicleDuringReveal(ForestVehicle vehicle)
+    {
+        if (vehicle == null) return;
+        foreach (var renderer in vehicle.GetComponentsInChildren<Renderer>(false))
+        {
+            if (!renderer.enabled || renderer.forceRenderingOff) continue;
+            renderer.forceRenderingOff = true;
+            concealed.Add(renderer);
+        }
+    }
+
+    private static void RestoreVehicleRenderers()
+    {
+        foreach (var renderer in concealed) if (renderer != null) renderer.forceRenderingOff = false;
+        concealed.Clear();
+    }
+
     /// <summary>Back to the player's camera while the bars and the fade are still on screen.</summary>
     public static void ReturnToPlayer()
     {
+        RestoreVehicleRenderers();
         if (player != null) player.enabled = true;
         if (film != null) Object.Destroy(film.gameObject);
         film = null;
@@ -54,9 +73,10 @@ public static class ForestMineCinematic
     }
     public static void End()
     {
+        RestoreVehicleRenderers();
         if (player != null) player.enabled = true;
         if (film != null) Object.Destroy(film.gameObject);
-        film = null; player = null; Active = false; SkipRequested=false; Letterbox = Black = CaptionAlpha = 0; Caption = "";
+        film = null; player = null; Active = false; SkipRequested=false; Letterbox = Black = White = CaptionAlpha = 0; Caption = "";
         Shader.SetGlobalFloat("_ForestRevealOn", 0f);
     }
 #if UNITY_EDITOR

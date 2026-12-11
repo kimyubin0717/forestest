@@ -1,4 +1,4 @@
-﻿file,kind,author,title,source_url,license,license_url,download_url,changes,accessed
+file,kind,author,title,source_url,license,license_url,download_url,changes,accessed
 Movement/Footstep_Dirt.wav,녹음·폴리 기반 편집,lzmraul,Footsteps_On_Dirt.wav,https://freesound.org/people/lzmraul/sounds/389454/,CC0 1.0,http://creativecommons.org/publicdomain/zero/1.0/,https://cdn.freesound.org/previews/389/389454_6060491-hq.mp3,"녹음 중 한 걸음 발췌(5.258s부터), 모노, 가장자리 페이드",2026-11-24
 Movement/Footstep_Grass.wav,녹음·폴리 기반 편집,Adielees9,Grass_Footsteps.wav,https://freesound.org/people/Adielees9/sounds/331167/,CC0 1.0,http://creativecommons.org/publicdomain/zero/1.0/,https://cdn.freesound.org/previews/331/331167_4800355-hq.mp3,"녹음 중 한 걸음 발췌(9.958s부터), 모노, 가장자리 페이드",2026-11-24
 Movement/Footstep_Stone.wav,녹음·폴리 기반 편집,Frigus_XIII,footsteps on surfaced road in boots,https://freesound.org/people/Frigus_XIII/sounds/456428/,CC0 1.0,http://creativecommons.org/publicdomain/zero/1.0/,https://cdn.freesound.org/previews/456/456428_1505134-hq.mp3,"녹음 중 한 걸음 발췌(18.268s부터), 모노, 가장자리 페이드",2026-11-24
@@ -39,3 +39,8 @@ Ambience/Day_Birds_Loop.wav,녹음·폴리 기반 편집,isaiah658,birds,https:/
 Ambience/Night_Insects_Loop.wav,녹음·폴리 기반 편집,Sclolex,crickets.wav,https://freesound.org/people/Sclolex/sounds/210540/,CC0 1.0,http://creativecommons.org/publicdomain/zero/1.0/,https://cdn.freesound.org/previews/210/210540_985466-hq.mp3,"녹음 기반 환경음 발췌, 스테레오 유지, 반복 접합",2026-11-24
 Ambience/Water_Stream_Loop.wav,녹음·폴리 기반 편집,guidofm,Sound of water stream,https://freesound.org/people/guidofm/sounds/509174/,CC0 1.0,http://creativecommons.org/publicdomain/zero/1.0/,https://cdn.freesound.org/previews/509/509174_4290180-hq.mp3,"녹음 기반 환경음 발췌, 스테레오 유지, 반복 접합",2026-11-24
 Ambience/Cave_Drips_Loop.wav,녹음·폴리 기반 편집,editor_adp,Water Dripping (Large Echo),https://freesound.org/people/editor_adp/sounds/162116/,CC0 1.0,http://creativecommons.org/publicdomain/zero/1.0/,https://cdn.freesound.org/previews/162/162116_2155835-hq.mp3,"녹음 기반 환경음 발췌, 스테레오 유지, 반복 접합",2026-11-24
+Vehicles/Vehicle_Mount.wav,프로젝트 전용 합성,프로젝트 제작,Vehicle_Mount,,프로젝트 제작 음원,,,합성 및 음량 조정,2026-12-11
+Vehicles/Vehicle_Dismount.wav,프로젝트 전용 합성,프로젝트 제작,Vehicle_Dismount,,프로젝트 제작 음원,,,합성 및 음량 조정,2026-12-11
+Life/Portal_Travel.wav,프로젝트 전용 합성,프로젝트 제작,Portal_Travel,,프로젝트 제작 음원,,,합성 및 음량 조정,2026-12-11
+Life/Book_Open.wav,프로젝트 전용 합성,프로젝트 제작,Book_Open,,프로젝트 제작 음원,,,합성 및 음량 조정,2026-12-11
+Production/Basket_Load.wav,프로젝트 전용 합성,프로젝트 제작,Basket_Load,,프로젝트 제작 음원,,,합성 및 음량 조정,2026-12-11

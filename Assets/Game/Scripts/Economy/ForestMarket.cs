@@ -19,6 +19,7 @@ public sealed class ForestMarket : MonoBehaviour
     private int[] percentages = new int[ItemCount];
     private int[] previous = new int[ItemCount];
     private uint randomState;
+    public int DailySeed => unchecked((int)randomState);
 
     public void ResetMarket(int seed)
     {

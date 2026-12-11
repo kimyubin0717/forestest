@@ -4,7 +4,8 @@ public sealed class ForestRecord : MonoBehaviour
 {
     public ForestExpedition expedition;
     public int index;
-    public string Prompt => index < 0 ? "E · 빚 장부 / 정착 서류" : "E · " + expedition.titles[index] + " 읽기";
+    public string Prompt => index == 3 ? "바닥의 일지 읽기 · E" :
+        index < 0 ? "E · 빚 장부 열기" : "E · " + expedition.titles[index] + " 읽기";
     public bool InRange(ForestGameSession game) => game != null && game.tool != null && game.tool.viewCamera != null &&
         Vector3.Distance(game.tool.viewCamera.transform.position, transform.position) < 4;
     public static ForestRecord Focused(ForestGameSession game)

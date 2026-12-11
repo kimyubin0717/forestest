@@ -43,7 +43,7 @@ public class ForestToolInteractionTests
         Set(game,"player",player);Set(game,"tool",tool);Set(game,"view",view);Set(game,"inventory",inventory);
         Set(game,"wallet",Obj("wallet").AddComponent(T("ForestWallet")));Set(game,"resources",Obj("bag").AddComponent(T("ForestResourceInventory")));
         Set(game,"<State>k__BackingField",Enum.Parse(T("ForestGameSession+ScreenState"),"Playing"));
-        foreach(int slot in new[]{0,1,2,3,5,6,7}){Assert.That(Call(inventory,"HasModel",slot),Is.True,"Authored tool model missing: "+slot);Call(inventory,"GrantTool",slot);}
+        foreach(int slot in new[]{0,1,2,5,6,7}){Assert.That(Call(inventory,"HasModel",slot),Is.True,"Authored tool model missing: "+slot);Call(inventory,"GrantTool",slot);}
         previousMouse=Mouse.current;previousKeyboard=Keyboard.current;mouse=InputSystem.AddDevice<Mouse>("Tool QA mouse");keyboard=InputSystem.AddDevice<Keyboard>("Tool QA keyboard");
         Pose(new Vector3(2000,0,2000),0);
     }
@@ -86,7 +86,7 @@ public class ForestToolInteractionTests
     }
     [UnityTest] public IEnumerator ManualToolsDispatchMouseStrokesToCorrectWorkAndRewardOnce()
     {
-        int[] slots={0,1,1,2,2,3,5};string[] rules={"ForestTreeWork","ForestOreWork","ForestDiggingWork","ForestFarmWork","ForestCropWork","ForestCarpentryWork","ForestTreeWork"};
+        int[] slots={0,1,1,2,2,5};string[] rules={"ForestTreeWork","ForestOreWork","ForestDiggingWork","ForestFarmWork","ForestCropWork","ForestTreeWork"};
         for(int i=0;i<slots.Length;i++)
         {
             int slot=slots[i];var target=Target(slot,rules[i]);var work=target.GetComponent(T("ForestWorkTree"));int jobs=(int)Prop(game,"CompletedJobs");

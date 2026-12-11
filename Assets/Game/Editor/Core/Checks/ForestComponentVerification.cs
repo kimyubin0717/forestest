@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Reflection;
 using UnityEditor.SceneManagement;
@@ -201,9 +201,11 @@ public static class ForestComponentVerification
         rig.pickup.Collect(rig.tool);
         Check(rig.pickup.Collected && !rig.pickup.gameObject.activeSelf && game.HasTool(0) && rig.tool.Equipped,
             "바닥 도끼 획득과 장착", report);
-        Check(!game.SelectSlot(-1) && !game.SelectSlot(8) && game.SelectedSlot == 0,
+        // 2026-12-01 물뿌리개(8번) 추가로 도구 칸은 0~8. 범위 밖 번호만 거부 대상.
+        Check(!game.SelectSlot(-1) && !game.SelectSlot(ForestPlayerInventory.SlotCount) && game.SelectedSlot == 0,
             "잘못된 슬롯 번호 거부", report);
-        Check(!game.SelectSlot(1) && !rig.tool.Equipped && !game.HasTool(1), "미보유 도구 장착 거부", report);
+        // 새 게임은 곡괭이(1)를 기본 지급(MINEFIX-01) → 미보유 도구 예시는 망치(3, 250).
+        Check(!game.SelectSlot(3) && !rig.tool.Equipped && !game.HasTool(3), "미보유 도구 장착 거부", report);
         Check(!game.SelectSlot(7) && !rig.tool.Equipped, "빈 슬롯 장착 거부", report);
         game.SelectSlot(0);
 
@@ -213,21 +215,17 @@ public static class ForestComponentVerification
         merchantObject.AddComponent<BoxCollider>().size=Vector3.one*.3f;
         Physics.SyncTransforms();
         game.OpenShop();
-        Check(game.State == ForestGameSession.ScreenState.Shop && !game.BuyTool(1),
+        Check(game.State == ForestGameSession.ScreenState.Shop && !game.BuyTool(3),
             "상점 진입과 잔액 부족 구매 거부", report);
         game.wallet.CreditSale(1000);
-        Check(game.BuyTool(1) && game.HasTool(1) && game.SelectedSlot == 1 && game.Money == 700,
-            "곡괭이 구매와 자동 선택", report);
-        Check(!game.BuyTool(1) && !game.BuyTool(0) && !game.BuyTool(7) && game.Money == 700,
-            "중복 구매/무료 도끼 구매/빈 슬롯 구매 거부", report);
-        Check(game.Repay(100) == 100 && game.Money == 600 && game.Debt == 9900,
-            "상점에서 일부 상환", report);
+        Check(game.BuyTool(3) && game.HasTool(3) && game.SelectedSlot == 3 && game.Money == 750,
+            "망치 구매와 자동 선택", report);
+        Check(!game.BuyTool(3) && !game.BuyTool(1) && !game.BuyTool(0) && !game.BuyTool(7) && game.Money == 750,
+            "중복 구매/기본 곡괭이·무료 도끼 구매/빈 슬롯 구매 거부", report);
+        Check(game.Repay(100) == 0 && game.Money == 750 && game.Debt == 10000,
+            "상점에서 빚 상환 거부", report);
         game.Resume();
-        Check(game.Repay(100) == 0 && game.Money == 600, "작업 중 부채 상환 거부", report);
-        game.wallet.CreditSale(9900);
-        game.OpenShop();
-        Check(game.Repay(int.MaxValue) == 9900 && game.Debt == 0 && game.Money == 600 &&
-            game.State == ForestGameSession.ScreenState.Shop, "전액 상환은 정착 선택 해금", report);
+        Check(game.Repay(100) == 0 && game.Money == 750, "작업 중 부채 상환 거부", report);
 
         game.StartGame();
         Check(game.IsPlaying && game.Money == 0 && game.Debt == 10000 && !game.HasTool(0),
@@ -271,7 +269,7 @@ public static class ForestComponentVerification
 
         VerifySimpleTarget<ForestOreWork>(rig, "Ore", 1, report);
         VerifySimpleTarget<ForestCarpentryWork>(rig, "Carpentry", 3, report);
-        VerifySimpleTarget<ForestDiggingWork>(rig, "Digging", 4, report);
+        VerifySimpleTarget<ForestDiggingWork>(rig, "Digging", 1, report); // 삽(4) → 곡괭이(1) 통합
 
         ForestWorkTree farm = Target<ForestFarmWork>(rig, "Farm", 3, 120);
         farm.needsShovelPreparation = true;
@@ -283,7 +281,7 @@ public static class ForestComponentVerification
         int beforeJobs = rig.game.CompletedJobs;
         rig.game.SelectSlot(2);
         Check(!farm.TryHit(100) && !farm.Prepared, "삽 준비 전 괭이 작업 차단", report);
-        rig.game.SelectSlot(4);
+        rig.game.SelectSlot(1);
         Hit(farm, 100, 3);
         Check(farm.Prepared && !farm.Completed && farm.Progress == 0 &&
             rig.game.Money == beforeMoney && rig.game.CompletedJobs == beforeJobs &&
@@ -328,7 +326,7 @@ public static class ForestComponentVerification
         Check(!work.TryHit(200) && !work.gameObject.activeSelf, workName + " 선행 삽 작업 전 차단", report);
         int money = rig.game.Money;
         int jobs = rig.game.CompletedJobs;
-        rig.game.SelectSlot(4);
+        rig.game.SelectSlot(1);
         Hit(preparation, 200, 3);
         Check(preparation.Prepared && preparation.Completed && !preparation.workCollider.enabled &&
             work.gameObject.activeSelf && rig.game.Money == money && rig.game.CompletedJobs == jobs,
@@ -355,8 +353,8 @@ public static class ForestComponentVerification
         }
         Check(allTargetsReset, "재시작 시 밭/광산/집터 준비·시각 요소·충돌체 초기화", report);
         bool inventoryReset = true;
-        for (int i = 0; i < 8; i++) inventoryReset &= !rig.game.HasTool(i);
-        Check(inventoryReset && !rig.tool.OwnsAxe && !rig.tool.Equipped &&
+        for (int i = 0; i < ForestPlayerInventory.SlotCount; i++) inventoryReset &= i == 1 ? rig.game.HasTool(1) : !rig.game.HasTool(i); // 곡괭이는 새 게임 기본 지급
+        Check(inventoryReset && !rig.tool.OwnsAxe && rig.game.SelectedSlot == 1 &&
             !rig.pickup.Collected && rig.pickup.gameObject.activeSelf, "재시작 시 인벤토리와 바닥 도끼 초기화", report);
         Check(rig.game.Money == 0 && rig.game.Debt == 10000 && rig.game.CompletedJobs == 0,
             "재시작 시 보상/부채/작업 횟수 초기화", report);
@@ -447,12 +445,12 @@ public static class ForestComponentVerification
     {
         VerifyRenewingTarget<ForestTreeWork>(rig, "Renewing Tree", 0, report);
         VerifyRenewingTarget<ForestOreWork>(rig, "Renewing Ore", 1, report);
-        VerifyRenewingTarget<ForestDiggingWork>(rig, "Renewing Digging", 4, report);
+        VerifyRenewingTarget<ForestDiggingWork>(rig, "Renewing Digging", 1, report);
 
         ForestWorkTree farm = Target<ForestFarmWork>(rig, "Persistent Farm", 1, 0);
         farm.needsShovelPreparation = true;
         farm.renewDelay = 0f;
-        rig.game.SelectSlot(4);
+        rig.game.SelectSlot(1);
         Hit(farm, 300, 1);
         rig.game.SelectSlot(2);
         Hit(farm, 301, 1);
@@ -464,7 +462,7 @@ public static class ForestComponentVerification
         entrance.needsShovelPreparation = true;
         entrance.preparationOnly = true;
         entrance.renewDelay = 0f;
-        rig.game.SelectSlot(4);
+        rig.game.SelectSlot(1);
         Hit(entrance, 310, 1);
         ForestWorkTree ore = Target<ForestOreWork>(rig, "Persistent Gated Ore", 1, 0);
         ore.prerequisite = entrance;

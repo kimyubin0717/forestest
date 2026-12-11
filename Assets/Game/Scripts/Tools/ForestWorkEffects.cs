@@ -94,6 +94,14 @@ public sealed class ForestWorkEffects : MonoBehaviour
             fx.Twinkles(point+Vector3.up*.25f,initial?2:1,new Color(.5f,.85f,1f,1f));
         }
     }
+    public static void PlayDroneSpray(Vector3 nozzle)
+    {
+        if (!Application.isPlaying) return;
+        var fx = Instance;
+        if (fx.drop == null) fx.Build();
+        fx.Drops(nozzle, 36);
+    }
+
     private ForestGameSession game;
     private void Update()
     {
